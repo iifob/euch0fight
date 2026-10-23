@@ -1,13 +1,17 @@
 {
   "name": "euch-fight",
-  "version": "1.0.0",
-  "description": "Euch Fight - browser 3D fighting game with online rooms",
+  "version": "2.0.2",
+  "private": true,
+  "description": "Euch Fight \u2014 Arabic browser arena",
   "main": "server.js",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "start": "node server.js",
-    "build": "echo ok"
+    "check": "node --check server.js"
   },
-  "engines": { "node": ">=18" },
-  "license": "UNLICENSED",
-  "private": true
+  "dependencies": {
+    "ws": "^8.18.3"
+  }
 }
