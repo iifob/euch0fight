@@ -79,6 +79,11 @@ a{color:var(--blue)}
 .lim img{width:100%;height:auto;max-height:440px;object-fit:contain;background:#fff;border-radius:10px;border:1px solid var(--line);display:block}
 .lcap{color:var(--red);font-weight:800;margin-top:6px}
 @media(max-width:600px){.lim3{grid-template-columns:1fr 1fr}.lc{grid-template-columns:minmax(0,1fr)}.ln{width:32px;height:32px}}
+.lvid{width:100%;max-width:720px;border-radius:10px;margin-top:12px;background:#000;display:block}
+.phg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px;margin-top:12px}
+.ph{margin:0}.ph img{width:100%;height:220px;object-fit:cover;border-radius:10px;display:block;background:var(--panel)}
+.ph figcaption{font-size:12.5px;color:var(--mut);margin-top:4px;line-height:1.5}
+#lgb{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);inset-inline-end:max(5vw,16px);z-index:2}
 .fig{margin:12px 0 4px;background:var(--panel);border-radius:14px;padding:12px}
 .fig svg{width:100%;height:auto;display:block;max-width:640px;margin-inline:auto}
 .quiz{max-width:760px;margin-inline:auto}
@@ -99,16 +104,16 @@ a{color:var(--blue)}
 @media(prefers-reduced-motion:reduce){.qbar i{transition:none}}
 </style>
 
-<div dir="rtl">
-<header class="band top"><div class="wrap">
+<div dir="rtl" id="root">
+<header class="band top"><button class="btn" id="lgb">English</button><div class="wrap">
 <div class="toprow">
-<div><h1>أكاديمية السلامة</h1><p>دورة شاملة في السلامة والصحة المهنية، مبنية على OSHA و NIOSH و ISO 45001، مع اختبار في آخر كل قسم.</p></div>
+<div><h1 id="st">أكاديمية السلامة</h1><p id="sd"></p></div>
 <div class="score" id="score"></div>
 </div></div></header>
 
 <main id="app"></main>
 
-<footer class="band foot"><div class="wrap">الأرقام المرجعية منقولة من المعايير الأمريكية OSHA (29 CFR) و NIOSH، والمكتوب عليه "حسب الشركة" يختلف من شركة لثانية، فارجع لنظام شركتك. الدورة للتعلّم، وما تغني عن التدريب المعتمد ولا عن إجراءات موقعك.</div></footer>
+<footer class="band foot"><div class="wrap" id="ft">الأرقام المرجعية منقولة من المعايير الأمريكية OSHA (29 CFR) و NIOSH، والمكتوب عليه "حسب الشركة" يختلف من شركة لثانية، فارجع لنظام شركتك. الدورة للتعلّم، وما تغني عن التدريب المعتمد ولا عن إجراءات موقعك.</div></footer>
 </div>
 
 <script>
@@ -137,7 +142,7 @@ function sign(shape,color,g){
 }
 
 const K='var(--ink)',MU='var(--mut)',PN='var(--bg)',BG='var(--panel)',RED='#d0021b',YEL='#ffc20e',GRN='#00894a',BLU='#0057a0',ORG='#f07c00',W='#fff',DK='#1a1400';
-const T=(x,y,s,o={})=>{s=String(s);const ar=/[\u0600-\u06FF]/.test(s),an=o.a==='l'?(ar?'end':'start'):o.a==='r'?(ar?'start':'end'):'middle';return `<text x="${x}" y="${y}" font-size="${o.z||21}" font-weight="${o.w||700}" text-anchor="${an}" style="fill:${o.f||K};direction:${ar?'rtl':'ltr'}">${s}</text>`};
+const T=(x,y,s,o={})=>{s=String(s);if(LANG==='en'){if((o.z||21)<=17&&DUP.has(s))return '';s=FT[s]??s.replace(/^(\d+) م$/,'$1 m')}const ar=/[\u0600-\u06FF]/.test(s),an=o.a==='l'?(ar?'end':'start'):o.a==='r'?(ar?'start':'end'):'middle';return `<text x="${x}" y="${y}" font-size="${o.z||21}" font-weight="${o.w||700}" text-anchor="${an}" style="fill:${o.f||K};direction:${ar?'rtl':'ltr'}">${s}</text>`};
 const R=(x,y,w,h,f,o={})=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r??10}" style="fill:${f};fill-opacity:${o.op??1};stroke:${o.s||'none'};stroke-width:${o.sw||3};stroke-dasharray:${o.d||'none'}"/>`;
 const L=(a,b,c,d,o={})=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" style="stroke:${o.s||K};stroke-width:${o.w||4};stroke-linecap:round;stroke-dasharray:${o.d||'none'}"/>`;
 const Pa=(d,o={})=>`<path d="${d}" style="fill:${o.f||'none'};fill-opacity:${o.op??1};stroke:${o.s||K};stroke-width:${o.w||4};stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:${o.d||'none'}"/>`;
@@ -145,17 +150,19 @@ const Ci=(x,y,r,f,o={})=>`<circle cx="${x}" cy="${y}" r="${r}" style="fill:${f};
 const A=(a,b,c,d,o={})=>{const t=Math.atan2(d-b,c-a),s=13,p=k=>`${(c-s*Math.cos(t+k)).toFixed(1)} ${(d-s*Math.sin(t+k)).toFixed(1)}`;return L(a,b,c,d,o)+`<path d="M${c} ${d}L${p(.45)}L${p(-.45)}z" style="fill:${o.s||K}"/>`};
 const DA=(a,b,c,d,o={})=>A(a,b,c,d,o)+A(c,d,a,b,o);
 const P=(x,y,c=K)=>Ci(x,y,11,c)+Pa(`M${x} ${y+12}V${y+52}M${x-20} ${y+28}H${x+20}M${x} ${y+52}L${x-14} ${y+84}M${x} ${y+52}L${x+14} ${y+84}`,{s:c,w:6});
-const V=(h,lab,inner)=>`<svg viewBox="0 0 640 ${h}" role="img" aria-label="${lab}" style="direction:rtl;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif">${inner}</svg>`;
+const V=(h,lab,inner)=>`<svg viewBox="0 0 640 ${h}" role="img" aria-label="${lab}" style="direction:${LANG==='en'?'ltr':'rtl'};font-family:'IBM Plex Sans Arabic',system-ui,sans-serif">${inner}</svg>`;
+const DUP=new Set(['Probability','Severity','Risk','Elimination','Substitution','Engineering','Administrative','PPE','Operator','Rigger','Lifting Supervisor','Entrant']);
+const mx=(x,w=0)=>LANG==='en'?640-x-w:x,ma=a=>LANG==='en'?(a==='r'?'l':a==='l'?'r':a):a;
 const shk=(x,y)=>Pa(`M${x-11} ${y+22}V${y+8}a11 11 0 0 1 22 0V${y+22}`,{w:6})+L(x-16,y+22,x+16,y+22,{w:5});
-const FIG={
+const FIGF=()=>({
 risk:[
-V(200,'الاحتمال ضرب الشدة يساوي المخاطرة',R(440,20,180,90,BLU)+T(530,60,'الاحتمال',{f:W})+T(530,92,'Probability',{f:W,z:17,w:500})+T(415,80,'×',{z:40})+R(230,20,160,90,ORG)+T(310,60,'الشدة',{f:W})+T(310,92,'Severity',{f:W,z:17,w:500})+T(205,80,'=',{z:40})+R(20,20,160,90,RED)+T(100,60,'المخاطرة',{f:W})+T(100,92,'Risk',{f:W,z:17,w:500})+R(20,135,600,50,PN)+T(320,168,'حمل معلّق = خطر · شخص واقف تحته = مخاطرة عالية',{z:19})),
+V(200,'الاحتمال ضرب الشدة يساوي المخاطرة',R(mx(440,180),20,180,90,BLU)+T(mx(530),60,'الاحتمال',{f:W})+T(mx(530),92,'Probability',{f:W,z:17,w:500})+T(mx(415),80,'×',{z:40})+R(mx(230,160),20,160,90,ORG)+T(mx(310),60,'الشدة',{f:W})+T(mx(310),92,'Severity',{f:W,z:17,w:500})+T(mx(205),80,'=',{z:40})+R(mx(20,160),20,160,90,RED)+T(mx(100),60,'المخاطرة',{f:W})+T(mx(100),92,'Risk',{f:W,z:17,w:500})+R(mx(20,600),135,600,50,PN)+T(mx(320),168,'حمل معلّق = خطر · شخص واقف تحته = مخاطرة عالية',{z:19})),
 V(345,'تسلسل الضوابط من الأقوى للأضعف',[['الإزالة','Elimination',GRN],['الاستبدال','Substitution','#4c9a2a'],['الضوابط الهندسية','Engineering',YEL],['الضوابط الإدارية','Administrative',ORG],['معدات الوقاية','PPE',RED]].map((n,i)=>{const y=10+i*62,tw=620-i*90,bw=tw-90,f=n[2]===YEL?DK:W;return `<polygon points="${320-tw/2},${y} ${320+tw/2},${y} ${320+bw/2},${y+58} ${320-bw/2},${y+58}" style="fill:${n[2]}"/>`+T(320,y+27,n[0],{f})+T(320,y+50,n[1],{f,z:16,w:500})}).join('')+T(320,336,'↑ كل ما طلعت فوق، الضابط أقوى',{z:19,f:MU})),
 V(420,'مصفوفة المخاطر خمسة في خمسة',(()=>{let s='';for(let p=1;p<=5;p++)for(let v=1;v<=5;v++){const x=160+(p-1)*84,y=20+(5-v)*60,n=p*v,f=n<=4?GRN:n<=12?YEL:RED;s+=R(x,y,84,60,f,{r:6,s:'var(--bg)',sw:3})+T(x+42,y+38,n,{z:22,w:800,f:f===YEL?DK:W})}for(let i=1;i<=5;i++){s+=T(160+(i-1)*84+42,346,i,{z:19,f:MU})+T(140,20+(5-i)*60+38,i,{z:19,f:MU})}return s+T(370,378,'الاحتمال',{z:20})+T(70,180,'الشدة',{z:20})+R(576,390,24,24,GRN,{r:4})+T(568,409,'منخفضة (1 إلى 4)',{a:'r',z:17})+R(376,390,24,24,YEL,{r:4})+T(368,409,'متوسطة (5 إلى 12)',{a:'r',z:17})+R(176,390,24,24,RED,{r:4})+T(168,409,'عالية (15 إلى 25)',{a:'r',z:17})})()),
 V(260,'التصرف غير الآمن والظرف غير الآمن',R(330,10,300,240,PN)+T(480,45,'Unsafe Act')+T(480,72,'تصرف من الشخص',{z:18,f:MU})+P(480,110)+Ci(480,110,24,'none',{s:RED})+L(463,93,497,127,{s:RED,w:5})+T(480,232,'مثال: بدون خوذة',{z:19})+R(10,10,300,240,PN)+T(160,45,'Unsafe Condition')+T(160,72,'ظرف في المكان',{z:18,f:MU})+Pa('M160 100L190 152H130z',{f:YEL,w:3})+T(160,146,'!',{z:26,w:900,f:'#111'})+L(40,192,280,192,{w:3})+L(60,186,110,178,{s:ORG,w:5})+L(120,188,175,183,{s:ORG,w:5})+L(190,182,240,188,{s:ORG,w:5})+L(150,176,205,170,{s:ORG,w:5})+T(160,232,'مثال: حديد متناثر',{z:19})),
 V(300,'هرم Heinrich',`<polygon points="320,15 397,95 243,95" style="fill:${RED}"/><polygon points="243,95 397,95 484,185 156,185" style="fill:${ORG}"/><polygon points="156,185 484,185 580,285 60,285" style="fill:${YEL}"/>`+T(320,82,'1',{z:26,f:W,w:900})+L(380,60,440,60,{w:2})+T(448,67,'إصابة خطيرة / وفاة',{a:'l',z:18})+T(320,148,'29',{z:26,f:W,w:900})+T(320,174,'إصابة بسيطة',{z:18,f:W})+T(320,238,'300',{z:28,w:900,f:DK})+T(320,268,'حادث بدون إصابة (Near Miss)',{z:18,f:DK})),
-V(190,'خطوات تحليل سلامة العمل',[[440,'1. الخطوات','قسّم المهمة'],[230,'2. الأخطار','خطر كل خطوة'],[20,'3. الضوابط','ضابط لكل خطر']].map(b=>R(b[0],20,180,100,PN,{s:K,sw:2})+T(b[0]+90,60,b[1])+T(b[0]+90,93,b[2],{z:18,f:MU,w:500})).join('')+A(438,70,412,70,{w:3})+A(228,70,202,70,{w:3})+R(20,140,600,40,YEL)+T(320,167,'اشرح الـ JSA للعمال في الـ TBT قبل الشغل',{z:18,f:DK})),
-V(170,'صلاحية إيقاف العمل',[[550,'أوقف',RED],[390,'بلّغ',ORG],[230,'صحّح',BLU],[70,'كمّل',GRN]].map(c=>Ci(c[0],75,55,c[2])+T(c[0],83,c[1],{z:23,f:W})).join('')+A(493,75,449,75,{w:3})+A(333,75,289,75,{w:3})+A(173,75,129,75,{w:3})+T(320,160,'أي شخص يقدر يوقف الشغل الخطر بدون ما يتعاقب',{z:18,f:MU}))
+V(190,'خطوات تحليل سلامة العمل',[[440,'1. الخطوات','قسّم المهمة'],[230,'2. الأخطار','خطر كل خطوة'],[20,'3. الضوابط','ضابط لكل خطر']].map(b=>R(mx(b[0],180),20,180,100,PN,{s:K,sw:2})+T(mx(b[0]+90),60,b[1])+T(mx(b[0]+90),93,b[2],{z:18,f:MU,w:500})).join('')+A(mx(438),70,mx(412),70,{w:3})+A(mx(228),70,mx(202),70,{w:3})+R(mx(20,600),140,600,40,YEL)+T(mx(320),167,'اشرح الـ JSA للعمال في الـ TBT قبل الشغل',{z:18,f:DK})),
+V(170,'صلاحية إيقاف العمل',[[550,'أوقف',RED],[390,'بلّغ',ORG],[230,'صحّح',BLU],[70,'كمّل',GRN]].map(c=>Ci(mx(c[0]),75,55,c[2])+T(mx(c[0]),83,c[1],{z:23,f:W})).join('')+A(mx(493),75,mx(449),75,{w:3})+A(mx(333),75,mx(289),75,{w:3})+A(mx(173),75,mx(129),75,{w:3})+T(mx(320),160,'أي شخص يقدر يوقف الشغل الخطر بدون ما يتعاقب',{z:18,f:MU}))
 ],
 lift:[
 V(385,'أجزاء عملية الرفع',L(320,0,320,30,{w:3})+R(296,30,48,30,K,{r:6})+Pa('M320 60V80A20 20 0 1 1 300 100',{w:8})+`<ellipse cx="320" cy="137" rx="15" ry="22" style="fill:none;stroke:${K};stroke-width:6"/>`+L(320,158,190,262,{s:BLU,w:6})+L(320,158,450,262,{s:BLU,w:6})+shk(190,252)+shk(450,252)+Ci(190,281,7,'none',{s:K})+Ci(450,281,7,'none',{s:K})+R(120,288,400,70,PN,{s:K,r:6})+T(320,332,'الحمل (بانل خرساني)')+L(350,45,380,45,{w:2})+T(386,52,'الهوك (Hook)',{a:'l',z:19})+L(340,137,380,137,{w:2})+T(386,144,'ماستر لينك',{a:'l',z:19})+T(410,200,'رجل السلنق',{a:'l',z:19})+L(470,274,500,274,{w:2})+T(506,281,'بو شكل',{a:'l',z:19})+L(116,236,180,278,{w:2})+T(110,234,'نقطة رفع',{a:'r',z:19})+Pa('M120 350Q70 365 20 378',{d:'8 6',w:3})+T(60,330,'تاق لاين',{z:18})),
@@ -175,12 +182,13 @@ V(385,'أجزاء السقالة',R(40,330,330,14,'#8b5a2b',{r:3})+R(70,322,40,8
 V(340,'زاوية السلم وامتداده',L(20,290,620,290,{w:3})+R(420,110,200,180,PN,{r:0,s:K,sw:3})+(()=>{let s='';for(let t=.08;t<.97;t+=.1){const x=367+55*t,y=290-220*t;s+=L(x,y,x+16,y,{w:3})}return s})()+Pa('M367 290L422 70',{w:5})+Pa('M383 290L438 70',{w:5})+DA(375,308,420,308,{w:2})+T(398,334,'1',{z:20,w:900})+DA(340,290,340,112,{w:2})+T(322,210,'4',{a:'r',z:24,w:900})+L(442,72,470,58,{w:2})+T(474,60,'0.9 م فوق الحافة',{a:'l',z:16})+T(520,195,'بين الدرجات',{z:17})+T(520,224,'10–14 in',{z:19,w:800})+T(160,150,'قاعدة 1 إلى 4',{z:22,w:800})+T(160,182,'الزاوية تقريباً 75 درجة',{z:18,f:MU}))
 ],
 confined:[
-V(225,'شروط المكان المغلق',[[440,'1. يدخله الشخص','بجسمه ويشتغل'],[230,'2. مدخل ومخرج','محدود'],[20,'3. مو مصمم','للبقاء المستمر']].map(b=>R(b[0],10,180,90,PN,{s:K,sw:2})+T(b[0]+90,48,b[1],{z:19})+T(b[0]+90,78,b[2],{z:18,f:MU,w:500})).join('')+T(425,66,'+',{z:30})+T(215,66,'+',{z:30})+A(320,108,320,145,{w:3})+R(170,152,300,60,RED,{r:12})+T(320,190,'= مكان مغلق',{z:23,f:W,w:800})),
+V(225,'شروط المكان المغلق',[[440,'1. يدخله الشخص','بجسمه ويشتغل'],[230,'2. مدخل ومخرج','محدود'],[20,'3. مو مصمم','للبقاء المستمر']].map(b=>R(mx(b[0],180),10,180,90,PN,{s:K,sw:2})+T(mx(b[0]+90),48,b[1],{z:19})+T(mx(b[0]+90),78,b[2],{z:18,f:MU,w:500})).join('')+T(mx(425),66,'+',{z:30})+T(mx(215),66,'+',{z:30})+A(mx(320),108,mx(320),145,{w:3})+R(mx(170,300),152,300,60,RED,{r:12})+T(mx(320),190,'= مكان مغلق',{z:23,f:W,w:800})),
 V(305,'أسباب طلب التصريح',T(320,30,'وجود واحد منها يكفي لطلب تصريح',{z:19})+[[330,50,'جو خطر أو ممكن يصير خطر','gas'],[20,50,'مادة ممكن تغمر الداخل','eng'],[330,180,'شكل داخلي يحبس أو يخنق','trap'],[20,180,'أي خطر جسيم ثاني','other']].map(t=>{const cx=t[0]+145,y=t[1];const ic=t[3]==='gas'?Ci(cx-16,y+44,14,MU)+Ci(cx+2,y+34,17,MU)+Ci(cx+20,y+44,13,MU):t[3]==='eng'?Pa(`M${cx-40} ${y+64}L${cx} ${y+18}L${cx+40} ${y+64}z`,{f:ORG,s:ORG,w:2})+Ci(cx,y+54,7,K):t[3]==='trap'?Pa(`M${cx-38} ${y+18}L${cx-6} ${y+62}H${cx+6}L${cx+38} ${y+18}`,{w:5}):Pa(`M${cx} ${y+14}L${cx+30} ${y+64}H${cx-30}z`,{f:YEL,w:3})+T(cx,y+58,'!',{z:24,w:900,f:'#111'});return R(t[0],y,290,115,PN,{s:'var(--line)',sw:2})+ic+T(cx,y+98,t[2],{z:18})}).join('')),
-V(305,'نسبة الأكسجين وترتيب الفحص',T(320,28,'نسبة الأكسجين (O₂)',{z:19})+R(40,45,229,40,RED,{r:0})+R(269,45,204,40,GRN,{r:0})+R(473,45,127,40,RED,{r:0})+T(155,72,'نقص',{f:W,z:19})+T(371,72,'آمن',{f:W})+T(536,72,'زيادة',{f:W,z:19})+L(340,40,340,90,{w:3})+T(269,112,'19.5%',{z:18,w:800})+T(473,112,'23.5%',{z:18,w:800})+T(340,138,'الهواء الطبيعي 20.9%',{z:16,f:MU})+T(320,168,'ترتيب الفحص',{z:19})+[[520,'O₂','الأكسجين','19.5–23.5%',BLU],[320,'LEL','القابلة للاشتعال','أقل من 10%',ORG],[120,'Toxic','السامة','حسب الحدود',RED]].map(c=>Ci(c[0],218,38,c[4])+T(c[0],226,c[1],{z:21,f:W})+T(c[0],276,c[2],{z:18})+T(c[0],300,c[3],{z:16,f:MU,w:500})).join('')+A(478,218,362,218,{w:3})+A(278,218,162,218,{w:3})),
+V(305,'نسبة الأكسجين وترتيب الفحص',T(320,28,'نسبة الأكسجين (O₂)',{z:19})+R(40,45,229,40,RED,{r:0})+R(269,45,204,40,GRN,{r:0})+R(473,45,127,40,RED,{r:0})+T(155,72,'نقص',{f:W,z:19})+T(371,72,'آمن',{f:W})+T(536,72,'زيادة',{f:W,z:19})+L(340,40,340,90,{w:3})+T(269,112,'19.5%',{z:18,w:800})+T(473,112,'23.5%',{z:18,w:800})+T(340,138,'الهواء الطبيعي 20.9%',{z:16,f:MU})+T(mx(320),168,'ترتيب الفحص',{z:19})+[[520,'O₂','الأكسجين','19.5–23.5%',BLU],[320,'LEL','القابلة للاشتعال','أقل من 10%',ORG],[120,'Toxic','السامة','حسب الحدود',RED]].map(c=>Ci(mx(c[0]),218,38,c[4])+T(mx(c[0]),226,c[1],{z:21,f:W})+T(mx(c[0]),276,c[2],{z:18})+T(mx(c[0]),300,c[3],{z:16,f:MU,w:500})).join('')+A(mx(478),218,mx(362),218,{w:3})+A(mx(278),218,mx(162),218,{w:3})),
 V(310,'أدوار الدخول للمكان المغلق',R(120,120,400,170,PN,{r:0})+Pa('M120 120V274a16 16 0 0 0 16 16H504a16 16 0 0 0 16-16V120',{w:3})+L(20,120,270,120,{w:4})+L(370,120,620,120,{w:4})+L(320,20,262,120,{w:5})+L(320,20,378,120,{w:5})+Ci(320,20,7,K)+L(320,20,320,190,{w:2,s:ORG})+P(320,192)+T(410,225,'الداخل',{a:'l',z:19})+T(410,250,'Entrant',{a:'l',z:16,f:MU})+P(500,32)+T(478,60,'المراقب',{a:'r',z:19})+T(478,86,'يظل برا',{a:'r',z:17,f:RED,w:800})+P(90,32)+T(115,60,'مشرف الدخول',{a:'l',z:18})+T(115,86,'+ التصريح',{a:'l',z:17,f:MU})+T(205,165,'Tripod + ونش',{z:17})),
-V(280,'خطوات قبل الدخول',['تصريح موقّع','عزل الطاقة LOTO','تهوية','فحص الجو','مراقب + تواصل','معدات إنقاذ'].map((t,i)=>{const x=[440,230,20][i%3],y=i<3?10:110;return R(x,y,180,80,PN,{s:'var(--line)',sw:2})+Ci(x+152,y+40,18,BLU)+T(x+152,y+47,i+1,{z:18,f:W})+T(x+126,y+47,t,{a:'r',z:17})}).join('')+A(438,50,412,50,{w:3})+A(228,50,202,50,{w:3})+A(438,150,412,150,{w:3})+A(228,150,202,150,{w:3})+R(20,205,600,60,GRN,{r:12})+T(320,243,'كل الخطوات تمام؟ بعدها فقط تدخل',{z:21,f:W}))
-]};
+V(280,'خطوات قبل الدخول',['تصريح موقّع','عزل الطاقة LOTO','تهوية','فحص الجو','مراقب + تواصل','معدات إنقاذ'].map((t,i)=>{const x=[440,230,20][i%3],y=i<3?10:110;return R(mx(x,180),y,180,80,PN,{s:'var(--line)',sw:2})+Ci(mx(x+152),y+40,18,BLU)+T(mx(x+152),y+47,i+1,{z:18,f:W})+T(mx(x+126),y+47,t,{a:ma('r'),z:17})}).join('')+A(mx(438),50,mx(412),50,{w:3})+A(mx(228),50,mx(202),50,{w:3})+A(mx(438),150,mx(412),150,{w:3})+A(mx(228),150,mx(202),150,{w:3})+R(mx(20,600),205,600,60,GRN,{r:12})+T(mx(320),243,'كل الخطوات تمام؟ بعدها فقط تدخل',{z:21,f:W}))
+]});
+let FIGC={};const FIGS=()=>FIGC[LANG]||(FIGC[LANG]=FIGF());
 const M=[
 {id:'risk',t:'أساسيات السلامة وتقييم المخاطر',en:'Safety Fundamentals & Risk Assessment',sh:'tri',g:'risk',col:C.yel,
 intro:'كل شغل السلامة يبدأ من هنا: تفرّق بين الخطر والمخاطرة، تقيّم، وتختار أقوى ضابط ممكن.',
@@ -282,73 +290,76 @@ const soonSign=s=>s[0]==='fire'?sign('sq',C.red,'fire'):sign(s[2],s[4]||C.yel,s[
 let S={};try{S=JSON.parse(localStorage.getItem('sa-scores')||'{}')}catch(e){S={}}
 const save=()=>{try{localStorage.setItem('sa-scores',JSON.stringify(S))}catch(e){}};
 const app=document.getElementById('app');
-const total=()=>M.reduce((n,m)=>n+m.quiz.length,0);
-
-function score(){
- const done=M.filter(m=>S[m.id]!=null).length;
- const avg=done?Math.round(M.filter(m=>S[m.id]!=null).reduce((a,m)=>a+S[m.id],0)/done):0;
- document.getElementById('score').innerHTML=`<div><b>${done}/${M.length+SOON.length}</b><span>أقسام مختبرة</span></div><div><b>${done?avg+'%':'—'}</b><span>متوسط درجاتك</span></div><div><b>${total()}</b><span>سؤال متاح</span></div>`;
-}
-
-function home(){
- const st=M.map((m,i)=>`<a class="st" href="#${m.id}">${S[m.id]!=null?'<span class="dn">✓</span>':''}${sign(m.sh,m.col,m.g)}<span class="nm">${m.t}</span><span class="tg">${S[m.id]!=null?'درجتك '+S[m.id]+'%':'القسم '+(i+1)}</span></a>`).join('')+SOON.map((s,i)=>`<span class="st off">${soonSign(s)}<span class="nm">${s[1]}</span><span class="tg">المرحلة الجاية</span></span>`).join('');
- const cards=M.map((m,i)=>`<div class="card"><h3>${i+1}. ${m.t}</h3><p>${m.intro}</p><p>${m.sec.length} دروس · ${m.quiz.length} أسئلة${S[m.id]!=null?' · درجتك '+S[m.id]+'%':''}</p><div class="row"><a class="btn" href="#${m.id}">ادرس القسم</a><a class="btn g" href="#q-${m.id}">الاختبار</a></div></div>`).join('');
- app.innerHTML=`<section class="band"><div class="wrap"><h2 style="font-size:24px">مسار الدورة</h2><div class="map">${st}</div><div class="legend"><span>▲ أصفر: تحذير</span><span>● أزرق: إلزامي</span><span>■ أخضر: سلامة وصحة</span><span>■ أحمر: حريق وطوارئ</span></div><div class="cards"><div class="card" style="border:2px solid var(--ink)"><h3>عرض ARA: الرفع وأدوات الرفع</h3><p>${LIFT.length} شريحة معاد صياغتها، بصور حقيقية من العرض، وبزر للتبديل بين العربي و English${S['ara-lift']!=null?' · درجتك '+S['ara-lift']+'%':''}</p><div class="row"><a class="btn" href="#ara-lift">افتح العرض</a><a class="btn g" href="#q-ara-lift">الاختبار</a></div></div>${cards}<div class="card" style="background:var(--yel);color:var(--yelink);border:0"><h3>الاختبار الشامل</h3><p style="color:inherit">${total()} سؤال من كل الأقسام المتاحة، بترتيب عشوائي.</p><div class="row"><a class="btn" href="#q-all">ابدأ الاختبار الشامل</a></div></div></div></div></section>`;
-}
-
-function mod(m){
- const i=M.indexOf(m);
- app.innerHTML=`<section class="band"><div class="wrap">
- <div class="row" style="margin-bottom:16px"><a class="btn g" href="#">← المسار</a></div>
- <div class="mhead">${sign(m.sh,m.col,m.g)}<div><h2>${m.t}</h2><div class="en">${m.en}</div><p style="margin:6px 0 0">${m.intro}</p></div></div>
- <div class="lay"><div>
- ${m.sec.map((s,ix)=>`<div class="sec"><h3>${s[0]}</h3>${s[1]}${FIG[m.id]&&FIG[m.id][ix]?`<figure class="fig">${FIG[m.id][ix]}</figure>`:''}</div>`).join('')}
- <div class="sec"><h3>المصطلحات</h3><div class="terms">${m.terms.map(t=>`<div class="term"><b>${t[0]}</b><i>${t[1]}</i><p>${t[2]}</p></div>`).join('')}</div></div>
- <div class="sec src"><h3 style="font-size:17px">المصادر</h3>${m.src.map(s=>`<div><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></div>`).join('')}</div>
- <div class="row"><a class="btn y" href="#q-${m.id}">ابدأ اختبار القسم (${m.quiz.length} أسئلة)</a>${M[i+1]?`<a class="btn g" href="#${M[i+1].id}">القسم التالي</a>`:''}</div>
- </div>
- <aside class="key"><h3>أرقام لازم تحفظها</h3><table>${m.nums.map(n=>`<tr><td>${n[0]}<small>${n[2]}</small></td><td>${n[1]}</td></tr>`).join('')}</table></aside>
- </div></div></section>`;
- scrollTo(0,0);
-}
-
-function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-
-function quiz(id){
- const all=id==='all';const m=all?null:M.find(x=>x.id===id);
- const qs=all?shuffle(M.flatMap(x=>x.quiz.map(q=>[...q,x.t]))):m.quiz.map(q=>[...q,m.t]);
- let k=0,right=0,ans=false;
- function draw(){
-  if(k>=qs.length){
-   const p=Math.round(right/qs.length*100);
-   if(!all){S[m.id]=p;save();score()}
-   const msg=p>=90?'ممتاز، جاهز للميدان.':p>=70?'جيد، راجع الأسئلة اللي غلطت فيها.':'ارجع للدروس وجرّب مرة ثانية.';
-   app.innerHTML=`<section class="band"><div class="wrap quiz result"><div class="big">${p}%</div><h2 style="font-size:24px;margin:10px 0">${right} من ${qs.length} صح</h2><p>${msg}</p><div class="row" style="justify-content:center"><a class="btn y" href="#q-${id}" id="again">أعد الاختبار</a>${all?'':`<a class="btn g" href="#${m.id}">راجع الدروس</a>`}<a class="btn g" href="#">المسار</a></div></div></section>`;
-   document.getElementById('again').onclick=e=>{e.preventDefault();quiz(id)};
-   return;
-  }
-  const q=qs[k];ans=false;
-  app.innerHTML=`<section class="band"><div class="wrap quiz">
-  <div class="row" style="justify-content:space-between"><a class="btn g" href="${all?'#':'#'+m.id}">خروج</a><b>سؤال ${k+1} من ${qs.length}</b></div>
-  <div class="qbar"><i style="width:${k/qs.length*100}%"></i></div>
-  ${all?`<p style="color:var(--mut);margin:0 0 6px;font-size:14px">${q[4]}</p>`:''}
-  <div class="qq">${q[0]}</div>
-  <div id="opts">${shuffle(q[1].map((o,j)=>[o,j])).map(([o,j])=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</div>
-  <div id="fb"></div></div></section>`;
-  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
-   if(ans)return;ans=true;const j=+b.dataset.j;const ok=j===q[2];if(ok)right++;
-   app.querySelectorAll('.opt').forEach(x=>{const xj=+x.dataset.j;if(xj===q[2])x.classList.add('right');else if(xj===j)x.classList.add('wrong');x.disabled=true});
-   document.getElementById('fb').innerHTML=`<div class="exp"><b>${ok?'صح':'غلط'}.</b> ${q[3]}</div><button class="btn y" id="nx">${k+1<qs.length?'السؤال التالي':'شوف النتيجة'}</button>`;
-   document.getElementById('nx').onclick=()=>{k++;draw();scrollTo(0,0)};
-  });
- }
- draw();scrollTo(0,0);
-}
+const FT={'(1.1 م)':'(1.1 m)','+ التصريح':'+ permit','0.9 م فوق الحافة':'0.9 m above edge','1. الخطوات':'1. Steps','1. يدخله الشخص':'1. Large enough','2. الأخطار':'2. Hazards','2. مدخل ومخرج':'2. Limited entry','3 م':'3 m','3. الضوابط':'3. Controls','3. مو مصمم':'3. Not designed','= مكان مغلق':'= Confined space','A نقطة تثبيت':'A Anchorage','B حزام الجسم الكامل':'B Full body harness','C لانيارد + سناب هوك':'C Lanyard + snap hook','Tripod + ونش':'Tripod + winch','آمن':'Safe','أبريل–يونيو':'Apr–Jun','أرضية كاملة الألواح':'Fully planked deck','أقصى 1.07 م':'max 1.07 m (3.5 ft)','أقصى 1.8 م (6 أقدام)':'max 1.8 m (6 ft)','أقل من 10%':'below 10%','أكتوبر–ديسمبر':'Oct–Dec','أكثر من 10° ← ارفضه':'over 10° → reject','أكثر من 15% ← ارفضه':'over 15% → reject','أوقف':'Stop','أي خطر جسيم ثاني':'Any other serious hazard','أي شخص يقدر يوقف الشغل الخطر بدون ما يتعاقب':'Anyone can stop unsafe work without blame','إصابة بسيطة':'minor injuries','إصابة خطيرة / وفاة':'Serious injury','إغماء وخطر على الحياة':'Fainting, life at risk','إنقاذ سريع ✓':'Prompt rescue ✓','اشرح الـ JSA للعمال في الـ TBT قبل الشغل':'Explain the JSA to the crew in the TBT before work','الأدوات وقدرتها (SWL)':'Gear and its SWL','الأكسجين':'Oxygen','الألوان هنا مثال فقط، اتبع نظام شركتك':'Colours are an example only; follow your company system','الإزالة':'Elimination','الإنشاءات: 1.8 م (6 أقدام)':'Construction: 1.8 m (6 ft)','الاحتمال':'Probability','الارتفاع أكثر من 4 × عرض القاعدة؟ اربطها أو دعّمها':'Height over 4 × base width? Tie or brace it','الاستبدال':'Substitution','الحمل (بانل خرساني)':'Load (precast panel)','الداخل':'Entrant','الريقر':'Rigger','الزاوية تقريباً 75 درجة':'Angle about 75°','السامة':'Toxic','السقالات: 3.1 م (10 أقدام)':'Scaffolds: 3.1 m (10 ft)','السقوط':'Fall','الشدة':'Severity','الضوابط الإدارية':'Administrative','الضوابط الهندسية':'Engineering','الطقس والرياح':'Weather and wind','القابلة للاشتعال':'Flammables','الكرين ونصف القطر':'Crane and radius','المخاطرة':'Risk','المراقب':'Attendant','المسافة حسب الجهد (كيلوفولت)':'Clearance by voltage (kV)','المصانع: 1.2 م (4 أقدام)':'General industry: 1.2 m (4 ft)','الهواء الطبيعي 20.9%':'Normal air 20.9%','الهوك (Hook)':'Hook','الهوك ملتوي':'Twisted hook','بجسمه ويشتغل':'to enter and work','بلّغ':'Report','بو شكل':'Bow shackle','بين الدرجات':'Rung spacing','تاق أخضر = آمنة':'Green tag = safe','تاق لاين':'Tag line','تباطؤ':'Deceleration','ترتيب الفحص':'Testing order','تصرف من الشخص':'From the person','تصريح موقّع':'Permit','تهوية':'Ventilate','جو خطر أو ممكن يصير خطر':'Hazardous atmosphere','حادث بدون إصابة (Near Miss)':'no-injury incidents (near misses)','حتى 50 ← 3 م':'up to 50 → 3 m','حسب الحدود':'per limits','حمل معلّق':'Suspended load','حمل معلّق = خطر · شخص واقف تحته = مخاطرة عالية':'Suspended load = hazard · person under it = high risk','خطة الإنقاذ جاهزة قبل الشغل':'Rescue plan ready before work','خطة الرفع (Lifting Plan)':'Lifting Plan','خطر كل خطوة':'hazard per step','خطوات قبل الدخول':'','درابزين أوسط':'Midrail','درابزين علوي':'Top rail','درابزين من 38 إلى 45 إنش':'Guardrail 38–45 in','دعامات قطرية':'Cross bracing','ربع 1':'Q1','ربع 2':'Q2','ربع 3':'Q3','ربع 4':'Q4','رجل السلنق':'Sling leg','زيادة':'Excess','سقوط حر':'Free fall','شكل داخلي يحبس أو يخنق':'Trapping configuration','صحّح':'Fix','ضابط لكل خطر':'control per hazard','ظرف في المكان':'In the workplace','عالية (15 إلى 25)':'High (15–25)','عزل الطاقة LOTO':'LOTO','فتحة الفم زادت':'Throat opened','فحص الجو':'Gas test','قاعدة 1 إلى 4':'1 : 4 rule','قسّم المهمة':'break down the task','كل الخطوات تمام؟ بعدها فقط تدخل':'All done? Only then enter','كل ما طال التعليق زاد الخطر':'The longer the suspension, the higher the risk','كمّل':'Resume','للبقاء المستمر':'for occupancy','لوح القدم 3.5 إنش':'Toeboard 3.5 in','مادة ممكن تغمر الداخل':'Engulfment','ماستر لينك':'Master link','متوسطة (5 إلى 12)':'Medium (5–12)','مثال: بدون خوذة':'e.g. no hard hat','مثال: حديد متناثر':'e.g. scattered rebar','محدود':'and exit','مراقب + تواصل':'Attendant','مسار الحمل والمنطقة':'Load path and area','مشرف الدخول':'Entry supervisor','مشرف الرفع':'Lifting supervisor','مشغّل الكرين':'Crane operator','معدات إنقاذ':'Rescue kit','معدات الوقاية':'PPE','ممنوع الوقوف تحت الحمل المعلّق':'Never stand under a suspended load','من 200 إلى 350 ← 6.1 م':'200–350 → 6.1 m','من 350 إلى 500 ← 7.6 م':'350–500 → 7.6 m','من 50 إلى 200 ← 4.6 م':'50–200 → 4.6 m','من هذا الارتفاع وفوق تحتاج حماية من السقوط':'Fall protection is required from these heights','منخفضة (1 إلى 4)':'Low (1–4)','منطقة ممنوعة':'Exclusion zone','نسبة الأكسجين (O₂)':'Oxygen level (O₂)','نقص':'Deficient','نقطة التثبيت تتحمل 5,000 رطل · أقصى قوة على الجسم 1,800 رطل':'Anchorage 5,000 lb · max arresting force 1,800 lb','نقطة رفع':'Lift point','وجود واحد منها يكفي لطلب تصريح':'Any one of these makes it a permit space','وزن الحمل':'Load weight','يظل برا':'stays outside','يناير–مارس':'Jan–Mar','يوليو–سبتمبر':'Jul–Sep','↑ كل ما طلعت فوق، الضابط أقوى':'↑ Higher = more effective'};
+const UI={ar:{site:'أكاديمية السلامة',tag:'دورة شاملة في السلامة والصحة المهنية، مبنية على OSHA و NIOSH و ISO 45001، مع اختبار في آخر كل قسم.',sw:'English',tested:'أقسام مختبرة',avg:'متوسط درجاتك',qn:'سؤال متاح',map:'مسار الدورة',lg:['▲ أصفر: تحذير','● أزرق: إلزامي','■ أخضر: سلامة وصحة','■ أحمر: حريق وطوارئ'],sec:'القسم',score:'درجتك',next:'المرحلة الجاية',lessons:'دروس',qs:'أسئلة',study:'ادرس القسم',quiz:'الاختبار',all:'الاختبار الشامل',allp:n=>`${n} سؤال من كل الأقسام المتاحة، بترتيب عشوائي.`,allb:'ابدأ الاختبار الشامل',back:'← المسار',terms:'المصطلحات',src:'المصادر',startq:n=>`ابدأ اختبار القسم (${n} أسئلة)`,nextm:'القسم التالي',keys:'أرقام لازم تحفظها',q:'سؤال',of:'من',exit:'خروج',ok:'صح',no:'غلط',nq:'السؤال التالي',res:'شوف النتيجة',right:'صح',again:'أعد الاختبار',rev:'راجع الدروس',m90:'ممتاز، جاهز للميدان.',m70:'جيد، راجع الأسئلة اللي غلطت فيها.',m0:'ارجع للدروس وجرّب مرة ثانية.',foot:'الأرقام المرجعية منقولة من المعايير الأمريكية OSHA (29 CFR) و NIOSH، والمكتوب عليه "حسب الشركة" يختلف من شركة لثانية، فارجع لنظام شركتك. الدورة للتعلّم، وما تغني عن التدريب المعتمد ولا عن إجراءات موقعك. الصور العامة من Wikimedia Commons وأصحابها مذكورين تحتها.',photo:'صورة'},
+en:{site:'Safety Academy',tag:'A complete occupational health and safety course based on OSHA, NIOSH and ISO 45001, with a quiz at the end of every module.',sw:'عربي',tested:'Modules tested',avg:'Average score',qn:'Questions',map:'Course map',lg:['▲ Yellow: warning','● Blue: mandatory','■ Green: safe condition','■ Red: fire & emergency'],sec:'Module',score:'Score',next:'Coming next',lessons:'lessons',qs:'questions',study:'Study',quiz:'Quiz',all:'Final exam',allp:n=>`${n} questions from all available modules, in random order.`,allb:'Start the final exam',back:'← Course map',terms:'Key terms',src:'Sources',startq:n=>`Start the module quiz (${n} questions)`,nextm:'Next module',keys:'Numbers to remember',q:'Question',of:'of',exit:'Exit',ok:'Correct',no:'Wrong',nq:'Next question',res:'See result',right:'correct',again:'Retake quiz',rev:'Review lessons',m90:'Excellent, field ready.',m70:'Good. Review the questions you missed.',m0:'Go back to the lessons and try again.',foot:'Reference values are taken from US OSHA standards (29 CFR) and NIOSH. Items marked "company-specific" vary between companies, so follow your own company system. This course is for learning and does not replace certified training or your site procedures. General photos are from Wikimedia Commons, credited under each photo.',photo:'Photo'}};
+const SOONEN={fire:'Fire & firefighting systems',weld:'Hot work & gas cylinders',elec:'Electrical & LOTO',chem:'Chemicals & spills',ppe:'PPE',mach:'Machines & forklifts',health:'Occupational health',permit:'Permits & investigation',aid:'Emergency & first aid',iso:'ISO 45001'};
+const MEN={
+risk:{t:'Safety Fundamentals & Risk Assessment',intro:'All safety work starts here: tell hazard from risk, assess it, and choose the strongest possible control.',
+sec:[['Hazard and risk','<p>A <b>hazard</b> is anything that can cause harm: electricity, height, a suspended load, a chemical.</p><p><b>Risk</b> = <b>probability × severity</b>. The same hazard can carry high or low risk depending on the controls in place.</p>'],
+['Hierarchy of controls','<p>From most to least effective, according to NIOSH:</p><ol><li><b>Elimination:</b> physically remove the hazard.</li><li><b>Substitution:</b> replace it with something safer.</li><li><b>Engineering controls:</b> isolate people from the hazard, such as barriers, ventilation and machine guards.</li><li><b>Administrative controls:</b> procedures, training, permits and rotation.</li><li><b>PPE:</b> the last line of defence; it reduces exposure but does not remove the hazard.</li></ol>'],
+['5×5 risk matrix','<p>Rate probability from 1 to 5 and severity from 1 to 5, then multiply:</p><ul><li><b>1 to 4:</b> low, monitoring is enough.</li><li><b>5 to 12:</b> medium, extra controls are needed before work.</li><li><b>15 to 25:</b> high, stop the work until the risk is reduced.</li></ul><div class="note">Band limits differ between companies; use your company matrix.</div>'],
+['Unsafe act and unsafe condition','<ul><li><b>Unsafe act:</b> comes from a person, such as not wearing a hard hat or standing under a load.</li><li><b>Unsafe condition:</b> exists in the workplace, such as a broken ladder or rebar scattered on the floor.</li></ul>'],
+['Near misses and the accident pyramid','<p><b>Near miss:</b> an event that could have caused injury but did not. Reporting it matters most, because it reveals the cause before anyone gets hurt.</p><p>The classic <b>Heinrich</b> pyramid: for every <b>serious injury</b> there are roughly <b>29</b> minor injuries and <b>300</b> no-injury incidents. The ratios are approximate, but the idea holds: reduce the small events and the big ones fall.</p>'],
+['Job Safety Analysis (JSA) and TBT','<p><b>JSA:</b> break the task into steps, then identify each step’s hazard and its control before starting.</p><ul><li><b>Preventive TBT:</b> before work, to prevent future injuries.</li><li><b>Corrective TBT:</b> after an incident or violation, to explain to the crew what happened and why.</li></ul>'],
+['Observation and violation reports, and Stop Work Authority','<ul><li><b>Observation report:</b> reports an unsafe act or condition.</li><li><b>Violation report:</b> issued to a named person, with name, ID number and department.</li><li><b>Stop Work Authority:</b> anyone may stop any work they see as unsafe, without blame.</li></ul>']],
+nums:[['Levels in the hierarchy of controls','5','NIOSH'],['Heinrich pyramid','1 : 29 : 300','Classic model'],['Risk matrix','5 × 5','Company-specific']],
+terms:[['Hazard','الخطر','Source of harm.'],['Risk','المخاطرة','Probability × severity of harm.'],['Near Miss','حادث وشيك','Could have caused injury but did not.'],['JSA / JHA','تحليل سلامة العمل','Task steps, hazards and controls.'],['TBT','اجتماع ما قبل العمل','A 5 to 10 minute safety talk.'],['Stop Work Authority','صلاحية إيقاف العمل','For anyone who sees danger.']],
+quiz:[['What is the most effective control in the hierarchy of controls?',['PPE','Administrative controls','Elimination','Engineering controls'],2,'Elimination removes the hazard completely, so it is the strongest. PPE is the weakest and the last line of defence.'],
+['Installing a guard around a rotating machine is which type of control?',['Administrative','Engineering','PPE','Substitution'],1,'A guard physically isolates the worker from the hazard, so it is an engineering control.'],
+['Risk equals:',['Hazard + severity','Probability × severity','Number of incidents','Severity only'],1,'Risk = probability of harm × severity of harm.'],
+['A worker not wearing a hard hat is:',['Unsafe Condition','Unsafe Act','Near Miss','Hazard ID'],1,'It comes from the person, so it is an unsafe act.'],
+['Rebar scattered on the floor is:',['Unsafe Act','Unsafe Condition','Violation','LTI'],1,'It is a condition of the workplace, so it is an unsafe condition.'],
+['In a 5×5 matrix, probability 4 and severity 4 give:',['8 medium','16 high','12 medium','20 high'],1,'4 × 4 = 16, which falls in the high band (15 to 25) in most matrices.'],
+['Why report a near miss?',['To punish the person','To fix the cause before an injury happens','It does not need reporting','For insurance only'],1,'A near miss shows the cause for free, before it costs an injury.'],
+['A corrective TBT is held:',['Only before the project starts','After an incident or violation, to explain the cause to the crew','Once a year','For management only'],1,'Corrective comes after the problem; preventive comes before it.']]},
+height:{t:'Work at Height, Scaffolds & Ladders',intro:'Falls are among the top causes of workplace deaths. Here are the limits, the numbers, and how to choose fall protection.',
+sec:[['When is fall protection required?','<ul><li><b>General industry (factories):</b> from <b>4 ft (1.2 m)</b> and above (OSHA 1910.28).</li><li><b>Construction:</b> from <b>6 ft (1.8 m)</b> (OSHA 1926.501).</li><li><b>Scaffolds:</b> above <b>10 ft (3.1 m)</b> (OSHA 1926.451).</li></ul><div class="note">Many companies use 1.8 m as a single limit; follow your company system.</div>'],
+['Guardrails','<ul><li>Top rail height <b>42 in (1.1 m) ± 3</b>.</li><li>Withstands a force of <b>200 lb (890 N)</b>.</li><li>Midrail <b>halfway</b> between top rail and floor.</li><li>Toeboard at least <b>3.5 in (9 cm)</b> high.</li></ul><p>Window, door and floor openings: a fixed barrier or a strong, marked cover.</p>'],
+['Personal fall arrest system (PFAS)','<ul><li><b>Full body harness</b> only; a body belt is not allowed for fall arrest.</li><li>A shock-absorbing <b>lanyard</b>, or an <b>SRL</b> (self-retracting lifeline).</li><li><b>Locking snap hooks</b> only.</li><li>Anchorage rated <b>5,000 lb (22.2 kN)</b> per worker.</li><li>Free fall no more than <b>6 ft (1.8 m)</b>; deceleration distance no more than <b>3.5 ft (1.07 m)</b>.</li><li>Maximum arresting force on the body <b>1,800 lb (8 kN)</b>.</li><li>Anchor above shoulder level where possible.</li></ul>'],
+['Rescue and suspension trauma','<p>OSHA requires <b>prompt rescue</b>. A worker hanging in a harness pools blood in the legs and may faint; this is <b>suspension trauma</b> and it can be fatal. The rescue plan must be ready before work starts, and the aim is to rescue as fast as possible; many bodies recommend under 15 minutes.</p>'],
+['Scaffolds','<ul><li>Supports <b>4 times</b> the maximum intended load.</li><li><b>Fully planked</b> deck.</li><li>Guardrail between <b>38 and 45 in</b> for scaffolds made after 2000.</li><li>Inspected by a <b>competent person before each shift</b>.</li><li>Access ladder when the platform is more than <b>2 ft (0.6 m)</b> above or below the access point.</li><li>Stands on <b>base plates and mudsills</b>.</li><li>If height is more than <b>4 times the base width</b>, it must be tied or braced.</li><li>Scaffold tag (company-specific): <b>green</b> safe, <b>yellow</b> conditional (e.g. harness), <b>red</b> do not use.</li><li><b>Fixed scaffold</b> is static; a <b>mobile scaffold</b> has wheels that must be locked before climbing, and it must never be moved with someone on it.</li></ul>'],
+['Ladders','<ul><li>The ladder extends <b>3 ft (0.9 m)</b> above the landing.</li><li><b>1 to 4 rule:</b> the base sits a quarter of the working length from the wall.</li><li>Rungs <b>10 to 14 in</b> apart.</li><li>Never stand on the <b>top step</b> of a stepladder.</li><li>Do not carry anything that upsets your balance.</li><li>Near electricity: a <b>non-conductive</b> (fibreglass) ladder.</li><li>A defective ladder is tagged "<b>Do Not Use</b>" and removed.</li><li><b>Ladders made from rebar are prohibited</b>; they are not certified.</li><li>Fixed ladders over <b>24 ft (7.3 m)</b> need a fall arrest or ladder safety system.</li></ul>']],
+nums:[['Fall limit (general industry)','4 ft / 1.2 m','1910.28'],['Fall limit (construction)','6 ft / 1.8 m','1926.501'],['Scaffolds','10 ft / 3.1 m','1926.451'],['Top rail height','42 in ± 3','1926.502'],['Top rail strength','200 lb','890 N'],['Toeboard','≥ 3.5 in','9 cm'],['Anchorage','5,000 lb','22.2 kN'],['Free fall','≤ 6 ft','1.8 m'],['Deceleration','≤ 3.5 ft','1.07 m'],['Arresting force','≤ 1,800 lb','8 kN'],['Scaffold load','× 4','1926.451'],['Ladder above edge','3 ft','0.9 m'],['Ladder angle','1 : 4','quarter of length'],['Rung spacing','10–14 in','1926.1053']],
+terms:[['Full Body Harness','حزام الجسم الكامل','The only harness allowed for fall arrest.'],['Lanyard','لاين يارد','Connects the harness to the anchor.'],['SRL','حبل ذاتي الانسحاب','Locks instantly in a fall.'],['Snap Hook','سناب هوك','Locks automatically.'],['Anchor Point','نقطة تثبيت','5,000 lb per worker.'],['Suspension Trauma','صدمة التعليق','Blood pooling in the legs.'],['Toeboard','لوح القدم','Stops tools falling.'],['Mudsill','قاعدة خشبية','Spreads the scaffold load.']],
+quiz:[['In general industry (factories), fall protection is required from:',['2 ft','4 ft (1.2 m)','10 ft','20 ft'],1,'OSHA 1910.28: from 4 ft and above.'],
+['An anchorage must support, per worker:',['1,800 lb','5,000 lb','500 lb','10,000 lb'],1,'OSHA 1926.502: 5,000 lb (22.2 kN) per worker.'],
+['Maximum free fall allowed in a fall arrest system:',['3 ft','6 ft','10 ft','12 ft'],1,'OSHA: free fall must not exceed 6 ft (1.8 m).'],
+['Top rail height per OSHA 1926.502:',['36 in','42 in ± 3','50 in','30 in'],1,'42 in (1.1 m) with a 3 in tolerance.'],
+['A ladder has a working length of 8 m. How far is its base from the wall?',['1 m','2 m','4 m','0.5 m'],1,'The 1 to 4 rule: a quarter of the length = 2 m.'],
+['A scaffold must support:',['Twice the load','4 times the intended load','The same load','10 times'],1,'OSHA 1926.451: four times the maximum intended load.'],
+['When is a scaffold inspected?',['Once a month','Before each shift, by a competent person','Only when erected','Every week'],1,'OSHA 1926.451: by a competent person before each shift.'],
+['A worker is hanging in a harness after a fall. What is the biggest danger if rescue is delayed?',['Cold','Suspension trauma','Hunger','None, he is tied off'],1,'Hanging pools blood in the legs and can be fatal, so rescue must be prompt.']]},
+confined:{t:'Confined Spaces',intro:'Most deaths here are would-be rescuers who rush in without breathing apparatus. The rule: nobody enters without a permit, a gas test and a rescue plan.',
+sec:[['What is a confined space?','<p>Under OSHA 1910.146, all <b>3 conditions</b> must apply:</p><ol><li>Large enough for a person to enter bodily and work.</li><li>Limited or restricted means of entry or exit.</li><li>Not designed for continuous occupancy.</li></ol><p>Examples: tanks, silos, pits, manholes, sewers, large concrete mixers.</p>'],
+['When is a permit required?','<p>If <b>at least one</b> of these exists:</p><ol><li>A hazardous atmosphere, actual or potential.</li><li>A material that could engulf the entrant (sand, cement, grain).</li><li>An internal shape that could trap or asphyxiate (converging walls or a sloping floor).</li><li>Any other serious hazard.</li></ol>'],
+['Hazardous atmosphere and testing order','<ul><li><b>Oxygen:</b> below <b>19.5%</b> or above <b>23.5%</b> = hazardous.</li><li><b>Flammable gases:</b> above <b>10% of the LEL/LFL</b> = hazardous.</li><li><b>Toxic gases:</b> above the permissible exposure limit. Common detector alarm settings are around 10 ppm for H2S and 35 ppm for CO; check your detector and company settings.</li></ul><p><b>The testing order is mandatory:</b> <b>oxygen first</b>, then <b>flammables</b>, then <b>toxics</b>. Test before entry and continuously during work.</p>'],
+['Roles','<ul><li><b>Entrant:</b> the person who goes in.</li><li><b>Attendant:</b> <b>stays outside at all times</b>, never enters to rescue, and keeps in contact with the entrant.</li><li><b>Entry supervisor:</b> signs the permit and checks the conditions are met.</li><li><b>Rescue team:</b> trained and equipped.</li></ul>'],
+['Before entry','<ol><li>A signed entry permit.</li><li>Isolate all energy and material sources (LOTO) and empty the lines.</li><li>Ventilate.</li><li>Test the atmosphere in the correct order.</li><li>An attendant outside, with a means of communication.</li><li>Rescue equipment ready (tripod, winch, harness), plus breathing apparatus when needed.</li></ol><div class="note">Never enter to rescue a colleague without breathing apparatus and a plan; you will become the second victim.</div>']],
+nums:[['Safe oxygen','19.5–23.5%','1910.146'],['Flammables','< 10% LFL','1910.146'],['Testing order','O₂ → LEL → Toxic','1910.146'],['Confined space conditions','3','1910.146'],['Permit triggers','1 of 4','1910.146']],
+terms:[['Confined Space','مكان مغلق','3 conditions.'],['Permit Space','مكان يحتاج تصريح','Has 1 of 4 hazards.'],['LEL / LFL','الحد الأدنى للاشتعال','Lowest concentration that can ignite.'],['Entrant','الداخل','Works inside.'],['Attendant','المراقب','Stays outside.'],['Engulfment','الغمر','Material burying the entrant.'],['Tripod','حامل ثلاثي','For vertical retrieval.'],['Gas Detector','جهاز كشف الغازات','Monitors the atmosphere continuously.']],
+quiz:[['Safe oxygen range per OSHA:',['16% to 21%','19.5% to 23.5%','21% to 25%','Anything above 15%'],1,'OSHA 1910.146: below 19.5% or above 23.5% = hazardous atmosphere.'],
+['What is the atmospheric testing order?',['Toxic, oxygen, flammable','Oxygen, flammable, toxic','Flammable first','Order does not matter'],1,'This order is set in 1910.146(d)(5)(iii).'],
+['A flammable gas becomes hazardous above:',['50% of LEL','10% of LEL','100% of LEL','1% of LEL'],1,'OSHA: above 10% of the lower flammable limit.'],
+['The entrant collapses. What does the attendant do?',['Goes in to rescue immediately','Stays outside, calls rescue, and uses retrieval equipment from outside','Leaves to find help','Waits'],1,'The attendant always stays outside; most deaths are people who entered to rescue without protection.'],
+['Which of these is NOT a confined space condition?',['Limited entry','Not designed for continuous occupancy','Poor lighting','A person can enter bodily'],2,'The three conditions: a person can enter, limited entry/exit, not for continuous occupancy.'],
+['A cement silo where cement could collapse onto the entrant. This hazard is:',['Engulfment','LOTO','Hot work','Near miss'],0,'Engulfment is one of the permit-space conditions.'],
+['Before entering a large mixer, the first step is:',['Go in and look','Isolate energy (LOTO) and get an entry permit','Run the mixer slowly','A hard hat is enough'],1,'All energy must be isolated and a permit issued before any entry.'],
+['Why is ventilation alone not enough?',['It is expensive','You must prove with testing that the air is safe, before and during work','It is harmful','It is always enough'],1,'Ventilation improves the air; only testing proves it is safe.']]}
+};
+const OLDLQ=[
+{en:['When must a hook be rejected per OSHA 1910.184?',['Opened more than 5%','Opened more than 15% or twisted more than 10°','Faded colour','After one year of use'],1,'OSHA 1910.184: reject if the throat is opened more than 15% or twisted more than 10°.'],ar:['متى يرفض الهوك حسب OSHA؟',['إذا انفتح أكثر من 5%','إذا انفتح أكثر من 15% أو التوى أكثر من 10°','إذا صار لونه باهت','بعد سنة من الاستخدام'],1,'OSHA 1910.184: يرفض إذا انفتح أكثر من 15% من فتحته الطبيعية أو التوى أكثر من 10 درجات.']},
+{en:['A wire rope sling is rejected when it has:',['One broken wire','10 broken wires in one lay, or 5 in one strand','Dust on it','Any light rust'],1,'This is the OSHA 1910.184 limit.'],ar:['السلنق السلك يرفض إذا فيه:',['سلك واحد مقطوع','10 أسلاك مقطوعة في لفة واحدة أو 5 في جديلة واحدة','غبار عليه','أي صدأ خفيف'],1,'هذا حد OSHA 1910.184 بالضبط.']},
+{en:['The bow shackle pin is lost. What do you do?',['Fit a bolt of the same size','Stop and get an original pin or a new shackle','Tie it with wire','Carry on carefully'],1,'The pin must be original and rated; an ordinary bolt can break under load.'],ar:['مسمار البو شكل ضاع، وش تسوي؟',['تحط برغي بنفس المقاس','توقف وتجيب مسمار أصلي أو بو شكل جديد','تربطه بسلك','تكمّل بحذر'],1,'المسمار لازم يكون أصلي ومقنن، والبرغي العادي ممكن ينكسر تحت الحمل.']},
+{en:['At a sling angle of 30° from horizontal, the tension on each leg:',['Halves','Roughly doubles (× 2)','Does not change','Rises 10%'],1,'The angle factor at 30° is 2, so tension doubles.'],ar:['زاوية السلنق 30° من الأفق، الشد على كل رجل:',['ينقص للنص','يتضاعف تقريباً (× 2)','ما يتغير','يزيد 10%'],1,'معامل الزاوية عند 30° = 2، يعني ضعف الشد.']},
+{en:['Minimum crane clearance from a 132 kV power line:',['10 ft','15 ft','20 ft','5 ft'],1,'OSHA table: over 50 to 200 kV = 15 ft.'],ar:['وش أقل مسافة للكرين من خط كهرباء جهده 132 كيلوفولت؟',['10 أقدام','15 قدم','20 قدم','5 أقدام'],1,'جدول OSHA: من 50 إلى 200 كيلوفولت = 15 قدم.']},
+{en:['The purpose of a tag line is:',['To fix the load to the ground','To control the load from a distance without touching it','To lift extra load','To replace a sling'],1,'It stops the load spinning and keeps the worker away from the suspended load.'],ar:['فائدة التاق لاين:',['تثبيت الحمل على الأرض','التحكم في حركة الحمل من بعيد بدون ما تلمسه','رفع حمل إضافي','بديل عن السلنق'],1,'يمنع لف الحمل ويبعد العامل عن الحمل المعلّق.']}
+];
 
 const IMGB=/pages\.dev$/.test(location.hostname)?'https://cdn.jsdelivr.net/gh/iifob/euch0fight@safety-media/lift/':'lift/';
 let LANG='ar';try{LANG=localStorage.getItem('sa-lang')||'ar'}catch(e){}
-const LX={ar:{title:'الرفع وأدوات الرفع',sub:'عرض قسم السلامة في ARA، معاد صياغته مع صور حقيقية',p1:'الجزء الأول: سلامة الرفع',p2:'الجزء الثاني: سلامة أدوات الرفع (Rigging)',quiz:'اختبار العرض',back:'← المسار',sw:'English',src:'المصدر: عرض قسم السلامة في ARA. الأرقام الخاصة بالشركة (مثل سرعة الرياح 32 كم/س ونقاط LFT) حسب تعليمات ARA.',q:'سؤال',of:'من',next:'السؤال التالي',res:'شوف النتيجة',ok:'صح',no:'غلط',again:'أعد الاختبار',exit:'خروج',right:'صح',card:'اختبار',study:'ادرس العرض'},
-en:{title:'Lifting & Rigging Safety',sub:'ARA HSE presentation, rewritten with real photos',p1:'Part 1: Lifting Safety',p2:'Part 2: Rigging Safety',quiz:'Presentation quiz',back:'← Course map',sw:'عربي',src:'Source: ARA HSE Department presentation. Company-specific values (e.g. the 32 km/h wind limit and LFT lifting points) follow ARA instructions.',q:'Question',of:'of',next:'Next question',res:'See result',ok:'Correct',no:'Wrong',again:'Retake quiz',exit:'Exit',right:'correct',card:'Quiz',study:'Study'}};
+const LX={ar:{title:'الرفع والكرينات وأدوات الرفع',sub:'مبني على عرض قسم السلامة في ARA، معاد صياغته بصور حقيقية',p1:'الجزء الأول: سلامة الرفع',p2:'الجزء الثاني: سلامة أدوات الرفع (Rigging)',quiz:'اختبار العرض',back:'← المسار',sw:'English',src:'المصدر: عرض قسم السلامة في ARA. الأرقام الخاصة بالشركة (مثل سرعة الرياح 32 كم/س ونقاط LFT) حسب تعليمات ARA.',q:'سؤال',of:'من',next:'السؤال التالي',res:'شوف النتيجة',ok:'صح',no:'غلط',again:'أعد الاختبار',exit:'خروج',right:'صح',card:'اختبار',study:'ادرس العرض'},
+en:{title:'Lifting, Cranes & Rigging',sub:'Based on the ARA HSE presentation, rewritten with real photos',p1:'Part 1: Lifting Safety',p2:'Part 2: Rigging Safety',quiz:'Presentation quiz',back:'← Course map',sw:'عربي',src:'Source: ARA HSE Department presentation. Company-specific values (e.g. the 32 km/h wind limit and LFT lifting points) follow ARA instructions.',q:'Question',of:'of',next:'Next question',res:'See result',ok:'Correct',no:'Wrong',again:'Retake quiz',exit:'Exit',right:'correct',card:'Quiz',study:'Study'}};
 const LIFT=[
 {p:1,img:['crane-site2'],en:['Objectives','',['Refresh the essential knowledge of lifting safety.','Recognise the main types of lifting equipment.','Stay up to date with local and international standards and requirements.','Review the ARA lifting risk assessment.']],ar:['الأهداف','',['تجديد المعلومات الأساسية في سلامة الرفع.','التعرّف على أنواع معدات الرفع الرئيسية.','الاطلاع على المعايير والمتطلبات المحلية والدولية.','مراجعة تقييم مخاطر الرفع في ARA.']]},
 {p:1,img:['crane-site'],en:['Lifting Operations Overview','A lifting operation is any activity that raises, lowers or moves a load, whether by equipment or by hand. It ranges from simple manual handling to complex crane work. Erecting precast elements involves many of these operations, and some tasks also require lifting people to work at height.',[]],ar:['نظرة عامة على عمليات الرفع','عملية الرفع هي أي نشاط يتم فيه رفع حمل أو إنزاله أو تحريكه، سواء بالمعدات أو باليد. تبدأ من المناولة اليدوية البسيطة وتصل إلى أعمال الكرينات المعقدة. تركيب العناصر الخرسانية الجاهزة يشمل كثيراً من هذه العمليات، وبعض المهام تتطلب رفع أشخاص للعمل على ارتفاع.',[]]},
@@ -407,47 +418,136 @@ const LQ=[
 {en:['Where must the load sit on a hook?',['On the tip','In the bowl (base)','On the latch','Anywhere'],1,'Tip loading is prohibited unless the hook is designed for it.'],ar:['وين لازم يكون الحمل في الهوك؟',['على الطرف','في القاع','على القفل','أي مكان'],1,'التحميل على الطرف ممنوع إلا إذا الهوك مصمم لذلك.']},
 {en:['Which lifting points are authorised for precast elements at ARA?',['Any edge of the element','LFT1 to LFT12 as per fabrication drawings','Whatever the rigger chooses','Reinforcement bars'],1,'Follow the fabrication drawings; stop work if unsure.'],ar:['وش نقاط الرفع المعتمدة للعناصر الخرسانية في ARA؟',['أي حافة','LFT1 إلى LFT12 حسب رسومات التصنيع','اللي يختاره الريقر','حديد التسليح'],1,'اتبع رسومات التصنيع، وأوقف الشغل إذا ما تأكدت.']}
 ];
-function setLang(l){LANG=l;try{localStorage.setItem('sa-lang',l)}catch(e){};route()}
+
 function liftView(){
- const X=LX[LANG],rt=LANG==='ar';let part=0,n=0;
- const cards=LIFT.map((c,i)=>{const d=c[LANG];let h='';if(c.p!==part){part=c.p;h+=`<h2 class="lp">${c.p===1?X.p1:X.p2}</h2>`}n++;
-  return h+`<article class="lc"><div class="ln">${n}</div><div class="lcb"><h3>${d[0]}</h3>${d[1]?`<p>${d[1]}</p>`:''}${d[2].length?`<ul>${d[2].map(b=>`<li>${b}</li>`).join('')}</ul>`:''}${c.img.length?`<div class="lim lim${Math.min(c.img.length,3)}">${c.img.map(m=>`<a href="${IMGB+m}.jpg" target="_blank" rel="noopener"><img loading="lazy" src="${IMGB+m}.jpg" alt="${d[0]}"></a>`).join('')}</div>`:''}${c.cap?`<div class="lcap">${c.cap}</div>`:''}</div></article>`}).join('');
- app.innerHTML=`<section class="band"><div class="wrap" dir="${rt?'rtl':'ltr'}" lang="${LANG}">
- <div class="row" style="justify-content:space-between;margin-bottom:16px"><a class="btn g" href="#">${X.back}</a><button class="btn y" id="lsw">${X.sw}</button></div>
- <div class="mhead">${sign('tri',C.yel,'lift')}<div><h2>${X.title}</h2><p style="margin:6px 0 0">${X.sub}</p></div></div>
+ const X=LX[LANG],U=UI[LANG];let part=0,n=0;const F=FIGS().lift||[];const ph=['',X.p1,X.p2,LANG==='en'?'Part 3: Verified extras (OSHA)':'الجزء الثالث: إضافات موثقة (OSHA)'];
+ const cards=LIFT.map(c=>{const d=c[LANG];let h='';if(c.p!==part){part=c.p;h+=`<h2 class="lp">${ph[c.p]}</h2>`}n++;
+  return h+`<article class="lc"><div class="ln">${n}</div><div class="lcb"><h3>${d[0]}</h3>${d[1]?`<p>${d[1]}</p>`:''}${d[2].length?`<ul>${d[2].map(b=>`<li>${b}</li>`).join('')}</ul>`:''}${c.fig!=null&&F[c.fig]?`<figure class="fig">${F[c.fig]}</figure>`:''}${c.vid?`<video class="lvid" controls playsinline preload="none" poster="${IMGB+c.vid}.jpg" src="${IMGB+c.vid}.mp4"></video>`:''}${c.img.length?`<div class="lim lim${Math.min(c.img.length,3)}">${c.img.map(m=>`<a href="${IMGB+m}.jpg" target="_blank" rel="noopener"><img loading="lazy" src="${IMGB+m}.jpg" alt="${d[0]}"></a>`).join('')}</div>`:''}${c.cap?`<div class="lcap">${c.cap}</div>`:''}${c.ext?phHTML(c.ext):''}</div></article>`}).join('');
+ app.innerHTML=`<section class="band"><div class="wrap">
+ <div class="row" style="margin-bottom:16px"><a class="btn g" href="#">${U.back}</a></div>
+ <div class="mhead">${sign('tri',C.yel,'lift')}<div><h2>${X.title}</h2><div class="en">${LANG==='en'?'الرفع وأدوات الرفع':'Lifting & Rigging Safety'}</div><p style="margin:6px 0 0">${X.sub}</p></div></div>
  <div class="lwrap">${cards}</div>
  <p class="src" style="margin-top:18px">${X.src}</p>
- <div class="row"><a class="btn y" href="#q-ara-lift">${X.quiz} (${LQ.length})</a></div>
+ <div class="row"><a class="btn y" href="#q-lift">${U.startq(LQ.length)}</a><a class="btn g" href="#${M[2].id}">${U.nextm}</a></div>
  </div></section>`;
- document.getElementById('lsw').onclick=()=>setLang(LANG==='ar'?'en':'ar');
  scrollTo(0,0);
 }
-function liftQuiz(){
- const X=LX[LANG],rt=LANG==='ar';const qs=shuffle(LQ.map(q=>q[LANG]));let k=0,right=0,ans=false;
- const W=h=>`<section class="band"><div class="wrap quiz" dir="${rt?'rtl':'ltr'}" lang="${LANG}">${h}</div></section>`;
+function liftQuiz(){return quiz('lift')}
+MEN.lift={t:'Lifting, Cranes & Rigging'};
+const WC='https://commons.wikimedia.org/wiki/File:';
+const PH={
+risk:{0:[{u:'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/A_warning_sign_in_Singapore%27s_construction_site.jpg/960px-A_warning_sign_in_Singapore%27s_construction_site.jpg',f:"A warning sign in Singapore's construction site.jpg"}],
+ 1:[{u:'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Machine_safety_guard.jpg/960px-Machine_safety_guard.jpg',f:'Machine safety guard.jpg'}],
+ 3:[{u:'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Cologne_Germany_Industrial-work-with-Personal-Protective-Equipment-02.jpg/960px-Cologne_Germany_Industrial-work-with-Personal-Protective-Equipment-02.jpg',f:'Cologne Germany Industrial-work-with-Personal-Protective-Equipment-02.jpg',c:'CEphoto, Uwe Aranas · CC BY-SA 3.0'}],
+ 5:[{u:'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Savannah_Safety_Briefing_%287487471772%29.jpg/960px-Savannah_Safety_Briefing_%287487471772%29.jpg',f:'Savannah Safety Briefing (7487471772).jpg',c:'ENERGY.GOV · Public domain'}]},
+height:{0:[{u:'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Residential_construction_fall_prevention_%289253627281%29.jpg/960px-Residential_construction_fall_prevention_%289253627281%29.jpg',f:'Residential construction fall prevention (9253627281).jpg'}],
+ 2:[{u:'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Construction_worker_harness_%289253634989%29.jpg/960px-Construction_worker_harness_%289253634989%29.jpg',f:'Construction worker harness (9253634989).jpg'},{u:'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Residential_construction_fall_arrest_system_%289256413286%29.jpg/960px-Residential_construction_fall_arrest_system_%289256413286%29.jpg',f:'Residential construction fall arrest system (9256413286).jpg'}],
+ 3:[{u:'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Cologne_Germany_Industrial-work-with-Personal-Protective-Equipment-01.jpg/960px-Cologne_Germany_Industrial-work-with-Personal-Protective-Equipment-01.jpg',f:'Cologne Germany Industrial-work-with-Personal-Protective-Equipment-01.jpg',c:'CEphoto, Uwe Aranas · CC BY-SA 3.0'}],
+ 4:[{u:'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Worker_at_Scaffolding_in_T%C5%99eb%C3%AD%C4%8D%2C_T%C5%99eb%C3%AD%C4%8D_District.jpg/960px-Worker_at_Scaffolding_in_T%C5%99eb%C3%AD%C4%8D%2C_T%C5%99eb%C3%AD%C4%8D_District.jpg',f:'Worker at Scaffolding in Třebíč, Třebíč District.jpg'},{u:'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Subscription_Rooms_auditorium_mobile_Scaffold_Tower_Stroud_Gloucestershire_England_01.jpg/960px-Subscription_Rooms_auditorium_mobile_Scaffold_Tower_Stroud_Gloucestershire_England_01.jpg',f:'Subscription Rooms auditorium mobile Scaffold Tower Stroud Gloucestershire England 01.jpg'}],
+ 5:[{u:'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Leiter_in_Baugrube_Eppenreuther_Stra%C3%9Fe_20241215_HOF8666_RAW-Export_Ausschnitt_bearbeitet.jpg/960px-Leiter_in_Baugrube_Eppenreuther_Stra%C3%9Fe_20241215_HOF8666_RAW-Export_Ausschnitt_bearbeitet.jpg',f:'Leiter in Baugrube Eppenreuther Straße 20241215 HOF8666 RAW-Export Ausschnitt bearbeitet.jpg',c:'PantheraLeo1359531 · CC BY 4.0'}]},
+confined:{0:[{u:'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Confined_space_warning_01.jpg/960px-Confined_space_warning_01.jpg',f:'Confined space warning 01.jpg',c:'Joe Mabel · CC BY-SA 3.0'}],
+ 1:[{u:'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Confined_Space_Operation.jpg/960px-Confined_Space_Operation.jpg',f:'Confined Space Operation.jpg',c:'Verchital · CC BY-SA 4.0'}],
+ 2:[{u:'https://upload.wikimedia.org/wikipedia/commons/8/83/KP836_Portable_Multi-gas_Detector.jpg',f:'KP836 Portable Multi-gas Detector.jpg',c:'SabirovaNigora · CC BY 4.0'}],
+ 3:[{u:'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Sewer_worker_in_San_Francisco_%284434054443%29.jpg/960px-Sewer_worker_in_San_Francisco_%284434054443%29.jpg',f:'Sewer worker in San Francisco (4434054443).jpg'}],
+ 4:[{u:'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Lockout_Station_at_National_Synchrotron_Light_Source_II.jpg/960px-Lockout_Station_at_National_Synchrotron_Light_Source_II.jpg',f:'Lockout Station at National Synchrotron Light Source II.jpg',c:'Henrysz · CC BY 4.0'}]}};
+const EQX=[{u:'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/JCB_S1930E_Scissor_Lift_at_Rajiv_Gandhi_International_Airport%2C_hyderabad.jpg/960px-JCB_S1930E_Scissor_Lift_at_Rajiv_Gandhi_International_Airport%2C_hyderabad.jpg',f:'JCB S1930E Scissor Lift at Rajiv Gandhi International Airport, hyderabad.jpg',n:['الرافعة المقصية','Scissor lift']},
+{u:'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/LGMG_AR14J-H_articulating_boom_lift_in_the_Netherlands.jpg/960px-LGMG_AR14J-H_articulating_boom_lift_in_the_Netherlands.jpg',f:'LGMG AR14J-H articulating boom lift in the Netherlands.jpg',c:'Alexis Jazz · CC BY 4.0',n:['رافعة بذراع (Boom Lift)','Boom lift']},
+{u:'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Red_Tower_Crane_-_Knoxville%2C_Tennessee_-_October_18%2C_2014.jpg/960px-Red_Tower_Crane_-_Knoxville%2C_Tennessee_-_October_18%2C_2014.jpg',f:'Red Tower Crane - Knoxville, Tennessee - October 18, 2014.jpg',c:'Lee Ann Ratledge · CC BY 4.0',n:['الكرين البرجي','Tower crane']},
+{u:'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Gantry_crane_at_Vejle_harbor.JPG/960px-Gantry_crane_at_Vejle_harbor.JPG',f:'Gantry crane at Vejle harbor.JPG',c:'Alf van Beem · CC0',n:['الكرين الجسري','Gantry crane']},
+{u:'https://upload.wikimedia.org/wikipedia/commons/6/66/Electric-chain-hoist-hoist-elektrik-rantai.jpg',f:'Electric-chain-hoist-hoist-elektrik-rantai.jpg',c:'Aldifahri16 · CC BY-SA 4.0',n:['رافعة سلسلة (Hoist)','Chain hoist']},
+{u:'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Toyota_forklift_25_RSA_2003.jpg/960px-Toyota_forklift_25_RSA_2003.jpg',f:'Toyota forklift 25 RSA 2003.jpg',c:'Ossewa · CC BY 4.0',n:['الفوركلفت','Forklift']},
+{u:'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/JCB_telehandler_lifting_supplies_2.jpg/960px-JCB_telehandler_lifting_supplies_2.jpg',f:'JCB telehandler lifting supplies 2.jpg',c:'Grendelkhan · CC BY-SA 4.0',n:['التلي هاندلر','Telehandler']}];
+const OUTR={u:'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Outrigger_on_the_crane_-_geograph.org.uk_-_3238807.jpg/960px-Outrigger_on_the_crane_-_geograph.org.uk_-_3238807.jpg',f:'Outrigger on the crane - geograph.org.uk - 3238807.jpg',c:'Bill Nicholls · CC BY-SA 2.0',n:['رجل تثبيت الكرين (Outrigger) على قاعدة','Crane outrigger on a pad']};
+const phHTML=(list)=>`<div class="phg">${list.map(p=>`<figure class="ph"><img loading="lazy" src="${p.u}" alt="${p.n?p.n[LANG==='en'?1:0]:p.f}"><figcaption>${p.n?`<b>${p.n[LANG==='en'?1:0]}</b> · `:''}${UI[LANG].photo}: <a href="${WC+encodeURIComponent(p.f.replace(/ /g,'_'))}" target="_blank" rel="noopener">${p.c||'Wikimedia Commons'}</a></figcaption></figure>`).join('')}</div>`;
+LIFT[2].ext=EQX;LIFT[16].ext=[OUTR];
+LIFT.splice(16,0,{p:1,vid:'crane-video',img:[],en:['ARA Site Video','A crane lift on an ARA site (from the original presentation). Watch the set-up, the barricaded area and the load control.',[]],ar:['فيديو من موقع ARA','رفعة بالكرين في أحد مواقع ARA (من العرض الأصلي). لاحظ تجهيز الكرين والمنطقة المحاطة والتحكم في الحمل.',[]]});
+LIFT.push(
+{p:3,fig:0,img:[],en:['Rigging Assembly at a Glance','The hook, master link, sling legs and bow shackles connected to the designated lift points, with a tag line to control the load.',[]],ar:['أجزاء التعليق في رسمة وحدة','الهوك والماستر لينك وأرجل السلنق والبو شكل متصلة بنقاط الرفع المصممة، مع تاق لاين للتحكم في الحمل.',[]]},
+{p:3,fig:1,img:[],en:['Hook Rejection Limits (OSHA 1910.184)','',['Reject a hook whose throat has opened more than <b>15%</b> of its normal opening.','Reject a hook twisted more than <b>10°</b> from the plane of the unbent hook.','Reject wire rope with <b>10</b> randomly broken wires in one lay, or <b>5</b> in one strand in one lay.']],ar:['حدود رفض الهوك (OSHA 1910.184)','',['ارفض الهوك إذا انفتح فمه أكثر من <b>15%</b> من فتحته الطبيعية.','ارفض الهوك إذا التوى أكثر من <b>10°</b>.','ارفض السلك إذا فيه <b>10</b> أسلاك مقطوعة في لفة وحدة، أو <b>5</b> في جديلة وحدة.']]},
+{p:3,fig:2,img:[],en:['Exclusion Zone Under the Load','Nobody stands or passes under a suspended load. Use a tag line to guide the load from outside the zone.',[]],ar:['المنطقة الممنوعة تحت الحمل','ما أحد يوقف أو يمر تحت حمل معلّق. استخدم التاق لاين لتوجيه الحمل من برا المنطقة.',[]]},
+{p:3,fig:3,img:[],en:['Sling Angle and Tension','The lower the sling angle from horizontal, the higher the tension on each leg:',['60° → tension × 1.155','45° → tension × 1.414','30° → tension × 2 (each leg carries double its share)']],ar:['زاوية السلنق والشد','كل ما قلّت زاوية السلنق عن الأفق، زاد الشد على كل رجل:',['60° ← الشد × 1.155','45° ← الشد × 1.414','30° ← الشد × 2 (كل رجل تشيل ضعف نصيبها)']]},
+{p:3,fig:4,img:[],en:['Lifting Plan and Roles','',['The plan covers load weight, crane and radius, gear and its SWL, load path and area, and weather and wind.','A critical lift is commonly one above about 75% of crane capacity, a tandem lift, a lift near power lines, or over people and structures (the limit is company-specific).','Stop lifting when wind exceeds the crane manufacturer’s limit (ARA: 32 km/h).']],ar:['خطة الرفع والأدوار','',['الخطة تشمل وزن الحمل والكرين ونصف القطر والأدوات وقدرتها ومسار الحمل والمنطقة والطقس والرياح.','الرفع الحرج غالباً فوق 75% تقريباً من قدرة الكرين، أو بكرينين، أو قرب خطوط الكهرباء، أو فوق ناس ومنشآت (الحد حسب الشركة).','أوقف الرفع إذا الرياح تعدت حد الشركة المصنعة (في ARA: 32 كم/س).']]},
+{p:3,fig:5,img:[],en:['Clearance From Power Lines (OSHA 1926.1408)','Minimum distance between any part of the crane or load and the line:',['Up to 50 kV: 10 ft (3 m)','Over 50 to 200 kV: 15 ft (4.6 m)','Over 200 to 350 kV: 20 ft (6.1 m)','Over 350 to 500 kV: 25 ft (7.6 m)','Over 500 to 750 kV: 35 ft (10.7 m)','Over 750 to 1,000 kV: 45 ft (13.7 m)']],ar:['المسافة من خطوط الكهرباء (OSHA 1926.1408)','أقل مسافة بين أي جزء من الكرين أو الحمل والخط:',['حتى 50 كيلوفولت: 10 أقدام (3 م)','من 50 إلى 200: 15 قدم (4.6 م)','من 200 إلى 350: 20 قدم (6.1 م)','من 350 إلى 500: 25 قدم (7.6 م)','من 500 إلى 750: 35 قدم (10.7 م)','من 750 إلى 1,000: 45 قدم (13.7 م)']]},
+{p:3,fig:6,img:[],en:['Inspection Colour Code','A coloured tag on lifting gear shows it was inspected in the current period. The colour usually changes every 3 months, per company system. Gear with an old colour or no colour must not be used.',[]],ar:['كود ألوان الفحص','ملصق ملوّن على أدوات الرفع يعني إنها انفحصت في الفترة الحالية. اللون يتغيّر غالباً كل 3 شهور حسب نظام الشركة، والأداة اللي لونها قديم أو ما عليها لون ما تستخدم.',[]]});
+LQ.push(...OLDLQ);
+const LM=m=>LANG==='en'&&MEN[m.id]?Object.assign({},m,MEN[m.id]):m;
+const mq=m=>m.id==='lift'?LQ.map(q=>q[LANG]):LM(m).quiz;
+const total=()=>M.reduce((n,m)=>n+mq(m).length,0);
+function applyLang(){
+ const U=UI[LANG],en=LANG==='en';
+ document.documentElement.lang=LANG;document.documentElement.dir=en?'ltr':'rtl';
+ const r=document.getElementById('root');r.dir=en?'ltr':'rtl';
+ document.getElementById('st').textContent=U.site;document.getElementById('sd').textContent=U.tag;document.getElementById('ft').textContent=U.foot;
+ document.getElementById('lgb').textContent=U.sw;document.title=U.site;
+}
+function score(){
+ const U=UI[LANG],done=M.filter(m=>S[m.id]!=null).length;
+ const avg=done?Math.round(M.filter(m=>S[m.id]!=null).reduce((a,m)=>a+S[m.id],0)/done):0;
+ document.getElementById('score').innerHTML=`<div><b>${done}/${M.length+SOON.length}</b><span>${U.tested}</span></div><div><b>${done?avg+'%':'—'}</b><span>${U.avg}</span></div><div><b>${total()}</b><span>${U.qn}</span></div>`;
+}
+function home(){
+ const U=UI[LANG];
+ const st=M.map((m0,i)=>{const m=LM(m0);return `<a class="st" href="#${m.id}">${S[m.id]!=null?'<span class="dn">✓</span>':''}${sign(m.sh,m.col,m.g)}<span class="nm">${m.t}</span><span class="tg">${S[m.id]!=null?U.score+' '+S[m.id]+'%':U.sec+' '+(i+1)}</span></a>`}).join('')+SOON.map(s=>`<span class="st off">${soonSign(s)}<span class="nm">${LANG==='en'?SOONEN[s[0]]:s[1]}</span><span class="tg">${U.next}</span></span>`).join('');
+ const cards=M.map((m0,i)=>{const m=LM(m0),nl=m.id==='lift'?LIFT.length:m.sec.length,intro=m.id==='lift'?LX[LANG].sub:m.intro;return `<div class="card"><h3>${i+1}. ${m.t}</h3><p>${intro}</p><p>${nl} ${U.lessons} · ${mq(m0).length} ${U.qs}${S[m.id]!=null?' · '+U.score+' '+S[m.id]+'%':''}</p><div class="row"><a class="btn" href="#${m.id}">${U.study}</a><a class="btn g" href="#q-${m.id}">${U.quiz}</a></div></div>`}).join('');
+ app.innerHTML=`<section class="band"><div class="wrap"><h2 style="font-size:24px">${U.map}</h2><div class="map">${st}</div><div class="legend">${U.lg.map(x=>`<span>${x}</span>`).join('')}</div><div class="cards">${cards}<div class="card" style="background:var(--yel);color:var(--yelink);border:0"><h3>${U.all}</h3><p style="color:inherit">${U.allp(total())}</p><div class="row"><a class="btn" href="#q-all">${U.allb}</a></div></div></div></div></section>`;
+}
+function mod(m0){
+ if(m0.id==='lift')return liftView();
+ const U=UI[LANG],m=LM(m0),i=M.indexOf(m0),F=FIGS()[m.id]||[],P=PH[m.id]||{},nx=M[i+1]?LM(M[i+1]):null;
+ app.innerHTML=`<section class="band"><div class="wrap">
+ <div class="row" style="margin-bottom:16px"><a class="btn g" href="#">${U.back}</a></div>
+ <div class="mhead">${sign(m.sh,m.col,m.g)}<div><h2>${m.t}</h2><div class="en">${LANG==='en'?MEN[m.id]?M[i].t:'':m.en}</div><p style="margin:6px 0 0">${m.intro}</p></div></div>
+ <div class="lay"><div>
+ ${m.sec.map((s,ix)=>`<div class="sec"><h3>${s[0]}</h3>${s[1]}${F[ix]?`<figure class="fig">${F[ix]}</figure>`:''}${P[ix]?phHTML(P[ix]):''}</div>`).join('')}
+ <div class="sec"><h3>${U.terms}</h3><div class="terms">${m.terms.map(t=>`<div class="term"><b>${t[0]}</b><i>${t[1]}</i><p>${t[2]}</p></div>`).join('')}</div></div>
+ <div class="sec src"><h3 style="font-size:17px">${U.src}</h3>${m.src.map(s=>`<div><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></div>`).join('')}</div>
+ <div class="row"><a class="btn y" href="#q-${m.id}">${U.startq(m.quiz.length)}</a>${nx?`<a class="btn g" href="#${nx.id}">${U.nextm}</a>`:''}</div>
+ </div>
+ <aside class="key"><h3>${U.keys}</h3><table>${m.nums.map(n=>`<tr><td>${n[0]}<small>${n[2]}</small></td><td>${n[1]}</td></tr>`).join('')}</table></aside>
+ </div></div></section>`;
+ scrollTo(0,0);
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function quiz(id){
+ const U=UI[LANG],all=id==='all',m0=all?null:M.find(x=>x.id===id),m=m0?LM(m0):null;
+ const qs=all?shuffle(M.flatMap(x=>mq(x).map(q=>[...q,LM(x).t]))):mq(m0).map(q=>[...q,m.t]);
+ let k=0,right=0,ans=false;
  function draw(){
-  if(k>=qs.length){const p=Math.round(right/qs.length*100);S['ara-lift']=p;save();score();
-   app.innerHTML=W(`<div class="result"><div class="big">${p}%</div><h2 style="font-size:24px;margin:10px 0">${right} / ${qs.length}</h2><div class="row" style="justify-content:center"><a class="btn y" href="#q-ara-lift" id="again">${X.again}</a><a class="btn g" href="#ara-lift">${X.study}</a></div></div>`);
-   document.getElementById('again').onclick=e=>{e.preventDefault();liftQuiz()};return}
+  if(k>=qs.length){
+   const p=Math.round(right/qs.length*100);
+   if(!all){S[m.id]=p;save();score()}
+   const msg=p>=90?U.m90:p>=70?U.m70:U.m0;
+   app.innerHTML=`<section class="band"><div class="wrap quiz result"><div class="big">${p}%</div><h2 style="font-size:24px;margin:10px 0">${right} / ${qs.length}</h2><p>${msg}</p><div class="row" style="justify-content:center"><a class="btn y" href="#q-${id}" id="again">${U.again}</a>${all?'':`<a class="btn g" href="#${m.id}">${U.rev}</a>`}<a class="btn g" href="#">${U.back}</a></div></div></section>`;
+   document.getElementById('again').onclick=e=>{e.preventDefault();quiz(id)};
+   return;
+  }
   const q=qs[k];ans=false;
-  app.innerHTML=W(`<div class="row" style="justify-content:space-between"><a class="btn g" href="#ara-lift">${X.exit}</a><button class="btn g" id="lsw">${X.sw}</button><b>${X.q} ${k+1} ${X.of} ${qs.length}</b></div><div class="qbar"><i style="width:${k/qs.length*100}%"></i></div><div class="qq">${q[0]}</div><div>${shuffle(q[1].map((o,j)=>[o,j])).map(([o,j])=>`<button class="opt" style="text-align:${rt?'right':'left'}" data-j="${j}">${o}</button>`).join('')}</div><div id="fb"></div>`);
-  document.getElementById('lsw').onclick=()=>{LANG=LANG==='ar'?'en':'ar';try{localStorage.setItem('sa-lang',LANG)}catch(e){};liftQuiz()};
-  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(ans)return;ans=true;const j=+b.dataset.j,ok=j===q[2];if(ok)right++;
+  app.innerHTML=`<section class="band"><div class="wrap quiz">
+  <div class="row" style="justify-content:space-between"><a class="btn g" href="${all?'#':'#'+m.id}">${U.exit}</a><b>${U.q} ${k+1} ${U.of} ${qs.length}</b></div>
+  <div class="qbar"><i style="width:${k/qs.length*100}%"></i></div>
+  ${all?`<p style="color:var(--mut);margin:0 0 6px;font-size:14px">${q[4]}</p>`:''}
+  <div class="qq">${q[0]}</div>
+  <div id="opts">${shuffle(q[1].map((o,j)=>[o,j])).map(([o,j])=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</div>
+  <div id="fb"></div></div></section>`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+   if(ans)return;ans=true;const j=+b.dataset.j;const ok=j===q[2];if(ok)right++;
    app.querySelectorAll('.opt').forEach(x=>{const xj=+x.dataset.j;if(xj===q[2])x.classList.add('right');else if(xj===j)x.classList.add('wrong');x.disabled=true});
-   document.getElementById('fb').innerHTML=`<div class="exp"><b>${ok?X.ok:X.no}.</b> ${q[3]}</div><button class="btn y" id="nx">${k+1<qs.length?X.next:X.res}</button>`;
-   document.getElementById('nx').onclick=()=>{k++;draw();scrollTo(0,0)}});
+   document.getElementById('fb').innerHTML=`<div class="exp"><b>${ok?U.ok:U.no}.</b> ${q[3]}</div><button class="btn y" id="nx">${k+1<qs.length?U.nq:U.res}</button>`;
+   document.getElementById('nx').onclick=()=>{k++;draw();scrollTo(0,0)};
+  });
  }
  draw();scrollTo(0,0);
 }
-
 function route(){
- const h=location.hash.slice(1);
- if(h==='ara-lift')return liftView();if(h==='q-ara-lift')return liftQuiz();
+ applyLang();score();
+ let h=location.hash.slice(1);if(h==='ara-lift')h='lift';if(h==='q-ara-lift')h='q-lift';
  if(h.startsWith('q-')){const id=h.slice(2);if(id==='all'||M.some(m=>m.id===id))return quiz(id)}
  const m=M.find(x=>x.id===h);if(m)return mod(m);
  home();
 }
-score();route();addEventListener('hashchange',route);
+document.getElementById('lgb').onclick=()=>{LANG=LANG==='ar'?'en':'ar';try{localStorage.setItem('sa-lang',LANG)}catch(e){};const y=scrollY;route();scrollTo(0,y)};
+route();addEventListener('hashchange',route);
+
 }
 </script>
 
