@@ -50,6 +50,10 @@ dialog::backdrop{background:#000a;backdrop-filter:blur(6px)}
 .mi{width:20px;height:20px;vertical-align:-4px;margin:0 2px;stroke-width:2.6}
 footer .mi{width:15px;height:15px;vertical-align:-2px}
 .seal{width:78px;height:78px;filter:drop-shadow(0 0 12px #a9c2e2aa)}
+.tk{text-align:center}.tk b.num{display:block;font-size:58px;line-height:1.1}.tk small{color:var(--m);display:block;margin-top:4px}
+.tk.now{background:linear-gradient(135deg,#f4f7fb,#8ea6c4);color:#141b24;animation:pl 1.2s ease-in-out infinite}.tk.now small{color:#2b3849}
+@keyframes pl{50%{transform:scale(1.03);box-shadow:0 0 45px #b9cbe2aa}}
+.acts{display:flex;gap:6px;flex-shrink:0}.acts button{padding:8px 10px;font-size:13px}
 </style>
 </head>
 <body>
@@ -58,6 +62,8 @@ footer .mi{width:15px;height:15px;vertical-align:-2px}
 <main>
 <div class="hero"></div>
 <div class="head"><img class="av" src="data:image/jpeg;base64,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" alt="Reminisce"><h1>عيادة النفسية</h1><div class="sub">Reminisce</div></div>
+
+<div id="tickets"></div>
 
 <section class="card"><h2><b>1</b>اختر الدكتور</h2>
 <div class="grid" id="docs">
@@ -77,7 +83,7 @@ footer .mi{width:15px;height:15px;vertical-align:-2px}
 <footer>العيادة مساحة سوالف وفضفضة داخل السيرفر وما تغني عن المختص.<br>لو تحتاج مساعدة نفسية عاجلة كلّم <a href="tel:937">937</a><br><a href="#" id="adm"><svg class="mi" viewBox="0 0 48 48" fill="none" stroke="url(#g)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="11" y="21" width="26" height="20" rx="5"/><path d="M16 21v-6a8 8 0 0 1 16 0v6M24 29v5"/></svg> دخول الدكاترة</a></footer>
 </main>
 
-<dialog id="done"><div class="ok"><svg class="seal" viewBox="0 0 48 48" fill="none" stroke="url(#g)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="15" opacity=".5"/><path d="m16 24 6 6 11-12"/></svg></div><h2>تم تسجيل موعدك</h2><p id="sum" style="line-height:2"></p><br><button class="go" onclick="done.close()">تمام</button></dialog>
+<dialog id="done"><div class="ok"><svg class="seal" viewBox="0 0 48 48" fill="none" stroke="url(#g)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="15" opacity=".5"/><path d="m16 24 6 6 11-12"/></svg></div><h2>وصل طلبك</h2><p style="color:var(--m)">خلّ الصفحة مفتوحة، بيطلع لك دورك هنا</p><p id="sum" style="line-height:2"></p><br><button class="go" onclick="done.close()">تمام</button></dialog>
 <dialog id="panel"><h2>لوحة الدكاترة</h2><input id="pw" type="password" placeholder="الرمز"><button class="go" id="open">دخول</button><div class="msg" id="pmsg"></div><div id="list"></div><br><button onclick="panel.close()">إغلاق</button></dialog>
 
 <script>
@@ -113,24 +119,66 @@ $("go").onclick=async()=>{
   $("go").disabled=true;m.textContent="";
   const r=await call({op:"book",doctor:doc,day,slot,name,note:$("note").value});
   $("go").disabled=false;
-  if(r.ok){$("sum").textContent="د. "+DOC[doc]+" — "+day+" — الساعة "+t12(slot);$("done").showModal();$("note").value=""}
+  if(r.ok){mine.push(r.token);save();tickets();$("sum").textContent="د. "+DOC[doc]+" — "+day+" — الساعة "+t12(slot);$("done").showModal();$("note").value=""}
   else m.textContent=r.error;
   const keep=m.textContent;await load();m.textContent=keep;
 };
-async function panelLoad(extra){
-  const r=await call({op:"list",pw:$("pw").value,...extra});
-  $("pmsg").textContent=r.error||(r.list.length?"":"ما فيه مواعيد");
-  $("list").replaceChildren();
-  for(const x of r.list||[]){
-    const row=el("div",null,"row"),info=el("div"),del=el("button","حذف");
-    info.append(el("strong",x.name),el("small",DOC[x.doctor]+" • "+x.day+" • "+t12(x.slot)),el("small",x.note));
-    del.onclick=()=>{if(confirm("تحذف الموعد؟"))panelLoad({op:"del",id:x.id}).then(load)};
-    row.append(info,del);$("list").append(row);
+let mine=[];try{mine=JSON.parse(localStorage.getItem("rem_t"))||[]}catch(e){}
+const save=()=>{try{localStorage.setItem("rem_t",JSON.stringify(mine))}catch(e){}};
+let ac,rung={};
+const beep=()=>{try{ac=ac||new AudioContext();ac.resume();[0,.25,.5].forEach((d,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=660+i*220;g.gain.setValueAtTime(.25,ac.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d+.22);o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.22)})}catch(e){}};
+addEventListener("pointerdown",()=>{try{ac=ac||new AudioContext();ac.resume()}catch(e){}});
+let busy=false;
+async function tickets(){
+  if(busy)return;busy=true;
+  const cards=[];
+  for(const t of [...mine]){
+    const r=await call({op:"me",token:t});
+    const c=el("section",null,"card tk");
+    if(r.gone){
+      mine=mine.filter(x=>x!==t);save();load();
+      c.append(el("h2","انتهى موعدك أو ما انقبل"),el("small","تقدر تحجز من جديد"));
+    }else if(!r.status)continue;
+    else{
+      if(r.status==="pending")c.append(el("h2","بانتظار موافقة الدكتور"));
+      if(r.status==="queued")c.append(el("h2","أنت في الطابور"),el("b",r.ahead+1,"num"),el("small",r.ahead?"قدامك "+r.ahead:"أنت التالي"));
+      if(r.status==="called"){c.classList.add("now");c.append(el("h2","جا دورك! ادخل العيادة الحين"));if(!rung[t]){rung[t]=1;beep();navigator.vibrate&&navigator.vibrate([300,150,300])}}
+      c.append(el("small",DOC[r.doctor]+" • "+r.day+" • "+t12(r.slot)));
+    }
+    cards.push(c);
   }
+  $("tickets").replaceChildren(...cards);busy=false;
 }
+let seen=null,auth="";
+async function panelLoad(extra){
+  const r=await call({op:"list",pw:auth||$("pw").value,...extra});
+  if(!r.list){$("pmsg").textContent=r.error;return}
+  auth=auth||$("pw").value;$("pw").hidden=$("open").hidden=true;
+  const pend=r.list.filter(x=>x.status==="pending");
+  if(seen&&pend.some(x=>!seen.has(x.id)))beep();
+  seen=new Set(pend.map(x=>x.id));
+  $("pmsg").textContent=r.list.length?"":"ما فيه مواعيد";
+  $("list").replaceChildren();
+  const add=(title,items)=>{
+    if(!items.length)return;
+    $("list").append(el("h2",title+" ("+items.length+")"));
+    for(const x of items){
+      const row=el("div",null,"row"),info=el("div"),acts=el("div",null,"acts");
+      info.append(el("strong",x.name),el("small",DOC[x.doctor]+" • "+x.day+" • "+t12(x.slot)),el("small",x.note));
+      const btn=(label,op,ask,on)=>{const b=el("button",label,on?"on":"");b.onclick=()=>{if(!ask||confirm(ask))panelLoad({op,id:x.id}).then(load)};acts.append(b)};
+      if(x.status==="pending"){btn("قبول","accept","",true);btn("رفض","del","ترفض الطلب؟")}
+      else{if(x.status==="queued")btn("جا دورك","call","",true);btn("خلص","del","تنهي الموعد؟")}
+      row.append(info,acts);$("list").append(row);
+    }
+  };
+  add("طلبات جديدة",pend);
+  add("دوره الحين",r.list.filter(x=>x.status==="called"));
+  add("الطابور",r.list.filter(x=>x.status==="queued"));
+}
+setInterval(()=>{if(document.hidden)return;if(mine.length)tickets();if(auth&&$("panel").open)panelLoad()},6000);
 $("adm").onclick=e=>{e.preventDefault();$("panel").showModal()};
 $("open").onclick=()=>panelLoad();
-load();
+load();tickets();
 </script>
 </body>
 </html>
