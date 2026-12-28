@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>عيادة النفسية | Dwell</title>
+<meta name="theme-color" content="#2a0418">
+<link rel="icon" href="avatar.webp"><link rel="apple-touch-icon" href="avatar.webp">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Tajawal:wght@400;500;800&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3a0a24;--plum:#7a1248;--deep:#240314;--cream:#f7efe8;--mute:#8d6676;--line:#e4d3ca}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:Tajawal,system-ui,sans-serif;background:var(--deep);color:var(--ink);min-height:100vh}
+h1,h2,.disp{font-family:'El Messiri',Tajawal,serif}
+main{max-width:500px;margin:auto;background:var(--cream);min-height:100vh;position:relative;overflow:hidden;padding-bottom:30px}
+.hero{position:relative;aspect-ratio:450/253;background:url(banner.webp) center/cover;clip-path:ellipse(135% 100% at 50% 0)}
+.title{text-align:center;padding:14px 20px 4px}
+.title h1{font-size:40px;line-height:1.3;color:var(--plum)}
+.title .en{font-family:'Cormorant Garamond',serif;letter-spacing:.55em;direction:ltr;color:var(--mute);font-size:15px;padding-left:.55em}
+.title p{color:var(--mute);margin-top:8px}
+section{padding:26px 20px 0;animation:up .6s both}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+h2{font-size:21px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(to left,var(--plum),transparent);opacity:.35}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:#fffaf6;border-radius:16px;padding:12px;transition:transform .15s,background .25s,box-shadow .25s}
+button:active{transform:scale(.96)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+button.on,.primary{background:linear-gradient(135deg,#97175a,#5c0b35);color:#fff;border-color:transparent;box-shadow:0 10px 22px #7a124840}
+button:disabled{opacity:.3;text-decoration:line-through;cursor:default}
+.docs{display:grid;gap:10px}
+.doc{display:flex;align-items:center;gap:14px;text-align:right;border-radius:40px 16px 40px 16px;padding:12px 16px}
+.mono{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;font:600 28px 'Cormorant Garamond',serif;background:linear-gradient(145deg,#fff,#d9d3d6 55%,#fff);color:var(--plum);box-shadow:0 3px 10px #3a0a2430}
+.doc strong{display:block;font-size:19px;unicode-bidi:plaintext}.doc small{opacity:.75}
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px}.days button{flex:0 0 66px;padding:10px 2px;border-radius:33px}.days b{display:block;font-size:22px}.days small{font-size:12px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.slots button{padding:11px 0;font-size:14px}
+input,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fffaf6;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;resize:none}
+.big{width:100%;font-size:19px;font-weight:800;padding:16px;border-radius:40px}
+.msg{text-align:center;min-height:22px;margin-top:10px;color:#a3123f;font-weight:500}
+.empty{color:var(--mute);text-align:center;padding:16px}
+footer{text-align:center;color:var(--mute);font-size:13px;margin-top:22px}
+footer button{display:block;margin:14px auto 0;border-radius:40px;padding:10px 22px;color:var(--plum)}
+.ticket{margin:18px 20px 0;border-radius:26px;padding:20px;text-align:center;color:#fff;background:linear-gradient(140deg,#7a1248,#2a0418)}
+.ticket b{display:block;font:700 70px/1.1 'El Messiri',serif}.ticket small{display:block;opacity:.8;margin-top:4px}.ticket h2{justify-content:center;margin:0}.ticket h2::after{display:none}
+.ticket.now{animation:pulse 1.2s ease-in-out infinite;background:linear-gradient(140deg,#c22074,#7a1248)}
+@keyframes pulse{50%{transform:scale(1.03);box-shadow:0 0 40px #c2207499}}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;background:linear-gradient(140deg,#7a1248,#2a0418);color:#fff;border-radius:0 0 34px 34px}
+.bar h1{font-size:23px;unicode-bidi:plaintext}.bar button{background:#ffffff1f;border-color:#ffffff40;padding:8px 16px;border-radius:30px}
+.item{background:#fffaf6;border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:10px}
+.item strong{font-size:18px;unicode-bidi:plaintext}.item small{display:block;color:var(--mute);overflow-wrap:anywhere;margin-top:2px}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.acts button{flex:1;padding:9px;font-size:14px}
+.code{direction:ltr;text-align:left;font-family:ui-monospace,monospace;background:#f0e3dc;border-radius:10px;padding:8px 12px;margin-top:8px;user-select:all}
+dialog{margin:auto;width:min(92vw,420px);border:0;border-radius:30px;background:var(--cream);color:var(--ink);padding:24px;text-align:center}
+dialog::backdrop{background:#240314cc;backdrop-filter:blur(8px)}
+dialog h2{justify-content:center}dialog h2::after{display:none}
+</style>
+</head>
+<body>
+<main>
+<div id="home">
+  <div class="hero" role="img" aria-label="Dwell"></div>
+  <div class="title"><h1>عيادة النفسية</h1><div class="en">DWELL</div><p>خذ موعدك، وتعال فضفض</p></div>
+  <div id="tickets"></div>
+  <section><h2>دكتورك</h2><div class="docs" id="docs"><div class="empty">...</div></div></section>
+  <section><h2>اليوم والوقت</h2><div class="days" id="days"></div><div class="slots" id="slots"></div></section>
+  <section><h2>بياناتك</h2>
+    <input id="name" maxlength="40" placeholder="يوزرك في الديسكورد" autocomplete="username">
+    <textarea id="note" maxlength="200" rows="2" placeholder="ملاحظة للدكتور (اختياري)"></textarea>
+    <button class="primary big" id="go">احجز موعدك</button><div class="msg" id="msg" role="status"></div></section>
+  <footer>عيادة تمثيلية داخل سيرفر Dwell، الأوقات بتوقيت السعودية<button id="enter">دخول بالرمز</button></footer>
+</div>
+<div id="dash" hidden>
+  <div class="bar"><h1 id="who"></h1><button id="out">خروج</button></div>
+  <div id="board"></div>
+  <div class="msg" id="dmsg" role="status"></div>
+</div>
+</main>
+<dialog id="login"><h2>دخول بالرمز</h2><br><input id="code" type="password" placeholder="اكتب رمزك" autocomplete="off" dir="ltr"><button class="primary big" id="ok">دخول</button><div class="msg" id="lmsg"></div><button onclick="login.close()">إلغاء</button></dialog>
+<dialog id="done"><h2>وصل طلبك</h2><p id="sum" style="line-height:2;margin:10px 0"></p><button class="primary big" onclick="done.close()">تمام</button></dialog>
+
+<script>
+const API="https://auutjhswggylzhcefzhj.supabase.co/functions/v1/dwell-api";
+const $=id=>document.getElementById(id);
+const call=async b=>{try{const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)});return await r.json()}catch(e){return{error:"تأكد من النت وحاول مرة ثانية"}}};
+const t12=s=>{const h=+s.slice(0,2);return(h%12||12)+(h<12?" ص":" م")};
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+const pick=(box,b)=>{for(const x of box.children)x.classList.toggle("on",x===b)};
+const store=(s,k,v)=>{try{if(v===undefined)return window[s].getItem(k);v===null?window[s].removeItem(k):window[s].setItem(k,v)}catch(e){return null}};
+
+/* booking */
+let doc=0,docName="",day="",slot="",n=0;
+const base=Date.now()+108e5;
+for(let i=0;i<14;i++){
+  const d=new Date(base+i*864e5),iso=d.toISOString().slice(0,10),b=el("button");
+  b.append(el("small",i?d.toLocaleDateString("ar",{weekday:"short",timeZone:"UTC"}):"اليوم"),el("b",d.getUTCDate()));
+  b.onclick=()=>{day=iso;pick($("days"),b);load()};
+  $("days").append(b);if(!i){day=iso;b.classList.add("on")}
+}
+async function doctors(){
+  const r=await call({op:"doctors"});
+  if(!r.doctors){$("msg").textContent=r.error;return}
+  $("docs").replaceChildren();
+  if(!r.doctors.some(d=>d.id===doc))doc=r.doctors[0]?.id||0;
+  if(!doc)$("docs").append(el("div","ما فيه دكاترة متاحين الحين","empty"));
+  for(const d of r.doctors){
+    const b=el("button",null,"doc"),t=el("span");
+    t.append(el("strong",d.name),el("small",d.title));
+    b.append(el("span",d.name.replace(/^(sir|dr)\.?\s+/i,"")[0].toUpperCase(),"mono"),t);
+    b.onclick=()=>{doc=d.id;docName=d.name;pick($("docs"),b);load()};
+    $("docs").append(b);if(d.id===doc){docName=d.name;b.classList.add("on")}
+  }
+  load();
+}
+async function load(){
+  const me=++n;slot="";$("slots").replaceChildren();
+  if(!doc)return;
+  const r=await call({op:"taken",doctor:doc,day});
+  if(me!==n)return;
+  if(!r.slots){$("msg").textContent=r.error;return}
+  $("slots").replaceChildren(...r.slots.map(x=>{const b=el("button",t12(x.s));b.disabled=!x.free;b.onclick=()=>{slot=x.s;pick($("slots"),b);$("msg").textContent=""};return b}));
+}
+$("go").onclick=async()=>{
+  const name=$("name").value.trim(),m=$("msg");
+  if(!doc)return m.textContent="ما فيه دكتور متاح";
+  if(!slot)return m.textContent="اختر الوقت أول";
+  if(name.length<2)return m.textContent="اكتب يوزرك في الديسكورد";
+  $("go").disabled=true;m.textContent="";
+  const r=await call({op:"book",doctor:doc,day,slot,name,note:$("note").value});
+  $("go").disabled=false;
+  if(r.ok){mine.push(r.token);save();tickets();$("sum").textContent=docName+" — "+day+" — الساعة "+t12(slot);$("done").showModal();$("note").value=""}
+  else m.textContent=r.error;
+  load();
+};
+
+/* patient queue */
+let mine=[];try{mine=JSON.parse(store("localStorage","dw_t"))||[]}catch(e){}
+const save=()=>store("localStorage","dw_t",JSON.stringify(mine));
+let ac,rung={},busy=false;
+const beep=()=>{try{ac=ac||new AudioContext();ac.resume();[0,.25,.5].forEach((d,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+d;o.frequency.value=660+i*220;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.22)})}catch(e){}};
+addEventListener("pointerdown",()=>{try{ac=ac||new AudioContext();ac.resume()}catch(e){}});
+async function tickets(){
+  if(busy)return;busy=true;
+  const cards=[];
+  for(const t of [...mine]){
+    const r=await call({op:"me",token:t}),c=el("div",null,"ticket");
+    if(r.gone){mine=mine.filter(x=>x!==t);save();c.append(el("h2","انتهى موعدك أو ما انقبل"),el("small","تقدر تحجز من جديد"));load()}
+    else if(!r.status)continue;
+    else{
+      if(r.status==="pending")c.append(el("h2","بانتظار موافقة الدكتور"));
+      if(r.status==="queued")c.append(el("h2","رقمك في الطابور"),el("b",r.ahead+1),el("small",r.ahead?"قدامك "+r.ahead:"أنت التالي"));
+      if(r.status==="called"){c.classList.add("now");c.append(el("h2","جا دورك! ادخل العيادة الحين"));if(!rung[t]){rung[t]=1;beep();navigator.vibrate&&navigator.vibrate([300,150,300])}}
+      c.append(el("small",r.doctor+" • "+r.day+" • "+t12(r.slot)));
+    }
+    cards.push(c);
+  }
+  $("tickets").replaceChildren(...cards);busy=false;
+}
+
+/* owner + doctor dashboards */
+let code=store("sessionStorage","dw_c")||"",seen=null,shown="";
+const button=(label,fn,cls)=>{const b=el("button",label,cls);b.onclick=fn;return b};
+const act=(op,id,ask)=>()=>{if(!ask||confirm(ask))panel({op,id})};
+async function panel(req={op:"panel"}){
+  const used=code,r=await call({...req,code:used});
+  if(used!==code)return;
+  if(!r.role){$("lmsg").textContent=$("dmsg").textContent=r.error;return}
+  store("sessionStorage","dw_c",code);
+  if($("login").open)$("login").close();
+  $("home").hidden=true;$("dash").hidden=false;$("dmsg").textContent=r.msg||"";
+  if(req.op==="add"&&!r.msg)$("board").replaceChildren(),shown="";
+  const sig=JSON.stringify([r.role,r.doctors,r.list]);
+  if(sig===shown)return;shown=sig;
+  r.role==="owner"?owner(r):doctorView(r);
+}
+function owner(r){
+  $("who").textContent="لوحة التحكم";
+  let form=$("add"),list=$("dlist");
+  if(!form){
+    form=el("section");form.id="add";
+    const nm=el("input"),tt=el("input"),cd=el("input");
+    nm.placeholder="اسم الدكتور";nm.maxLength=30;tt.placeholder="المسمى (مثل: الدكتور المناوب)";tt.maxLength=40;cd.placeholder="رمزه (اتركه فاضي ويطلع تلقائي)";
+    form.append(el("h2","إضافة دكتور"),nm,tt,cd,button("إضافة الدكتور",()=>panel({op:"add",name:nm.value,title:tt.value,newcode:cd.value}),"primary big"));
+    list=el("section");list.id="dlist";$("board").replaceChildren(form,list);
+  }
+  list.replaceChildren(el("h2","الدكاترة ("+r.doctors.length+")"));
+  for(const d of r.doctors){
+    const i=el("div",null,"item"),a=el("div",null,"acts");
+    const copy=button("نسخ الرمز",()=>navigator.clipboard.writeText(d.code).then(()=>copy.textContent="انتسخ"));
+    a.append(copy,button("رمز جديد",act("recode",d.id,"تغير رمزه؟ القديم يوقف")),button("حذف",act("remove",d.id,"تحذف "+d.name+" ومواعيده؟")));
+    i.append(el("strong",d.name),el("small",d.title+(d.title?" • ":"")+d.count+" موعد"),el("div",d.code,"code"),a);
+    list.append(i);
+  }
+}
+function doctorView(r){
+  $("who").textContent=r.name;
+  const pend=r.list.filter(x=>x.status==="pending");
+  if(seen&&pend.some(x=>!seen.has(x.id)))beep();
+  seen=new Set(pend.map(x=>x.id));
+  $("board").replaceChildren();
+  const add=(title,items)=>{
+    if(!items.length)return;
+    const s=el("section");s.append(el("h2",title+" ("+items.length+")"));
+    for(const x of items){
+      const i=el("div",null,"item"),a=el("div",null,"acts");
+      if(x.status==="pending")a.append(button("قبول",act("accept",x.id),"primary"),button("رفض",act("done",x.id,"ترفض الطلب؟")));
+      else{if(x.status==="queued")a.append(button("جا دورك",act("call",x.id),"primary"));a.append(button("خلص",act("done",x.id,"تنهي الموعد؟")))}
+      i.append(el("strong",x.name),el("small",x.day+" • "+t12(x.slot)),el("small",x.note),a);s.append(i);
+    }
+    $("board").append(s);
+  };
+  add("دوره الحين",r.list.filter(x=>x.status==="called"));
+  add("طلبات جديدة",pend);
+  add("الطابور",r.list.filter(x=>x.status==="queued"));
+  if(!r.list.length)$("board").append(el("div","طابورك فاضي","empty"));
+}
+$("enter").onclick=()=>{$("lmsg").textContent="";$("login").showModal()};
+$("ok").onclick=()=>{code=$("code").value.trim();if(code)panel()};
+$("code").onkeydown=e=>{if(e.key==="Enter")$("ok").click()};
+$("out").onclick=()=>{code="";shown="";seen=null;store("sessionStorage","dw_c",null);$("code").value="";$("board").replaceChildren();$("dash").hidden=true;$("home").hidden=false;doctors()};
+setInterval(()=>{if(document.hidden)return;if(code&&!$("dash").hidden)panel();else if(mine.length)tickets()},7000);
+doctors();tickets();if(code)panel();
+</script>
+</body>
+</html>
