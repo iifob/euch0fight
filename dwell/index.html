@@ -53,13 +53,33 @@ footer button{display:block;margin:14px auto 0;border-radius:40px;padding:10px 2
 dialog{margin:auto;width:min(92vw,420px);border:0;border-radius:30px;background:var(--cream);color:var(--ink);padding:24px;text-align:center}
 dialog::backdrop{background:#240314cc;backdrop-filter:blur(8px)}
 dialog h2{justify-content:center}dialog h2::after{display:none}
+.days{scrollbar-width:none}.days::-webkit-scrollbar{display:none}
+@media (min-width:900px){
+body{background:radial-gradient(60% 55% at 0 0,#8a1552 0,transparent 70%),radial-gradient(55% 60% at 100% 100%,#6d0f41 0,transparent 70%),var(--deep);background-attachment:fixed;padding:32px}
+body::before,body::after{content:"";position:fixed;width:70vw;height:70vw;border-radius:50%;border:60px solid #f7efe80a;pointer-events:none}
+body::before{top:-42vw;right:-25vw}body::after{bottom:-45vw;left:-25vw}
+main{max-width:1180px;min-height:calc(100vh - 64px);border-radius:40px;overflow:clip;padding:0;box-shadow:0 40px 90px #0009;z-index:1;display:flex;flex-direction:column}
+#home{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);flex:1}
+.side{background:linear-gradient(165deg,#7a1248,#2a0418);color:#fff;position:sticky;top:0;height:calc(100vh - 64px);align-self:start;display:flex;flex-direction:column;justify-content:center;padding:36px}
+.side .hero{clip-path:none;border-radius:36px 100px 36px 100px;box-shadow:0 26px 55px #0008;flex:0 1 auto;width:100%;max-height:52vh}
+.side .title{padding-top:30px}.side .title h1{color:#fff;font-size:54px}.side .title .en,.side .title p{color:#f1d9e5}.side .title p{font-size:19px}
+.book{padding:14px 24px 34px}
+.docs{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.days{flex-wrap:wrap}.days button{flex:0 0 calc((100% - 48px)/7)}
+button:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 8px 18px #7a124830}
+#dash{padding-bottom:30px}.bar{border-radius:0;padding:28px 36px}
+#board{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));align-items:start;gap:0 8px;padding:0 16px}
+}
 </style>
 </head>
 <body>
 <main>
 <div id="home">
+  <aside class="side">
   <div class="hero" role="img" aria-label="Dwell"></div>
   <div class="title"><h1>عيادة النفسية</h1><div class="en">DWELL</div><p>خذ موعدك، وتعال فضفض</p></div>
+  </aside>
+  <div class="book">
   <div id="tickets"></div>
   <section><h2>دكتورك</h2><div class="docs" id="docs"><div class="empty">...</div></div></section>
   <section><h2>اليوم والوقت</h2><div class="days" id="days"></div><div class="slots" id="slots"></div></section>
@@ -68,6 +88,7 @@ dialog h2{justify-content:center}dialog h2::after{display:none}
     <textarea id="note" maxlength="200" rows="2" placeholder="ملاحظة للدكتور (اختياري)"></textarea>
     <button class="primary big" id="go">احجز موعدك</button><div class="msg" id="msg" role="status"></div></section>
   <footer>عيادة تمثيلية داخل سيرفر Dwell، الأوقات بتوقيت السعودية<button id="enter">دخول بالرمز</button></footer>
+  </div>
 </div>
 <div id="dash" hidden>
   <div class="bar"><h1 id="who"></h1><button id="out">خروج</button></div>
