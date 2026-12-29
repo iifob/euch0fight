@@ -1,0 +1,2133 @@
+## print | الطباعة والتعليقات | 5
+`print` تعرض أي شي على الشاشة، وتقدر تعطيها أكثر من قيمة بفواصل:
+```py
+print("السلام عليكم")
+print("عندي", 3, "كتب")
+print("2026", "12", "29", sep="-")
+print("تحميل", end="...")
+print("تم")
+```
+- `sep` وش ينحط **بين** القيم، والأصل مسافة
+- `end` وش ينحط **بالنهاية**، والأصل سطر جديد
+
+### علامات خاصة داخل النص
+`\n` تنزل سطر، و `\t` مسافة كبيرة:
+```py
+print("الاسم:\tنورة\nالمدينة:\tأبها")
+```
+
+### التعليقات
+أي شي بعد `#` يتجاهله بايثون. استخدمها تشرح **ليش**، مو وش:
+```py
+# السعر شامل الضريبة لأن العميل يشوف السعر النهائي
+price = 115
+print(price)
+```
+
+=== تمرين
+اطبع التاريخ `2030/01/15` من ثلاث قيم منفصلة باستخدام `sep`.
+```start
+print("2030", "01", "15")
+```
+```check
+assert out.strip() == "2030/01/15", "طلع لك: " + out.strip()
+assert "sep" in src, "المطلوب تستخدم sep"
+```
+```sol
+print("2030", "01", "15", sep="/")
+```
+~ أضف `sep="/"` قبل قوس النهاية.
+
+? وش يطبع `print("a", "b", sep="")`؟
++ `ab`
+- `a b`
+- `a, b`
+= sep فاضي يعني بدون أي شي بينهم.
+
+? وش وظيفة `\n`؟
++ تنزل لسطر جديد
+- تطبع حرف n
+- تنهي البرنامج
+= الشرطة المائلة تبدأ علامة خاصة.
+
+? وش يصير للسطر `# print("هلا")`؟
++ ما يتنفذ لأنه تعليق
+- يطبع هلا
+- يطلع خطأ
+= بايثون يتجاهل كل شي بعد `#`.
+
+## variables | المتغيرات في بايثون | 5
+في بايثون ما تكتب نوع المتغير، هو يعرفه من القيمة:
+```py
+name = "ليان"
+age = 24
+height = 1.62
+is_member = True
+print(type(name), type(age), type(height), type(is_member))
+```
+
+### تخزين أكثر من قيمة
+```py
+x, y = 10, 20
+x, y = y, x
+print(x, y)
+a = b = 0
+print(a, b)
+```
+السطر الثاني يبدّل القيمتين بحركة وحدة.
+
+### عرف التسمية
+- المتغيرات والدوال: `user_name`
+- الثوابت اللي ما تتغير: `MAX_SPEED`
+- لا تستخدم اسم موجود في اللغة مثل `list` أو `print`، لأنك بتخربه عليك
+
+### None
+قيمة خاصة معناها "ما فيه شي":
+```py
+winner = None
+print(winner)
+print(winner is None)
+```
+
+=== تمرين
+سوّ متغير `product` فيه نص، و `price` عدد عشري، و `available` منطقي قيمته `True`. أي قيم تناسبك.
+```start
+product = None
+price = None
+available = None
+print(product, price, available)
+```
+```check
+assert type(product) is str and product, "product لازم يكون نص"
+assert type(price) is float, "price لازم يكون عشري، مثل 12.5"
+assert available is True, "available لازم تكون True بدون علامات تنصيص"
+```
+```sol
+product = "قهوة"
+price = 12.5
+available = True
+print(product, price, available)
+```
+~ العشري فيه نقطة: `12.5`. و `True` حرفها الأول كبير وبدون تنصيص.
+
+? وش نوع `7.0`؟
++ float
+- int
+- str
+= وجود النقطة يخليه عشري حتى لو الكسر صفر.
+
+? وش يسوي `x, y = y, x`؟
++ يبدّل القيمتين
+- يخلي القيمتين متساويتين
+- يطلع خطأ
+= اليمين ينحسب كله أول، ثم يتوزع على اليسار.
+
+? ليش ما تسمي متغيرك `list`؟
++ لأنك بتغطي على الدالة الجاهزة اللي بنفس الاسم
+- لأن الاسم قصير
+- لأن بايثون يمنعه بخطأ كتابة
+= بايثون ما يمنعك، وهذا اللي يخلي الغلط صعب ينلقى.
+
+## numbers | الأرقام والعمليات | 6
+```py
+print(17 + 5, 17 - 5, 17 * 5)
+print(17 / 5)
+print(17 // 5)
+print(17 % 5)
+print(2 ** 10)
+```
+- `/` قسمة عادية، ناتجها دايم عشري
+- `//` قسمة ترمي الكسر
+- `%` باقي القسمة
+- `**` الأس
+
+### باقي القسمة أهم مما تتوقع
+تعرف فيه الزوجي، وتحول الدقايق لساعات:
+```py
+minutes = 135
+print(minutes // 60, "ساعة و", minutes % 60, "دقيقة")
+print("زوجي؟", 8 % 2 == 0)
+```
+
+### الأولوية
+مثل الرياضيات: الأقواس، ثم الأس، ثم الضرب والقسمة، ثم الجمع والطرح. إذا شكيت حط أقواس.
+
+### دوال جاهزة
+```py
+import math
+print(round(3.14159, 2), abs(-7), max(4, 9, 2))
+print(math.sqrt(81), math.ceil(4.1), math.floor(4.9))
+```
+
+=== تمرين
+عندك `seconds = 7384`. احسب `h` و `m` و `s` (ساعات ودقايق وثواني).
+```start
+seconds = 7384
+h = 0
+m = 0
+s = 0
+print(h, m, s)
+```
+```check
+assert (h, m, s) == (2, 3, 4), f"طلع لك {h} و {m} و {s}، والمطلوب 2 و 3 و 4"
+assert "%" in src or "divmod" in src, "احسبها بالعمليات مو يدوي"
+```
+```sol
+seconds = 7384
+h = seconds // 3600
+m = seconds % 3600 // 60
+s = seconds % 60
+print(h, m, s)
+```
+~ الساعة فيها 3600 ثانية. الباقي بعد الساعات هو `seconds % 3600`.
+
+? وش ناتج `9 // 2`؟
++ 4
+- 4.5
+- 1
+= القسمة `//` ترمي الكسر.
+
+? وش ناتج `10 % 3`؟
++ 1
+- 3
+- 3.33
+= 3 تدخل ثلاث مرات ويبقى 1.
+
+? وش ناتج `2 + 3 * 4`؟
++ 14
+- 20
+- 24
+= الضرب قبل الجمع.
+
+? وش نوع ناتج `8 / 2`؟
++ float، لأنه يطلع 4.0
+- int، لأنه يطلع 4
+- str
+= القسمة `/` دايم ترجع عشري.
+
+## strings | النصوص | 8
+النص سلسلة حروف، كل حرف له رقم يبدأ من **0**، ومن الآخر يبدأ من **-1**:
+```py
+word = "Python"
+print(word[0], word[-1], len(word))
+print(word[0:3])
+print(word[2:], word[:2], word[::-1])
+```
+القص `[بداية:نهاية]`، والنهاية ما تدخل.
+
+### f-string: أفضل طريقة تدمج قيم مع نص
+```py
+name, total = "سعد", 1234.5
+print(f"هلا {name}، المبلغ {total:,.2f} ريال")
+print(f"النسبة {0.256:.1%}")
+```
+- `:.2f` خانتين عشرية
+- `:,` فواصل للآلاف
+- `:.1%` نسبة مئوية
+
+### أشهر الدوال
+```py
+text = "  Hello World  "
+print(text.strip().lower())
+print("a-b-c".split("-"))
+print(" و ".join(["تمر", "قهوة"]))
+print("سعر قديم".replace("قديم", "جديد"))
+print("cat" in "concatenate", "main.py".endswith(".py"))
+```
+
+! النص **ما يتغير** في مكانه. `text.upper()` ترجع نص جديد، فلازم تخزنه: `text = text.upper()`.
+
+=== تمرين
+اكتب دالة `is_palindrome(text)` ترجع True إذا النص ينقرأ من الجهتين نفس الشي. تجاهل المسافات وحالة الحروف.
+```start
+def is_palindrome(text):
+    return False
+
+print(is_palindrome("Never odd or even"))
+```
+```check
+assert is_palindrome("Never odd or even") is True, "هذا النص متناظر إذا شلت المسافات"
+assert is_palindrome("توت") is True, "توت متناظرة"
+assert is_palindrome("Python") is False, "Python مو متناظرة"
+```
+```sol
+def is_palindrome(text):
+    clean = text.replace(" ", "").lower()
+    return clean == clean[::-1]
+
+print(is_palindrome("Never odd or even"))
+```
+~ نظّف النص أول بـ `replace` و `lower`.
+~ `clean[::-1]` يعكس النص.
+
+? وش ناتج `"Python"[1:3]`؟
++ `yt`
+- `Pyt`
+- `yth`
+= من 1 إلى قبل 3.
+
+? بعد `s = "hi"` ثم `s.upper()`، كم قيمة s؟
++ `hi`
+- `HI`
+- `Hi`
+= لازم تكتب `s = s.upper()`.
+
+? كيف تطبع 3.14159 بخانتين عشرية؟
++ `f"{x:.2f}"`
+- `f"{x:2}"`
+- `f"{x}.2"`
+= النقطة 2f تعني خانتين بعد الفاصلة.
+
+? وش ترجع `"1,2,3".split(",")`؟
++ قائمة نصوص `["1", "2", "3"]`
+- قائمة أرقام `[1, 2, 3]`
+- النص `"123"`
+= split دايم ترجع نصوص، وتحتاج تحولها لأرقام.
+
+## input | المدخلات والتحويل | 5
+`input` تنتظر المستخدم يكتب. لما تشغّل، بيطلع لك مكان تكتب فيه:
+```py
+name = input("وش اسمك؟ ")
+print(f"هلا {name}!")
+```
+
+### أهم نقطة: input دايم ترجع نص
+لو تبي رقم، حوّله:
+```py in=4
+n = int(input("اكتب رقم: "))
+print("ضعفه", n * 2)
+```
+- `int("12")` لعدد صحيح
+- `float("3.5")` لعدد عشري
+- `str(12)` لنص
+
+بدون التحويل بيصير تكرار بدل ضرب. جرّب:
+```py in=4
+n = input("اكتب رقم: ")
+print(n * 2)
+```
+
+! لو المستخدم كتب حروف، `int` تعطي خطأ ValueError. بنتعلم نتعامل معه في درس الأخطاء.
+
+=== تمرين
+اطلب السعر ثم الكمية، واطبع الإجمالي **كرقم بس**. السعر ممكن يكون عشري.
+```start
+price = input("السعر: ")
+count = input("الكمية: ")
+print(price)
+```
+```in
+2.5
+4
+```
+```check
+import re
+def last(o): return re.findall(r"-?\d+(?:\.\d+)?", o)[-1]
+assert float(last(run("2.5", "4"))) == 10, "2.5 في 4 لازم يطلع 10"
+assert float(last(run("10", "3"))) == 30, "10 في 3 لازم يطلع 30"
+```
+```sol
+price = float(input("السعر: "))
+count = int(input("الكمية: "))
+print(price * count)
+```
+~ السعر حوّله بـ `float`، والكمية بـ `int`.
+
+? وش نوع اللي ترجعه `input()`؟
++ نص دايم
+- رقم إذا كتبت رقم
+- على حسب المستخدم
+= لهذا نحتاج int أو float.
+
+? المستخدم كتب 5. وش يطبع `print(input() * 3)`؟
++ `555`
+- `15`
+- خطأ
+= ضرب نص في رقم يكرر النص.
+
+? أي سطر يقرأ عدد عشري؟
++ `float(input())`
+- `input(float)`
+- `int(input())`
+= `int("3.5")` يعطي خطأ.
+
+## if | الشروط | 6
+```py
+score = 83
+if score >= 90:
+    print("ممتاز")
+elif score >= 75:
+    print("جيد جداً")
+elif score >= 60:
+    print("ناجح")
+else:
+    print("حاول مرة ثانية")
+```
+يفحص من فوق، وأول شرط صح ينفذه **ويطنش الباقي**. لذلك الترتيب مهم.
+
+### المسافات جزء من اللغة
+بايثون يعرف وش داخل الشرط من **المسافة البادئة** (4 مسافات). ولا تنسَ النقطتين `:` آخر السطر.
+
+### مقارنات مختصرة
+```py
+age = 25
+print(18 <= age < 60)
+day = "الجمعة"
+print(day in ("الجمعة", "السبت"))
+status = "بالغ" if age >= 18 else "قاصر"
+print(status)
+```
+
+### وش يعتبر خطأ؟
+القيم الفاضية تعتبر False: الرقم `0`، النص `""`، القائمة `[]`، و `None`. الباقي True:
+```py
+items = []
+if not items:
+    print("السلة فاضية")
+```
+
+### match لما تكون الخيارات كثيرة
+```py
+command = "stop"
+match command:
+    case "start":
+        print("نبدأ")
+    case "stop" | "exit":
+        print("نوقف")
+    case _:
+        print("أمر غير معروف")
+```
+
+=== تمرين
+اكتب `leap(year)` ترجع True للسنة الكبيسة: تقبل القسمة على 4، وما تقبل على 100، **إلا** إذا تقبل على 400.
+```start
+def leap(year):
+    return False
+
+print(leap(2028))
+```
+```check
+for y, w in ((2028, True), (2027, False), (1900, False), (2000, True)):
+    assert bool(leap(y)) is w, f"سنة {y} لازم ترجع {w}"
+```
+```sol
+def leap(year):
+    return year % 400 == 0 or (year % 4 == 0 and year % 100 != 0)
+
+print(leap(2028))
+```
+~ "تقبل القسمة" يعني `% == 0`.
+~ شرطين بينهم `or`: يقبل 400، أو (يقبل 4 وما يقبل 100).
+
+? الدرجة 95 والشروط بالترتيب: `>= 60` ثم `elif >= 90`. أي وحدة تتنفذ؟
++ الأولى بس
+- الثانية بس
+- الثنتين
+= أول شرط صح يوقف الباقي. لازم تبدأ بالأعلى.
+
+? أي قيمة تعتبر False؟
++ `""`
+- `"0"`
+- `[0]`
+= النص "0" فيه حرف، والقائمة فيها عنصر، فهم True.
+
+? وش الناقص في `if x > 5`؟
++ النقطتين `:` في الآخر
+- الأقواس حول الشرط
+- الفاصلة المنقوطة
+= الأقواس اختيارية في بايثون.
+
+## while | حلقة while | 6
+```py
+balance = 100
+day = 0
+while balance > 0:
+    balance -= 30
+    day += 1
+print("خلص الرصيد بعد", day, "أيام")
+```
+
+### break و continue
+- `break` اطلع من الحلقة الحين
+- `continue` تجاوز هذي اللفة وروح للي بعدها
+```py
+n = 0
+while True:
+    n += 1
+    if n == 3:
+        continue
+    if n > 5:
+        break
+    print(n)
+```
+لاحظ إن 3 ما انطبعت، ووقف بعد 5.
+
+### نمط: اسأل لين يجاوب صح
+```py in=abc,-4,7
+while True:
+    text = input("رقم موجب: ")
+    if text.isdigit():
+        break
+    print("مو صحيح، جرّب مرة ثانية")
+print("شكراً، رقمك", text)
+```
+
+=== تمرين
+مبلغ 1000 يزيد 10% كل سنة. كم سنة يحتاج عشان يوصل **2000 أو أكثر**؟ خزّن الجواب في `years`.
+```start
+money = 1000
+years = 0
+
+print(years)
+```
+```check
+assert years == 8, f"طلع لك {years}. راجع الشرط: وقّف لما يوصل 2000 أو أكثر"
+assert "while" in src, "استخدم while"
+```
+```sol
+money = 1000
+years = 0
+while money < 2000:
+    money = money * 1.10
+    years += 1
+print(years)
+```
+~ الشرط: طول ما المبلغ أقل من 2000.
+~ الزيادة 10% يعني الضرب في 1.10.
+
+? وش تسوي `continue`؟
++ تتجاوز باقي اللفة وتبدأ اللي بعدها
+- تطلع من الحلقة نهائياً
+- توقف البرنامج مؤقتاً
+= اللي يطلعك هو break.
+
+? متى توقف `while True`؟
++ لما توصل break
+- بعد 100 لفة
+- ما تبدأ أصلاً
+= الشرط دايم صح، فلازم مخرج من الداخل.
+
+? نسيت `n += 1` داخل `while n < 5`. وش يصير؟
++ حلقة لا نهائية
+- تشتغل مرة وحدة
+- خطأ كتابة
+= n ما تتغير فالشرط يبقى صح.
+
+## for | حلقة for و range | 6
+تمر على أي مجموعة عنصر عنصر:
+```py
+for letter in "سلام":
+    print(letter)
+for fruit in ["موز", "تين"]:
+    print(fruit)
+```
+
+### range
+```py
+print(list(range(5)))
+print(list(range(2, 8)))
+print(list(range(10, 0, -3)))
+```
+`range(بداية, نهاية, خطوة)` والنهاية ما تدخل.
+
+### enumerate و zip
+```py
+names = ["ريم", "بدر", "هند"]
+scores = [90, 75, 88]
+for i, name in enumerate(names, start=1):
+    print(i, name)
+for name, score in zip(names, scores):
+    print(name, score)
+```
+- `enumerate` يعطيك الرقم مع العنصر
+- `zip` يمشي على قائمتين مع بعض
+
+### حلقات متداخلة
+```py
+for row in range(1, 4):
+    for col in range(1, 4):
+        print(row * col, end="\t")
+    print()
+```
+
+=== تمرين
+لعبة **FizzBuzz** المشهورة بالمقابلات: من 1 إلى 15 اطبع كل رقم بسطر، بس:
+
+مضاعف 3 اطبع `Fizz`، ومضاعف 5 اطبع `Buzz`، ومضاعف الاثنين اطبع `FizzBuzz`.
+```start
+for n in range(1, 16):
+    print(n)
+```
+```check
+want = ["FizzBuzz" if i % 15 == 0 else "Fizz" if i % 3 == 0 else "Buzz" if i % 5 == 0 else str(i) for i in range(1, 16)]
+got = out.split()
+assert len(got) == 15, f"المطلوب 15 سطر، وعندك {len(got)}"
+for i, (g, w) in enumerate(zip(got, want), 1):
+    assert g == w, f"عند الرقم {i} طلع {g} والمطلوب {w}"
+```
+```sol
+for n in range(1, 16):
+    if n % 15 == 0:
+        print("FizzBuzz")
+    elif n % 3 == 0:
+        print("Fizz")
+    elif n % 5 == 0:
+        print("Buzz")
+    else:
+        print(n)
+```
+~ ابدأ بفحص مضاعف الاثنين (15)، وإلا بيوقف عند Fizz.
+
+? كم عنصر في `range(3, 9)`؟
++ 6
+- 7
+- 9
+= 3 و4 و5 و6 و7 و8.
+
+? تبي رقم العنصر مع قيمته. وش تستخدم؟
++ `enumerate`
+- `zip`
+- `len`
+= zip تدمج مجموعتين.
+
+? وش يطلع `list(range(6, 0, -2))`؟
++ `[6, 4, 2]`
+- `[6, 4, 2, 0]`
+- `[0, 2, 4, 6]`
+= النهاية 0 ما تدخل.
+
+## lists | القوائم | 8
+القائمة مجموعة مرتبة **تقدر تغيّرها**:
+```py
+tasks = ["فحص", "تقرير", "اجتماع"]
+tasks.append("متابعة")
+tasks.insert(0, "بريد")
+tasks[2] = "تقرير نهائي"
+tasks.remove("فحص")
+last = tasks.pop()
+print(tasks, "| انشال:", last)
+print(len(tasks), "بريد" in tasks)
+```
+- `append` تضيف بالآخر، و `insert` بمكان محدد
+- `remove` تحذف بالقيمة، و `pop` تحذف بالمكان وترجع العنصر
+
+### الترتيب والحساب
+```py
+nums = [40, 10, 30]
+print(sorted(nums), nums)
+nums.sort(reverse=True)
+print(nums, sum(nums), min(nums), max(nums))
+words = ["تفاحة", "تين", "برتقال"]
+print(sorted(words, key=len))
+```
+`sorted` ترجع نسخة جديدة، و `sort` تغيّر الأصل.
+
+### الفخ المشهور: النسخ
+```py
+a = [1, 2, 3]
+b = a
+b.append(4)
+print(a)
+c = a.copy()
+c.append(5)
+print(a)
+```
+`b = a` ما تنسخ! الاسمين يأشرون على **نفس القائمة**. استخدم `copy()`.
+
+! لا تحذف من قائمة وأنت تمر عليها، بيتجاوز عناصر. سوّ قائمة جديدة بدالها.
+
+=== تمرين
+اكتب `second_largest(nums)` ترجع **ثاني أكبر قيمة مختلفة**، بدون ما تغيّر القائمة الأصلية.
+```start
+def second_largest(nums):
+    return nums[1]
+
+print(second_largest([5, 9, 9, 3]))
+```
+```check
+assert second_largest([5, 9, 9, 3]) == 5, "9 مكررة، فالثاني هو 5"
+assert second_largest([1, 2]) == 1, "ثاني أكبر في [1, 2] هو 1"
+x = [4, 8, 6]
+assert second_largest(x) == 6, "ثاني أكبر في [4, 8, 6] هو 6"
+assert x == [4, 8, 6], "غيّرت القائمة الأصلية. استخدم sorted بدل sort"
+```
+```sol
+def second_largest(nums):
+    unique = sorted(set(nums))
+    return unique[-2]
+
+print(second_largest([5, 9, 9, 3]))
+```
+~ `set(nums)` تشيل المكرر، و `sorted` ترتبها.
+~ العنصر قبل الأخير هو `[-2]`.
+
+? بعد `a = [1]` ثم `b = a` ثم `b.append(2)`، وش قيمة a؟
++ `[1, 2]`
+- `[1]`
+- `[2]`
+= الاسمين لنفس القائمة.
+
+? وش الفرق بين `sorted(x)` و `x.sort()`؟
++ الأولى ترجع قائمة جديدة، والثانية تغيّر الأصل
+- الأولى للأرقام، والثانية للنصوص
+- الأولى أبطأ بكثير
+= و `x.sort()` ترجع None.
+
+? وش ترجع `[10, 20, 30].pop(0)`؟
++ 10
+- 30
+- `[20, 30]`
+= pop ترجع العنصر المحذوف.
+
+? وش ناتج `[1, 2] + [3]`؟
++ `[1, 2, 3]`
+- `[4, 2]`
+- `[[1, 2], 3]`
+= الجمع يلصق القوائم.
+
+## tuples | الصفوف والمجموعات | 6
+### Tuple: قائمة ما تتغير
+```py
+point = (24.7, 46.7)
+lat, lng = point
+print(lat, lng)
+```
+استخدمها لقيم مرتبطة وثابتة، مثل الإحداثيات. ومحاولة تغييرها تعطي خطأ:
+```py err
+point = (1, 2)
+point[0] = 5
+```
+
+### Set: بدون تكرار وبدون ترتيب
+```py
+a = {"أحمد", "ريم", "بدر"}
+b = {"ريم", "هند"}
+print(len({1, 1, 2, 2, 3}))
+print(sorted(a & b))
+print(sorted(a | b))
+print(sorted(a - b))
+```
+- `&` المشترك بينهم
+- `|` الكل
+- `-` اللي في الأولى ومو في الثانية
+
+! المجموعة الفاضية `set()` مو `{}`، لأن `{}` قاموس فاضي.
+
+### متى تستخدم أي وحدة؟
+- **list:** مرتبة وتتغير
+- **tuple:** مرتبة وثابتة
+- **set:** بدون تكرار، وفحص `in` فيها سريع جداً
+
+=== تمرين
+اكتب `common(a, b)` تاخذ قائمتين وترجع **قائمة مرتبة** بالعناصر المشتركة بدون تكرار.
+```start
+def common(a, b):
+    return []
+
+print(common([3, 1, 2, 3], [3, 2, 9]))
+```
+```check
+assert common([3, 1, 2, 3], [3, 2, 9]) == [2, 3], "المطلوب [2, 3]"
+assert common([1], [2]) == [], "ما فيه مشترك يعني قائمة فاضية"
+assert isinstance(common([1], [1]), list), "رجّع قائمة list"
+```
+```sol
+def common(a, b):
+    return sorted(set(a) & set(b))
+
+print(common([3, 1, 2, 3], [3, 2, 9]))
+```
+~ حوّل كل قائمة إلى `set` واستخدم `&`.
+
+? أي نوع ما تقدر تغيّره بعد إنشائه؟
++ tuple
+- list
+- set
+= محاولة التغيير تعطي TypeError.
+
+? وش طول `{5, 5, 5}`؟
++ 1
+- 3
+- 0
+= المجموعة ما تقبل المكرر.
+
+? كيف تسوي مجموعة فاضية؟
++ `set()`
+- `{}`
+- `[]`
+= `{}` تعطيك قاموس.
+
+## dicts | القواميس | 8
+القاموس يربط **مفتاح** بـ**قيمة**:
+```py
+employee = {"name": "هند", "age": 29, "dept": "الجودة"}
+print(employee["name"])
+employee["age"] = 30
+employee["city"] = "الخبر"
+del employee["dept"]
+print(employee)
+```
+
+### مفتاح مو موجود؟
+القوس `[ ]` يعطي خطأ KeyError، أما `get` ترجع قيمة احتياطية:
+```py
+stock = {"خوذة": 12, "قفاز": 0}
+print(stock.get("نظارة", "مو موجود"))
+print("قفاز" in stock)
+```
+
+### المرور على القاموس
+```py
+stock = {"خوذة": 12, "قفاز": 40, "حذاء": 7}
+for item, count in stock.items():
+    print(item, count)
+print(sum(stock.values()))
+print(max(stock, key=stock.get))
+```
+
+### بيانات متداخلة
+هذا شكل البيانات الحقيقية اللي تجيك من المواقع:
+```py
+users = [
+    {"name": "ريم", "scores": [90, 85]},
+    {"name": "بدر", "scores": [70, 95]},
+]
+for u in users:
+    average = sum(u["scores"]) / len(u["scores"])
+    print(u["name"], average)
+```
+
+=== تمرين
+اكتب `count_words(text)` ترجع قاموس فيه كل كلمة وكم مرة تكررت. الحروف الكبيرة والصغيرة تنحسب نفس الشي.
+```start
+def count_words(text):
+    result = {}
+
+    return result
+
+print(count_words("the cat and The dog"))
+```
+```check
+assert count_words("the cat and The dog") == {"the": 2, "cat": 1, "and": 1, "dog": 1}, "تأكد من lower وعدّ كل كلمة"
+assert dict(count_words("")) == {}, "النص الفاضي يرجع قاموس فاضي"
+```
+```sol
+def count_words(text):
+    result = {}
+    for word in text.lower().split():
+        result[word] = result.get(word, 0) + 1
+    return result
+
+print(count_words("the cat and The dog"))
+```
+~ مرّ على `text.lower().split()`.
+~ `result[word] = result.get(word, 0) + 1`
+
+? وش يصير إذا طلبت `d["x"]` والمفتاح مو موجود؟
++ خطأ KeyError
+- ترجع None
+- ينضاف المفتاح تلقائياً
+= استخدم `d.get("x")` لو مو متأكد.
+
+? كيف تمر على المفتاح والقيمة مع بعض؟
++ `for k, v in d.items()`
+- `for k, v in d`
+- `for k, v in d.values()`
+= المرور على `d` لحاله يعطيك المفاتيح بس.
+
+? أي شي ما ينفع يكون مفتاح؟
++ قائمة `[1, 2]`
+- رقم `5`
+- صف `(1, 2)`
+= المفتاح لازم يكون من نوع ما يتغير.
+
+## functions | الدوال | 7
+```py
+def greet(name, greeting="هلا"):
+    """ترجع جملة ترحيب."""
+    return f"{greeting} {name}"
+
+print(greet("نورة"))
+print(greet("نورة", "أهلين"))
+print(greet(greeting="مساء الخير", name="فهد"))
+```
+- `greeting="هلا"` **قيمة افتراضية** لو ما انعطت
+- تقدر تعطي القيم **بالاسم** بأي ترتيب
+- النص بين `"""` اسمه docstring، يشرح الدالة
+
+### إرجاع أكثر من قيمة
+```py
+def stats(nums):
+    return min(nums), max(nums), sum(nums) / len(nums)
+
+low, high, avg = stats([4, 8, 15])
+print(low, high, avg)
+```
+
+### return توقف الدالة
+```py
+def divide(a, b):
+    if b == 0:
+        return None
+    return a / b
+
+print(divide(10, 2), divide(5, 0))
+```
+الخروج المبكر يخلي الكود أنظف من شروط داخل شروط.
+
+! لا تحط قائمة كقيمة افتراضية مثل `def f(items=[])`. القائمة تنشأ مرة وحدة وتبقى بين الاستدعاءات. استخدم `None` وأنشئها داخل الدالة:
+```py
+def add(item, items=None):
+    if items is None:
+        items = []
+    items.append(item)
+    return items
+
+print(add("أ"), add("ب"))
+```
+
+=== تمرين
+اكتب `final_price(price, discount=0, tax=0.15)`: اطرح الخصم (كنسبة، مثل 0.2) **أول**، ثم أضف الضريبة، وقرّب لخانتين.
+```start
+def final_price(price):
+    return price
+
+print(final_price(100))
+```
+```check
+assert final_price(100) == 115, "100 بدون خصم مع ضريبة 15% تطلع 115"
+assert final_price(200, 0.5) == 115, "200 بخصم 50% تطلع 115"
+assert final_price(100, tax=0) == 100, "بدون ضريبة تطلع 100"
+assert final_price(9.99, 0.1) == 10.34, "قرّب لخانتين باستخدام round"
+```
+```sol
+def final_price(price, discount=0, tax=0.15):
+    after = price * (1 - discount)
+    return round(after * (1 + tax), 2)
+
+print(final_price(100))
+```
+~ بعد الخصم: `price * (1 - discount)`. بعد الضريبة: اضرب في `(1 + tax)`.
+
+? وش فايدة القيمة الافتراضية؟
++ تنستخدم إذا ما أعطيت الدالة قيمة
+- تمنع تغيير المعامل
+- تسرّع الدالة
+= تخلي الاستدعاء أبسط في الحالة الشائعة.
+
+? وش يصير للأسطر بعد return داخل الدالة؟
++ ما تتنفذ
+- تتنفذ ثم ترجع القيمة
+- تطلع خطأ
+= return تنهي الدالة فوراً.
+
+? ليش `def f(items=[])` خطر؟
++ نفس القائمة تنستخدم في كل استدعاء
+- القوائم ممنوعة كمعامل
+- يطلع خطأ كتابة
+= لهذا نستخدم None.
+
+## args | النطاق و args و lambda | 7
+### النطاق (Scope)
+المتغير اللي ينشأ داخل الدالة يعيش داخلها بس:
+```py
+x = "برا"
+def show():
+    x = "داخل"
+    print(x)
+show()
+print(x)
+```
+تقدر تغيّر الخارجي بكلمة `global`، بس تجنبها. الأفضل تعطي القيمة كمعامل وترجع الناتج.
+
+### عدد معاملات مفتوح
+```py
+def total(*nums):
+    return sum(nums)
+
+def profile(**info):
+    for key, value in info.items():
+        print(key, "=", value)
+
+print(total(1, 2, 3, 4))
+profile(name="بدر", city="تبوك")
+```
+- `*nums` يجمع القيم في tuple
+- `**info` يجمع القيم المسماة في قاموس
+
+### فك القيم
+```py
+def area(w, h):
+    return w * h
+size = [3, 5]
+print(area(*size))
+```
+
+### lambda: دالة صغيرة بدون اسم
+تنفع كمفتاح ترتيب:
+```py
+people = [("ريم", 31), ("سعد", 24), ("هند", 28)]
+print(sorted(people, key=lambda p: p[1]))
+```
+`lambda p: p[1]` يعني: خذ p ورجّع عنصره الثاني.
+
+=== تمرين
+اكتب `rank(**scores)` تاخذ أسماء ودرجات، وترجع **قائمة الأسماء** من الأعلى درجة للأقل.
+```start
+def rank(**scores):
+    return []
+
+print(rank(sara=80, omar=95, lina=88))
+```
+```check
+assert rank(sara=80, omar=95, lina=88) == ["omar", "lina", "sara"], "الترتيب من الأعلى للأقل"
+assert rank() == [], "بدون أسماء ترجع قائمة فاضية"
+```
+```sol
+def rank(**scores):
+    return sorted(scores, key=lambda n: scores[n], reverse=True)
+
+print(rank(sara=80, omar=95, lina=88))
+```
+~ `scores` قاموس. `sorted(scores, key=...)` ترتب المفاتيح.
+~ المفتاح: `lambda n: scores[n]` مع `reverse=True`.
+
+? وش نوع `nums` داخل `def f(*nums)`؟
++ tuple
+- list
+- dict
+= أما `**` فتعطي قاموس.
+
+? متغير أنشأته داخل دالة، تقدر توصله من برا؟
++ لا
+- نعم دايم
+- نعم إذا كان رقم
+= رجّعه بـ return إذا تحتاجه.
+
+? وش ترجع `(lambda a, b: a + b)(2, 3)`؟
++ 5
+- دالة
+- 23
+= عرفنا الدالة واستدعيناها مباشرة.
+
+## comprehensions | الاختصارات (Comprehensions) | 6
+طريقة قصيرة تسوي فيها قائمة من قائمة ثانية:
+```py
+nums = [1, 2, 3, 4, 5, 6]
+squares = [n ** 2 for n in nums]
+evens = [n for n in nums if n % 2 == 0]
+print(squares, evens)
+```
+اقرأها: **وش أبي**، **من وين**، **بأي شرط**.
+
+نفس الشي بالطريقة الطويلة:
+```py
+evens = []
+for n in [1, 2, 3, 4, 5, 6]:
+    if n % 2 == 0:
+        evens.append(n)
+print(evens)
+```
+
+### الشرط قبل for أو بعدها؟
+```py
+nums = [3, -2, 7, -5]
+print([n for n in nums if n > 0])
+print([n if n > 0 else 0 for n in nums])
+```
+بعد `for` **يصفّي**. وقبلها مع `else` **يبدّل**.
+
+### للقواميس والمجموعات
+```py
+words = ["تمر", "برتقال", "تين"]
+print({w: len(w) for w in words})
+print({len(w) for w in words})
+```
+
+! إذا صار السطر طويل وصعب القراءة، ارجع للحلقة العادية. الوضوح أهم من القِصر.
+
+=== تمرين
+من قاموس الدرجات، سوّ قاموس `passed` فيه بس اللي درجتهم 60 أو أكثر، **بسطر واحد**.
+```start
+scores = {"ريم": 92, "بدر": 45, "هند": 60}
+passed = {}
+print(passed)
+```
+```check
+assert passed == {"ريم": 92, "هند": 60}, f"طلع لك {passed}"
+import re
+assert re.search(r"passed\s*=\s*\{.*\bfor\b", src), "استخدم dict comprehension"
+```
+```sol
+scores = {"ريم": 92, "بدر": 45, "هند": 60}
+passed = {name: s for name, s in scores.items() if s >= 60}
+print(passed)
+```
+~ الشكل: `{المفتاح: القيمة for المفتاح, القيمة in scores.items() if الشرط}`
+
+? وش ناتج `[x * 2 for x in range(3)]`؟
++ `[0, 2, 4]`
+- `[2, 4, 6]`
+- `[0, 1, 2]`
+= range(3) تعطي 0 و1 و2.
+
+? وين تحط شرط التصفية؟
++ بعد for
+- قبل for
+- خارج الأقواس
+= مثل `[x for x in a if x > 0]`.
+
+? متى تتجنب الاختصار؟
++ لما يصير صعب القراءة
+- لما القائمة فيها نصوص
+- لما العدد أكبر من 10
+= الكود ينقرأ أكثر مما ينكتب.
+
+## errors | التعامل مع الأخطاء | 7
+بدل ما ينهار البرنامج، امسك الخطأ وتصرف:
+```py in=abc
+try:
+    n = int(input("رقم: "))
+    print(100 / n)
+except ValueError:
+    print("لازم تكتب رقم")
+except ZeroDivisionError:
+    print("ما نقدر نقسم على صفر")
+```
+غيّر المدخل إلى 0 ثم 5 وشف الفرق.
+
+### الشكل الكامل
+```py
+def read(data, key):
+    try:
+        value = data[key]
+    except KeyError as e:
+        print("ناقص المفتاح", e)
+    else:
+        print("لقيناه:", value)
+    finally:
+        print("خلصنا")
+
+read({"a": 1}, "a")
+read({"a": 1}, "b")
+```
+- `else` تتنفذ إذا ما صار خطأ
+- `finally` تتنفذ **دايم**، تنفع لإقفال الملفات
+
+! لا تكتب `except:` فاضية. بتخبي عنك أخطاء حقيقية. حدد نوع الخطأ اللي تتوقعه.
+
+### ارمِ خطأ بنفسك
+إذا المدخل غلط، وقّف بدري برسالة واضحة:
+```py err
+def set_age(age):
+    if age < 0:
+        raise ValueError("العمر ما يصير سالب")
+    return age
+
+set_age(-5)
+```
+
+=== تمرين
+اكتب `safe_int(text, default=0)` تحول النص لرقم، وإذا ما ينفع ترجع `default`.
+```start
+def safe_int(text, default=0):
+    return int(text)
+
+print(safe_int("12"))
+```
+```check
+assert safe_int("12") == 12, "النص 12 لازم يصير رقم"
+assert safe_int("abc") == 0, "abc لازم ترجع 0"
+assert safe_int("x", -1) == -1, "لازم ترجع القيمة الافتراضية اللي انعطت"
+assert safe_int(None, 7) == 7, "جرّب None: خطؤها TypeError"
+```
+```sol
+def safe_int(text, default=0):
+    try:
+        return int(text)
+    except (ValueError, TypeError):
+        return default
+
+print(safe_int("12"))
+```
+~ تقدر تمسك أكثر من نوع: `except (ValueError, TypeError):`
+
+? متى تتنفذ `finally`؟
++ دايم، صار خطأ أو لا
+- إذا صار خطأ بس
+- إذا ما صار خطأ بس
+= حتى لو فيه return داخل try.
+
+? ليش `except:` الفاضية سيئة؟
++ تخبي كل الأخطاء حتى اللي ما توقعتها
+- ما تشتغل في بايثون 3
+- تبطئ البرنامج
+= وتضيع وقتك وأنت تدور السبب.
+
+? أي خطأ يطلع من `int("5a")`؟
++ ValueError
+- TypeError
+- KeyError
+= النوع صح (نص) بس القيمة ما تنفع.
+
+## files | الملفات و JSON | 7
+### اكتب واقرأ
+```py
+with open("notes.txt", "w", encoding="utf-8") as f:
+    f.write("السطر الأول\n")
+    f.write("السطر الثاني\n")
+
+with open("notes.txt", encoding="utf-8") as f:
+    for line in f:
+        print(line.strip())
+```
+`with` تقفل الملف لحالها. والأوضاع:
+- `"r"` قراءة، وهو الأصل
+- `"w"` كتابة، و**يمسح** القديم
+- `"a"` إضافة بالآخر
+
+! حط `encoding="utf-8"` دايم، وإلا ممكن يخرب العربي في ويندوز.
+
+> الملفات هنا مؤقتة داخل المتصفح، وتروح إذا حدّثت الصفحة. على جهازك تبقى.
+
+### JSON: لتخزين البيانات وتبادلها
+```py
+import json
+
+data = {"name": "ريم", "scores": [90, 85]}
+with open("data.json", "w", encoding="utf-8") as f:
+    json.dump(data, f, ensure_ascii=False, indent=2)
+
+with open("data.json", encoding="utf-8") as f:
+    back = json.load(f)
+print(back["scores"][0])
+print(json.dumps(data, ensure_ascii=False))
+```
+- `dump` و `load` للملفات
+- `dumps` و `loads` للنصوص
+
+### CSV: جداول تنفتح بالإكسل
+```py
+import csv
+with open("team.csv", "w", newline="", encoding="utf-8-sig") as f:
+    w = csv.writer(f)
+    w.writerow(["name", "age"])
+    w.writerow(["Badr", 30])
+with open("team.csv", encoding="utf-8-sig") as f:
+    for row in csv.DictReader(f):
+        print(row["name"], row["age"])
+```
+`utf-8-sig` تخلي الإكسل يعرض العربي صح.
+
+=== تمرين
+اكتب `save(path, data)` تحفظ أي بيانات كـ JSON، و `load(path)` ترجعها. إذا الملف مو موجود `load` ترجع قائمة فاضية.
+```start
+import json
+
+def save(path, data):
+    pass
+
+def load(path):
+    pass
+
+save("tasks.json", ["مهمة"])
+print(load("tasks.json"))
+```
+```check
+save("t1.json", {"a": [1, "نص"]})
+assert load("t1.json") == {"a": [1, "نص"]}, "اللي حفظناه لازم يرجع نفسه"
+assert load("not_here_9.json") == [], "الملف المو موجود يرجع []"
+```
+```sol
+import json
+
+def save(path, data):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False)
+
+def load(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return []
+
+save("tasks.json", ["مهمة"])
+print(load("tasks.json"))
+```
+~ الملف المو موجود يعطي `FileNotFoundError`.
+
+? فتحت ملف موجود بوضع `"w"`. وش يصير لمحتواه؟
++ ينمسح
+- ينضاف عليه
+- يطلع خطأ
+= للإضافة استخدم `"a"`.
+
+? وش فايدة `with`؟
++ تقفل الملف تلقائياً حتى لو صار خطأ
+- تسرّع القراءة
+- تشفّر الملف
+= بدونها لازم تتذكر `f.close()`.
+
+? وش الفرق بين `json.load` و `json.loads`؟
++ الأولى تقرأ من ملف، والثانية من نص
+- الأولى لبيانات صغيرة، والثانية للكبيرة
+- الأولى تقرأ، والثانية تكتب
+= حرف s يعني string.
+
+## modules | المكتبات الجاهزة | 6
+بايثون يجي معه مئات الأدوات. تجيبها بـ `import`:
+```py
+import random
+from datetime import date, timedelta
+from collections import Counter
+
+print(random.randint(1, 6), random.choice(["حجر", "ورقة", "مقص"]))
+start = date(2026, 1, 1)
+print(start + timedelta(days=45), (date(2026, 12, 31) - start).days)
+print(Counter("mississippi").most_common(2))
+```
+
+### طرق الاستيراد
+```text
+import math                  math.sqrt(9)
+from math import sqrt        sqrt(9)
+import statistics as st      st.mean([1, 2])
+```
+تجنب `from x import *` لأنك ما تدري وش الأسماء اللي دخلت.
+
+### ملفك أنت مكتبة
+أي ملف `tools.py` تقدر تستورده من ملف جنبه بـ `import tools`. وفي آخر الملف نكتب:
+```py
+def main():
+    print("البرنامج يبدأ من هنا")
+
+if __name__ == "__main__":
+    main()
+```
+يعني: شغّل `main` إذا انفتح الملف مباشرة، مو إذا أحد استورده.
+
+### مكتبات من برا
+تثبتها بـ `pip`. أشهرها: `requests` للمواقع، `pandas` للجداول، `flask` للمواقع، `discord.py` للبوتات.
+
+=== تمرين
+اكتب `days_between(a, b)` تاخذ تاريخين نصوص بصيغة `2026-03-01` وترجع عدد الأيام بينهم، **موجب دايم**.
+```start
+from datetime import date
+
+def days_between(a, b):
+    return 0
+
+print(days_between("2026-03-01", "2026-03-31"))
+```
+```check
+assert days_between("2026-03-01", "2026-03-31") == 30, "بينهم 30 يوم"
+assert days_between("2026-03-31", "2026-03-01") == 30, "لازم يكون موجب حتى لو انعكسوا"
+assert days_between("2028-02-28", "2028-03-01") == 2, "2028 كبيسة"
+```
+```sol
+from datetime import date
+
+def days_between(a, b):
+    return abs((date.fromisoformat(b) - date.fromisoformat(a)).days)
+
+print(days_between("2026-03-01", "2026-03-31"))
+```
+~ `date.fromisoformat("2026-03-01")` تحول النص لتاريخ.
+~ الفرق بين تاريخين له `.days`، و `abs` تخليه موجب.
+
+? وش معنى `import statistics as st`؟
++ استورد المكتبة وسمّها st عندي
+- استورد st بس من المكتبة
+- انسخ المكتبة لملف اسمه st
+= اختصار يوفر كتابة.
+
+? متى يتنفذ اللي داخل `if __name__ == "__main__":`؟
++ لما تشغّل الملف مباشرة
+- لما أحد يستورد الملف
+- في كل الحالات
+= عشان كذا تقدر تستورد الدوال بدون ما يشتغل البرنامج.
+
+? أي وحدة تعد تكرار العناصر جاهزة؟
++ `collections.Counter`
+- `random.choice`
+- `math.count`
+= ومعها `most_common` للأكثر تكراراً.
+
+## classes | الكلاسات والكائنات | 9
+لما تكون عندك بيانات ودوال مرتبطة ببعض، اجمعهم في **كلاس**. الكلاس هو المخطط، و**الكائن** نسخة منه.
+```py
+class Account:
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+        self.balance = balance
+
+    def deposit(self, amount):
+        if amount <= 0:
+            raise ValueError("المبلغ لازم يكون موجب")
+        self.balance += amount
+
+a = Account("هند")
+b = Account("سعد", 500)
+a.deposit(200)
+print(a.owner, a.balance)
+print(b.owner, b.balance)
+```
+- `__init__` تشتغل تلقائياً وقت إنشاء الكائن
+- `self` هو الكائن نفسه. `a.deposit(200)` يعني `self` هو `a`
+- كل كائن له بياناته المستقلة
+
+### خل الكائن ينطبع بشكل مفهوم
+```py
+class Point:
+    def __init__(self, x, y):
+        self.x, self.y = x, y
+
+    def __repr__(self):
+        return f"Point({self.x}, {self.y})"
+
+    def __eq__(self, other):
+        return (self.x, self.y) == (other.x, other.y)
+
+    def __add__(self, other):
+        return Point(self.x + other.x, self.y + other.y)
+
+print(Point(1, 2) + Point(3, 4))
+print(Point(1, 2) == Point(1, 2))
+```
+الدوال اللي بشرطتين `__` بايثون ينادي عليها لحاله: `__add__` مع `+` و `__eq__` مع `==`.
+
+### خاصية محسوبة
+```py
+class Rect:
+    def __init__(self, w, h):
+        self.w, self.h = w, h
+
+    @property
+    def area(self):
+        return self.w * self.h
+
+r = Rect(3, 4)
+r.w = 10
+print(r.area)
+```
+تنادي `r.area` بدون أقواس، ودايم محدّثة.
+
+=== تمرين
+اكتب كلاس `Cart`: فيه `add(name, price, count=1)` تضيف منتج، و `total()` ترجع الإجمالي، و `len(cart)` ترجع عدد القطع.
+```start
+class Cart:
+    def __init__(self):
+        self.items = []
+
+cart = Cart()
+```
+```check
+c = Cart()
+assert c.total() == 0, "السلة الفاضية إجماليها 0"
+c.add("قلم", 3, 4); c.add("دفتر", 10)
+assert c.total() == 22, f"المفروض 22 وطلع {c.total()}"
+assert len(c) == 5, f"فيها 5 قطع، وطلع {len(c)}"
+assert len(Cart()) == 0, "كل سلة لازم تكون مستقلة"
+```
+```sol
+class Cart:
+    def __init__(self):
+        self.items = []
+
+    def add(self, name, price, count=1):
+        self.items.append((name, price, count))
+
+    def total(self):
+        return sum(price * count for _, price, count in self.items)
+
+    def __len__(self):
+        return sum(count for _, _, count in self.items)
+
+cart = Cart()
+cart.add("قلم", 3, 4)
+print(cart.total(), len(cart))
+```
+~ خزّن كل منتج كـ tuple: `(name, price, count)`.
+~ `len(cart)` تنادي `__len__`.
+
+? وش هو `self`؟
++ الكائن اللي نادينا الدالة عليه
+- اسم الكلاس
+- كلمة محجوزة تعني البرنامج كله
+= بايثون يعطيها للدالة تلقائياً.
+
+? متى تشتغل `__init__`؟
++ وقت إنشاء كائن جديد
+- لما تستورد الملف
+- لما تطبع الكائن
+= مكان تجهيز البيانات الأولية.
+
+? عندك `a = Account("x")` و `b = Account("y")`. غيّرت `a.balance`. وش يصير لـ b؟
++ ما يتغير
+- يتغير مثله
+- ينحذف
+= كل كائن بياناته لحاله.
+
+## inheritance | الوراثة والتركيب | 7
+كلاس ياخذ كل شي من كلاس ثاني ويزيد عليه أو يغيّر:
+```py
+class Employee:
+    def __init__(self, name, salary):
+        self.name, self.salary = name, salary
+
+    def bonus(self):
+        return self.salary * 0.05
+
+class Manager(Employee):
+    def __init__(self, name, salary, team):
+        super().__init__(name, salary)
+        self.team = team
+
+    def bonus(self):
+        return super().bonus() + 100 * len(self.team)
+
+staff = [Employee("ريم", 8000), Manager("بدر", 12000, ["ريم", "سعد"])]
+for person in staff:
+    print(person.name, person.bonus())
+```
+- `super()` تنادي نسخة الأب
+- نفس الأمر `bonus()` يتصرف حسب نوع الكائن. هذا اسمه **تعدد الأشكال**
+
+### وراثة ولا تركيب؟
+- **الوراثة** لعلاقة "هو نوع من": المدير نوع من الموظفين
+- **التركيب** لعلاقة "عنده": السيارة عندها محرك، فتحط كائن المحرك داخلها
+```py
+class Engine:
+    def start(self):
+        return "اشتغل المحرك"
+
+class Car:
+    def __init__(self):
+        self.engine = Engine()
+
+    def start(self):
+        return self.engine.start()
+
+print(Car().start())
+```
+> إذا احترت اختر التركيب. أسهل في التعديل بعدين.
+
+### الخصوصية
+الاسم اللي يبدأ بـ `_` مثل `self._pin` معناه: داخلي، لا تلمسه من برا. اتفاق بين المبرمجين، مو قفل حقيقي.
+
+=== تمرين
+عندك `Shape`. اكتب `Circle(r)` و `Square(side)` يرثون منها، وكل واحد له `area()`. استخدم 3.14 للدائرة. و `describe` تبقى مثل ما هي.
+```start
+class Shape:
+    def area(self):
+        raise NotImplementedError
+
+    def describe(self):
+        return f"المساحة {self.area()}"
+
+# اكتب Circle و Square هنا
+```
+```check
+assert issubclass(Circle, Shape) and issubclass(Square, Shape), "لازم يرثون من Shape"
+assert Square(4).area() == 16, "مربع ضلعه 4 مساحته 16"
+assert abs(Circle(10).area() - 314) < 0.01, "دائرة نصف قطرها 10 مساحتها 314"
+assert Square(2).describe() == "المساحة 4", "describe لازم تشتغل بالوراثة"
+```
+```sol
+class Shape:
+    def area(self):
+        raise NotImplementedError
+
+    def describe(self):
+        return f"المساحة {self.area()}"
+
+class Circle(Shape):
+    def __init__(self, r):
+        self.r = r
+
+    def area(self):
+        return 3.14 * self.r ** 2
+
+class Square(Shape):
+    def __init__(self, side):
+        self.side = side
+
+    def area(self):
+        return self.side ** 2
+
+print(Circle(10).describe(), Square(4).describe())
+```
+~ ابدأ بـ `class Circle(Shape):` ثم `__init__` تخزن `r`.
+
+? وش وظيفة `super().__init__(...)`؟
++ تشغّل تجهيز الكلاس الأب
+- تنشئ كائن ثاني
+- تلغي الوراثة
+= بدونها بيانات الأب ما تتجهز.
+
+? العلاقة بين "طلب" و "منتجات"، وش الأنسب؟
++ التركيب: الطلب عنده منتجات
+- الوراثة: الطلب نوع من المنتجات
+- لا شي منهم
+= اسأل نفسك: هو نوع من؟ ولا عنده؟
+
+? كلاس الابن فيه دالة بنفس اسم دالة الأب. أيهم تشتغل على كائن الابن؟
++ دالة الابن
+- دالة الأب
+- الثنتين بالترتيب
+= هذا اسمه إعادة التعريف (override).
+
+## generators | المولدات (Generators) | 6
+قائمة فيها مليون عنصر تاخذ ذاكرة كبيرة. المولّد يعطيك **عنصر عنصر عند الطلب**:
+```py
+def countdown(n):
+    while n > 0:
+        yield n
+        n -= 1
+
+for x in countdown(3):
+    print(x)
+```
+`yield` ترجع قيمة **وتوقف الدالة مؤقتاً**. الطلب الجاي يكمل من نفس المكان. جرّبه خطوة بخطوة.
+
+### ممكن يكون بلا نهاية
+```py
+from itertools import islice
+
+def evens():
+    n = 0
+    while True:
+        yield n
+        n += 2
+
+print(list(islice(evens(), 5)))
+```
+
+### اختصار المولد
+أقواس دائرية بدل المربعة:
+```py
+import sys
+as_list = [n * n for n in range(100000)]
+as_gen = (n * n for n in range(100000))
+print(sys.getsizeof(as_list), sys.getsizeof(as_gen))
+print(sum(as_gen))
+print(sum(as_gen))
+```
+لاحظ آخر سطر: المولد **ينتهي بعد استخدام واحد**، فالمجموع الثاني صفر.
+
+### خط إنتاج
+```py
+lines = ["ok 12", "error 5", "ok 7", "error 9"]
+errors = (l for l in lines if l.startswith("error"))
+codes = (int(l.split()[1]) for l in errors)
+print(sum(codes))
+```
+كذا تقرأ ملف بحجم جيجات بدون ما تعبّي الذاكرة.
+
+=== تمرين
+اكتب مولّد `chunks(items, size)` يقسم القائمة لقطع بحجم `size`. القطعة الأخيرة ممكن تكون أصغر.
+```start
+def chunks(items, size):
+    yield items
+
+print(list(chunks([1, 2, 3, 4, 5], 2)))
+```
+```check
+assert list(chunks([1, 2, 3, 4, 5], 2)) == [[1, 2], [3, 4], [5]], "المطلوب [[1, 2], [3, 4], [5]]"
+assert list(chunks([], 3)) == [], "قائمة فاضية ما تعطي قطع"
+assert "yield" in src, "المطلوب مولد باستخدام yield"
+```
+```sol
+def chunks(items, size):
+    for i in range(0, len(items), size):
+        yield items[i:i + size]
+
+print(list(chunks([1, 2, 3, 4, 5], 2)))
+```
+~ `range(0, len(items), size)` يعطيك بداية كل قطعة.
+
+? وش الفرق بين yield و return؟
++ yield توقف مؤقتاً وتكمل بعدين، و return تنهي الدالة
+- yield تطبع، و return ترجع
+- ما بينهم فرق
+= حالة الدالة تبقى محفوظة بين الطلبات.
+
+? مريت على مولّد مرة كاملة، ثم مريت عليه ثانية. وش تاخذ؟
++ ولا شي
+- نفس العناصر
+- آخر عنصر بس
+= لازم تنشئ مولد جديد.
+
+? متى المولد أفضل من القائمة؟
++ بيانات ضخمة تمر عليها مرة وحدة
+- لما تحتاج العنصر رقم 50 مباشرة
+- لما تبي ترتب العناصر
+= المولد ما يدعم الوصول بالرقم.
+
+## decorators | المزخرفات (Decorators) | 7
+في بايثون الدالة **قيمة** مثل أي قيمة: تتخزن في متغير وتنعطى لدالة ثانية:
+```py
+def shout(text):
+    return text + "!"
+
+def twice(func, value):
+    return func(func(value))
+
+print(twice(shout, "هلا"))
+```
+
+### المزخرف: دالة تغلف دالة
+يضيف سلوك قبل أو بعد، بدون ما تلمس الدالة الأصلية:
+```py
+import functools
+
+def log(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        print("بدأت", func.__name__, args)
+        result = func(*args, **kwargs)
+        print("رجعت", result)
+        return result
+    return wrapper
+
+@log
+def add(a, b):
+    return a + b
+
+add(2, 3)
+```
+`@log` فوق الدالة نفس كتابة `add = log(add)`. و `wraps` تحافظ على اسم الدالة الأصلي.
+
+### مزخرفات جاهزة
+```py
+from functools import lru_cache
+
+@lru_cache
+def fib(n):
+    return n if n < 2 else fib(n - 1) + fib(n - 2)
+
+print(fib(90))
+```
+`lru_cache` تحفظ النتايج لحالها. بدونها `fib(90)` ما بتخلص.
+
+> بتشوف المزخرفات كثير في بوتات الديسكورد مثل `@bot.command()` وفي مواقع Flask مثل `@app.route("/")`.
+
+=== تمرين
+اكتب مزخرف `retry(func)` يحاول تشغيل الدالة **3 مرات** كحد أقصى إذا طلع ValueError. إذا فشلت الثالثة، خل الخطأ يطلع.
+```start
+def retry(func):
+    def wrapper(*args, **kwargs):
+        return func(*args, **kwargs)
+    return wrapper
+
+tries = 0
+
+@retry
+def shaky():
+    global tries
+    tries += 1
+    if tries < 3:
+        raise ValueError("ما ضبط")
+    return "تم"
+
+print(shaky())
+```
+```check
+n = {"c": 0}
+@retry
+def ok_third(x):
+    n["c"] += 1
+    if n["c"] < 3: raise ValueError
+    return x
+assert ok_third(5) == 5, "المفروض تنجح في المحاولة الثالثة"
+m = {"c": 0}
+@retry
+def never():
+    m["c"] += 1
+    raise ValueError("x")
+try:
+    never(); failed = False
+except ValueError:
+    failed = True
+assert failed, "بعد 3 محاولات فاشلة لازم يطلع ValueError"
+assert m["c"] == 3, f"حاولت {m['c']} مرات، والمطلوب 3"
+```
+```sol
+def retry(func):
+    def wrapper(*args, **kwargs):
+        for attempt in range(3):
+            try:
+                return func(*args, **kwargs)
+            except ValueError:
+                if attempt == 2:
+                    raise
+    return wrapper
+
+tries = 0
+
+@retry
+def shaky():
+    global tries
+    tries += 1
+    if tries < 3:
+        raise ValueError("ما ضبط")
+    return "تم"
+
+print(shaky())
+```
+~ حلقة 3 مرات، وداخلها `try`. إذا نجحت `return` مباشرة.
+~ `raise` لحالها داخل except ترمي نفس الخطأ من جديد.
+
+? وش يعادل `@log` فوق `def add`؟
++ `add = log(add)`
+- `log = add(log)`
+- `log(add())`
+= الدالة تتبدل بنسختها المغلفة.
+
+? ليش نكتب `*args, **kwargs` في wrapper؟
++ عشان يشتغل مع أي دالة مهما كانت معاملاتها
+- عشان يسرّع التنفيذ
+- لأن بايثون تجبرك عليها
+= يمرر كل القيم للدالة الأصلية.
+
+? وش تسوي `lru_cache`؟
++ تحفظ الناتج لنفس المدخلات
+- تعيد المحاولة إذا فشلت الدالة
+- تطبع وقت التنفيذ
+= مناسبة للدوال اللي نفس المدخل يعطي نفس الناتج.
+
+## quality | أنواع واختبارات و dataclass | 7
+### تلميحات الأنواع
+```py
+def average(nums: list[float]) -> float:
+    return sum(nums) / len(nums)
+
+print(average([3, 4]))
+```
+بايثون ما يمنعك لو خالفتها، بس المحرر ينبهك والكود يصير أوضح.
+
+### dataclass
+يكتب لك `__init__` و `__repr__` و `__eq__`:
+```py
+from dataclasses import dataclass, field
+
+@dataclass
+class Order:
+    customer: str
+    items: list[str] = field(default_factory=list)
+    paid: bool = False
+
+o = Order("هند")
+o.items.append("قهوة")
+print(o)
+print(Order("سعد") == Order("سعد"))
+```
+`default_factory=list` تعطي كل كائن قائمته الخاصة.
+
+### الاختبارات
+كود يتأكد إن كودك صح. كل ما عدلت، شغّل الاختبارات وتعرف لو خربت شي:
+```py
+def slug(text):
+    return "-".join(text.lower().split())
+
+def test_slug():
+    assert slug("Hello World") == "hello-world"
+    assert slug("  Many   Spaces ") == "many-spaces"
+    assert slug("") == ""
+
+test_slug()
+print("كل الاختبارات نجحت")
+```
+`assert` توقف البرنامج إذا الشرط خطأ. في المشاريع الكبيرة استخدم مكتبة `pytest`، تلقى أي دالة اسمها يبدأ بـ `test_` وتشغلها.
+
+### وش تختبر؟
+- الحالة العادية
+- الفاضي والصفر
+- المدخل الغلط: هل يطلع الخطأ المناسب؟
+
+=== تمرين
+سوّ dataclass اسمه `Task` فيه `title` نص، و `priority` رقم افتراضيه 1، و `tags` قائمة فاضية افتراضياً، ودالة `is_urgent()` ترجع True إذا `priority` 3 أو أكثر.
+```start
+from dataclasses import dataclass, field
+
+class Task:
+    pass
+```
+```check
+t = Task("تقرير")
+assert (t.title, t.priority, t.tags) == ("تقرير", 1, []), "راجع القيم الافتراضية"
+t.tags.append("x")
+assert Task("ثاني").tags == [], "كل مهمة لازم لها قائمة مستقلة. استخدم default_factory"
+assert Task("a", 3).is_urgent() is True and t.is_urgent() is False, "راجع is_urgent"
+assert Task("a") == Task("a"), "نسيت @dataclass؟"
+```
+```sol
+from dataclasses import dataclass, field
+
+@dataclass
+class Task:
+    title: str
+    priority: int = 1
+    tags: list[str] = field(default_factory=list)
+
+    def is_urgent(self):
+        return self.priority >= 3
+
+print(Task("تقرير", 3))
+```
+~ لا تنسَ `@dataclass` فوق الكلاس.
+~ `tags: list[str] = field(default_factory=list)`
+
+? أعطيت دالة `x: int` نص بدل رقم. وش يسوي بايثون وقت التشغيل؟
++ يكمل عادي، التلميح للتوضيح بس
+- يحوله لرقم تلقائياً
+- يوقف بخطأ TypeError قبل ما يبدأ
+= أدوات مثل المحرر و mypy هي اللي تنبهك.
+
+? وش يعطيك `@dataclass` جاهز؟
++ `__init__` و `__repr__` و `__eq__`
+- قاعدة بيانات
+- واجهة رسومية
+= توفر كتابة كود متكرر.
+
+? متى تستفيد من الاختبارات أكثر شي؟
++ لما تعدل الكود وتبي تتأكد ما خربت شي
+- لما تبي تسرع البرنامج
+- لما ينتهي المشروع وتسلمه بس
+= شغلها بعد كل تعديل.
+
+## async | مشاريع حقيقية: بيئات و async | 7
+### البيئة الافتراضية
+كل مشروع له مكتباته المستقلة عشان ما تتعارض الإصدارات. على جهازك:
+```text
+python -m venv .venv
+.venv\Scripts\activate          ويندوز
+source .venv/bin/activate       ماك ولينكس
+python -m pip install requests
+python -m pip freeze > requirements.txt
+```
+وعلى جهاز ثاني ترجع كل المكتبات بـ:
+```text
+python -m pip install -r requirements.txt
+```
+
+### شكل مشروع مرتب
+```text
+my_app/
+  main.py
+  tools.py
+  test_tools.py
+  requirements.txt
+  .env
+  .gitignore
+```
+الأسرار في `.env`، وتقرأها من الكود بـ `os.environ`. ولا ترفعها أبداً.
+
+### ليش async؟
+بوت الديسكورد أغلب وقته **ينتظر**: رسالة أو رد من موقع. `async` تخليه يخدم غيرك وهو ينتظر، مثل كاشير ياخذ الطلب الجاي وقهوتك تنسوى.
+```text
+import asyncio
+
+async def order(name, seconds):
+    print("طلب", name)
+    await asyncio.sleep(seconds)
+    print("جاهز", name)
+
+async def main():
+    await asyncio.gather(order("هند", 2), order("سعد", 1))
+
+asyncio.run(main())
+```
+الناتج: طلب هند، طلب سعد، جاهز سعد، جاهز هند. والوقت الكلي **ثانيتين** مو ثلاث، لأنهم انتظروا مع بعض.
+
+- `async def` دالة تقدر تنتظر
+- `await` انتظر هنا، وخل غيرك يشتغل
+- `gather` شغّلهم مع بعض
+
+! لا تستخدم `time.sleep` داخل بوت async، لأنها توقف البوت كله. استخدم `await asyncio.sleep`.
+
+> جرّب هالكود على جهازك. محرر الموقع مخصص للكود العادي.
+
+### وين تروح بعد كذا؟
+- **بوتات:** مكتبة discord.py
+- **مواقع:** Flask ثم FastAPI
+- **بيانات:** pandas و matplotlib
+- **أتمتة:** openpyxl لملفات الإكسل
+
+? ليش نستخدم بيئة افتراضية؟
++ عشان مكتبات كل مشروع تكون مستقلة
+- عشان يشتغل الكود أسرع
+- عشان نحمي الكود بكلمة سر
+= مشروع يحتاج إصدار قديم وثاني يحتاج جديد، بدون تعارض.
+
+? مهمتين كل وحدة تنتظر 3 ثواني، شغلتهم بـ gather. كم الوقت تقريباً؟
++ 3 ثواني
+- 6 ثواني
+- ثانية ونص
+= ينتظرون في نفس الوقت.
+
+? متى async ما تفيدك؟
++ حسابات ثقيلة ما فيها انتظار
+- تحميل صفحات كثيرة
+- بوت يرد على الناس
+= async للانتظار، مو لتسريع المعالج.
+
+? وين تحط توكن البوت؟
++ في ملف .env ما ينرفع
+- داخل main.py
+- في README
+= وأضف `.env` لملف `.gitignore`.
+
+## project | المشروع: مدير مهام | 15
+وقت نجمع كل شي. برنامج مهام يضيف ويخلّص ويحفظ في ملف.
+
+### قسّم المشكلة
+1. **البيانات:** المهمة وش فيها؟ عنوان وحالة، يعني `dataclass`
+2. **المنطق:** كلاس `Board` يضيف ويخلّص ويعرض
+3. **الحفظ:** JSON
+4. **الواجهة:** حلقة تقرأ أوامر المستخدم
+
+### نسخة كاملة تجربها
+اكتب: `add` ثم اسم المهمة، أو `done 1`، أو `list`، أو `exit`.
+```py in=add شراء قهوة,add كتابة تقرير,done 1,list,exit
+import json
+from dataclasses import dataclass, asdict
+
+@dataclass
+class Task:
+    title: str
+    done: bool = False
+
+class Board:
+    def __init__(self):
+        self.tasks = []
+
+    def add(self, title):
+        self.tasks.append(Task(title))
+
+    def finish(self, number):
+        self.tasks[number - 1].done = True
+
+    def show(self):
+        for i, t in enumerate(self.tasks, 1):
+            print(f"{i}. {'[x]' if t.done else '[ ]'} {t.title}")
+
+    def save(self, path):
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump([asdict(t) for t in self.tasks], f, ensure_ascii=False)
+
+def main():
+    board = Board()
+    while True:
+        command, _, rest = input("> ").partition(" ")
+        match command:
+            case "add":
+                board.add(rest)
+            case "done":
+                try:
+                    board.finish(int(rest))
+                except (ValueError, IndexError):
+                    print("رقم المهمة غلط")
+            case "list":
+                board.show()
+            case "exit":
+                board.save("board.json")
+                print("انحفظت، مع السلامة")
+                break
+            case _:
+                print("الأوامر: add, done, list, exit")
+
+main()
+```
+
+! فيه ثغرة صغيرة: `done 0` بتخلّص **آخر** مهمة، لأن `[-1]` هي الأخيرة. كيف تصلحها؟ هذا من الحالات الحدية اللي تكلمنا عنها.
+
+=== تمرين
+الحين دورك. كمّل كلاس `Board`: `finish` تعطي `IndexError` لأي رقم غلط (ومنها 0)، و `remaining()` ترجع قائمة عناوين المهام اللي ما خلصت، و `progress()` ترجع نسبة الإنجاز رقم صحيح من 0 إلى 100. اللوحة الفاضية نسبتها 0.
+```start
+class Board:
+    def __init__(self):
+        self.tasks = []
+
+    def add(self, title):
+        self.tasks.append({"title": title, "done": False})
+
+    def finish(self, number):
+        self.tasks[number - 1]["done"] = True
+
+    def remaining(self):
+        return []
+
+    def progress(self):
+        return 0
+
+b = Board()
+b.add("أ")
+b.add("ب")
+b.finish(1)
+print(b.remaining(), b.progress())
+```
+```check
+b = Board()
+assert b.progress() == 0, "اللوحة الفاضية نسبتها 0"
+for t in ("أ", "ب", "ج"): b.add(t)
+b.finish(2)
+assert b.remaining() == ["أ", "ج"], f"المتبقي لازم يكون أ و ج، وطلع {b.remaining()}"
+assert b.progress() == 33, f"واحد من ثلاثة يعني 33، وطلع {b.progress()}"
+for bad in (0, -1, 4):
+    try:
+        b.finish(bad)
+    except IndexError:
+        continue
+    raise AssertionError(f"finish({bad}) لازم تعطي IndexError")
+```
+```sol
+class Board:
+    def __init__(self):
+        self.tasks = []
+
+    def add(self, title):
+        self.tasks.append({"title": title, "done": False})
+
+    def finish(self, number):
+        if not 1 <= number <= len(self.tasks):
+            raise IndexError("رقم المهمة غلط")
+        self.tasks[number - 1]["done"] = True
+
+    def remaining(self):
+        return [t["title"] for t in self.tasks if not t["done"]]
+
+    def progress(self):
+        if not self.tasks:
+            return 0
+        done = sum(t["done"] for t in self.tasks)
+        return done * 100 // len(self.tasks)
+
+b = Board()
+b.add("أ")
+b.add("ب")
+b.finish(1)
+print(b.remaining(), b.progress())
+```
+~ في `finish` افحص أول: `if not 1 <= number <= len(self.tasks): raise IndexError`.
+~ `sum` على قيم True و False تعد كم True.
+~ النسبة: `done * 100 // len(self.tasks)`.
+
+? ليش فصلنا `Board` عن `main`؟
++ عشان نقدر نختبر المنطق ونغير الواجهة بدون ما نخرب الثاني
+- لأن بايثون يمنع الكلاس داخل main
+- عشان الملف يصير أطول
+= نفس Board ينفع لبوت أو موقع.
+
+? ليش `done 0` كانت تخلّص آخر مهمة؟
++ لأن 0 - 1 يساوي -1، وهو آخر عنصر
+- لأن الصفر يعني الكل
+- لأن القائمة تبدأ من 1
+= الأرقام السالبة تعد من الآخر.
+
+? وش أول خطوة في أي مشروع؟
++ تقسم المشكلة لأجزاء صغيرة
+- تكتب الواجهة كاملة
+- تختار ألوان البرنامج
+= بعدها ابنِ جزء، جرّبه، ثم انتقل للي بعده.

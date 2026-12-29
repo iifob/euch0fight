@@ -1,0 +1,145 @@
+# يشغّل كود الطالب، ويصحح التمرين، ويسجل خطوات التنفيذ
+import sys, io, json, types, builtins, traceback, random, os, time
+
+NAME = "<code>"
+LIMIT = 60000
+MAX_STEPS = 400
+
+
+class NeedInput(BaseException):
+    pass
+
+
+class TooMuch(BaseException):
+    pass
+
+
+class Out(io.TextIOBase):
+    def __init__(self, live=None):
+        self.parts, self.n, self.live, self.last = [], 0, live, time.time()
+
+    def writable(self):
+        return True
+
+    def write(self, s):
+        self.parts.append(s)
+        self.n += len(s)
+        if self.n > LIMIT:
+            raise TooMuch()
+        if self.live and time.time() - self.last > 0.25:
+            self.last = time.time()
+            self.live(self.text())
+        return len(s)
+
+    def text(self):
+        return "".join(self.parts)
+
+
+def short(v):
+    try:
+        r = repr(v)
+    except Exception:
+        r = "<" + type(v).__name__ + ">"
+    return r if len(r) <= 90 else r[:87] + "..."
+
+
+def visible(d):
+    skip = (types.ModuleType, types.FunctionType, types.BuiltinFunctionType, type)
+    return [[k, short(v), type(v).__name__] for k, v in d.items()
+            if not k.startswith("__") and not isinstance(v, skip)]
+
+
+def execute(src, inputs, live=None, trace=False):
+    out, left, steps = Out(live), list(inputs), []
+    res = {"need": False, "error": None, "cut": False}
+    mod = types.ModuleType("__main__")
+    ns = mod.__dict__
+    ns["__builtins__"] = builtins
+
+    def ask(prompt=""):
+        out.write(str(prompt))
+        if not left:
+            res["need"] = True
+            raise NeedInput()
+        v = str(left.pop(0))
+        out.write(v + "\n")
+        return v
+
+    def tracer(frame, event, arg):
+        if frame.f_code.co_filename != NAME:
+            return None
+        if event in ("line", "return") and len(steps) < MAX_STEPS:
+            fn = frame.f_code.co_name
+            if not (event == "return" and fn == "<module>"):
+                steps.append({"line": frame.f_lineno, "fn": "" if fn == "<module>" else fn,
+                              "vars": visible(frame.f_locals), "out": out.n,
+                              "ret": short(arg) if event == "return" else None})
+        return tracer
+
+    old = sys.stdout, sys.stderr, builtins.input, sys.modules.get("__main__")
+    sys.stdout = sys.stderr = out
+    builtins.input = ask
+    sys.modules["__main__"] = mod
+    random.seed(len(src) * 7919 + 13)
+    try:
+        code = compile(src, NAME, "exec")
+        if trace:
+            sys.settrace(tracer)
+        try:
+            exec(code, ns)
+        finally:
+            sys.settrace(None)
+    except NeedInput:
+        pass
+    except TooMuch:
+        res["cut"] = True
+    except SystemExit:
+        pass
+    except BaseException as e:
+        line = None
+        if isinstance(e, SyntaxError):
+            line = e.lineno
+            msg = e.msg
+        else:
+            for f in traceback.extract_tb(e.__traceback__):
+                if f.filename == NAME:
+                    line = f.lineno
+            last = traceback.format_exception_only(e)[-1].strip()
+            msg = last.split(": ", 1)[1] if ": " in last else ""
+        kinds = [c.__name__ for c in type(e).__mro__]
+        res["error"] = {"type": type(e).__name__, "msg": msg, "line": line, "kinds": kinds}
+    finally:
+        sys.stdout, sys.stderr, builtins.input = old[:3]
+        if old[3] is not None:
+            sys.modules["__main__"] = old[3]
+    if trace and steps and not res["error"] and not res["need"]:
+        steps.append({"line": 0, "fn": "", "vars": visible(ns), "out": out.n, "ret": None})
+    res.update(out=out.text()[:LIMIT], steps=steps)
+    return res, ns
+
+
+def start(src, inputs=(), check=None, trace=False, live=None):
+    res, ns = execute(src, inputs, live, trace)
+    if check and not res["error"] and not res["need"] and not res["cut"]:
+        def run(*ins):
+            r, _ = execute(src, ins)
+            if r["error"]:
+                raise AssertionError("طلع خطأ " + r["error"]["type"] + " لما جربنا المدخلات: " + "، ".join(map(str, ins)))
+            if r["need"]:
+                raise AssertionError("كودك يطلب مدخلات أكثر من المتوقع")
+            return r["out"]
+        ns.update(out=res["out"], src=src, run=run)
+        hold = sys.stdout
+        sys.stdout = Out()
+        try:
+            exec(check, ns)
+            res["pass"] = True
+        except AssertionError as e:
+            res["pass"], res["why"] = False, str(e) or "النتيجة مو نفس المطلوب"
+        except NameError as e:
+            res["pass"], res["why"] = False, "ما لقينا الاسم المطلوب في كودك: " + str(getattr(e, "name", ""))
+        except BaseException as e:
+            res["pass"], res["why"] = False, "وقت الفحص طلع " + type(e).__name__ + ": " + str(e)
+        finally:
+            sys.stdout = hold
+    return json.dumps(res, ensure_ascii=False)
