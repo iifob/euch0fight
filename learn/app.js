@@ -4,11 +4,12 @@ const SECTIONS = [
   { id: 'basics', name: 'أساسيات البرمجة', about: 'كيف يفكر المبرمج: متغيرات، شروط، تكرار، دوال', parts: [['الفكرة', 2], ['البيانات', 2], ['المنطق', 3], ['الخطوة الجاية', 2]] },
   { id: 'algorithms', name: 'الخوارزميات', about: 'البحث والترتيب وسرعة الكود، برسوم متحركة', parts: [['كيف تفكر', 3], ['البحث والترتيب', 3], ['حلول أذكى', 3]] },
   { id: 'setup', name: 'تجهيز الجهاز', about: 'تحميل VS Code وبايثون وJava ومترجم C وGit', parts: [['البداية', 2], ['اللغات', 3], ['أدوات كل يوم', 2]] },
-  { id: 'python', name: 'بايثون', about: 'من أول سطر إلى الكائنات والمزخرفات ومشروع كامل', parts: [['أول الطريق', 5], ['القرار والتكرار', 3], ['تخزين البيانات', 3], ['الدوال', 3], ['البرامج الحقيقية', 3], ['الكائنات', 2], ['المستوى المتقدم', 4], ['التحدي الأخير', 1]] }
+  { id: 'python', name: 'بايثون', about: 'من أول سطر إلى الكائنات والمزخرفات ومشروع كامل', parts: [['أول الطريق', 5], ['القرار والتكرار', 3], ['تخزين البيانات', 3], ['الدوال', 3], ['البرامج الحقيقية', 3], ['الكائنات', 2], ['المستوى المتقدم', 4], ['التحدي الأخير', 1]] },
+  { id: 'javascript', name: 'JavaScript', about: 'لغة المواقع والبوتات، ومعها صفحة حية ولعبة وبوت ديسكورد', parts: [['البداية', 4], ['القرار والتكرار', 2], ['الدوال والبيانات', 6], ['الصفحة الحية', 4], ['الانتظار والإنترنت', 2], ['المستوى المتقدم', 4], ['المشاريع', 2]] }
 ];
-const SOON = ['HTML و CSS', 'JavaScript', 'C', 'C++', 'Java', 'SQL'];
-const RANKS = [[0, 'مبتدئ'], [3, 'متعلم'], [12, 'كاتب أكواد'], [28, 'مبرمج'], [49, 'محترف']];
-const SIGN = { 'HTML و CSS': '&lt;/&gt;', JavaScript: '{ }', C: 'C', 'C++': 'C++', Java: 'J', SQL: 'SQL' };
+const SOON = ['HTML و CSS', 'C', 'C++', 'Java', 'SQL'];
+const RANKS = [[0, 'مبتدئ'], [3, 'متعلم'], [12, 'كاتب أكواد'], [28, 'مبرمج'], [73, 'محترف']];
+const SIGN = { 'HTML و CSS': '&lt;/&gt;', C: 'C', 'C++': 'C++', Java: 'J', SQL: 'SQL' };
 const app = document.getElementById('app');
 const PASS = 70;
 
@@ -20,7 +21,7 @@ const inline = s => esc(s)
 
 function parse(sec, text) {
   const list = [];
-  let L, q, list_, ex = false;
+  let L, q, list_, ex = false, html = null;
   const rows = text.split('\n');
   for (let i = 0; i < rows.length; i++) {
     const r = rows[i];
@@ -29,13 +30,15 @@ function parse(sec, text) {
       const head = r.slice(3).trim(), body = [];
       while (rows[++i] !== '```') body.push(rows[i]);
       const code = body.join('\n'), kind = head.split(' ')[0];
+      if (kind === 'html') { ex ? L.ex.html = code : html = code; list_ = null; continue; }
       if (['start', 'check', 'sol', 'in'].includes(kind)) L.ex[kind] = code;
-      else L.blocks.push({ t: kind === 'py' ? 'py' : 'plain', code, inputs: head.match(/in=(.*)/)?.[1].split(',') });
+      else L.blocks.push({ t: kind === 'py' || kind === 'js' ? 'code' : 'plain', lang: kind, html, code, inputs: head.match(/in=(.*)/)?.[1].split(',') });
+      html = null;
       list_ = null; continue;
     }
     if ((m = r.match(/^## (\S+) \| (.+) \| (\d+)$/))) {
       L = { id: sec + '-' + m[1], sec, title: m[2], min: m[3], blocks: [], qs: [], ex: null };
-      list.push(L); q = list_ = null; ex = false; continue;
+      html = null; list.push(L); q = list_ = null; ex = false; continue;
     }
     if (!L) continue;
     if (!r.trim()) { q = null; list_ = null; continue; }
@@ -67,7 +70,7 @@ const join = (a, b) => {
   return out;
 };
 const push = () => { if (cloud) chain = chain.then(() => cloud.set(JSON.parse(JSON.stringify(P)))).catch(() => {}); };
-const earn = (k, id, v) => { if ((P[k][id] || 0) >= v) return; P[k][id] = v; store.set('progress', P); push(); };
+const earn = (k, id, v) => { if ((P[k][id] || 0) >= v) return; P[k][id] = v; store.set('progress', P); push(); if (k !== 'ex') mark(id); };
 (async () => {
   try {
     const [db, user] = await Promise.all([window.claude?.use('db'), window.claude?.use('user')]);
@@ -91,9 +94,9 @@ const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j 
 const tick = on => `<span class="dot ${on ? 'on' : ''}">${on ? '✓' : ''}</span>`;
 const listHtml = (s, now) => `<ol class="list">${s.lessons.map(l => `<li><a href="#${l.id}" ${l.id === now ? 'aria-current="page"' : ''}>${tick(P.done[l.id])}<span>${inline(l.title)}</span><small>${l.min} دقايق</small></a></li>`).join('')}<li><a href="#${s.id}-exam" ${now === s.id + '-exam' ? 'aria-current="page"' : ''}>${tick(P.exam[s.id] >= PASS)}<span><strong>الاختبار الشامل</strong></span><small>${P.exam[s.id] ? P.exam[s.id] + '%' : '15 سؤال'}</small></a></li></ol>`;
 
-function plain(code) {
+function plain(code, lang) {
   const el = node('<div class="ed plain"><pre></pre><button type="button">انسخ</button></div>');
-  el.querySelector('pre').textContent = tidy(code);
+  el.querySelector('pre').textContent = tidy(code, lang);
   el.querySelector('button').onclick = async e => {
     try { await navigator.clipboard.writeText(code); e.target.textContent = 'انتسخ'; } catch { e.target.textContent = 'ظلل النص وانسخه'; }
     setTimeout(() => { e.target.textContent = 'انسخ'; }, 1500);
@@ -149,10 +152,10 @@ function quiz(qs, live, finish) {
 const rank = () => { const n = all().filter(l => P.done[l.id]).length, i = RANKS.findLastIndex(x => n >= x[0]); return { n, name: RANKS[i][1], next: RANKS[i + 1] }; };
 
 function home() {
-  const total = all().length, k = rank(), next = all().find(l => !P.done[l.id]);
+  const total = all().length, k = rank(), next = nextUp();
   app.innerHTML = `<section class="hero"><div class="say1"><h1>تعلّم البرمجة وأنت تلعب بالكود</h1><p>حرّك الأرقام وشف الرسمة تتغير. كذا البرمجة: تغيّر، تجرب، وتفهم.</p><div class="acts">${next ? `<a class="btn main big" href="#${next.id}">${k.n ? 'كمّل: ' + inline(next.title) : 'ابدأ أول درس'}</a>` : '<a class="btn main big" href="#play">خلصت كل الدروس! جرّب المحرر</a>'}</div></div><div class="stage"><img src="img/braces.webp" width="720" height="720" alt=""><div id="turtle"></div></div></section>
 <section class="rank"><div class="in"><div class="who"><small>مستواك</small><b>${k.name}</b><span>${k.n} من ${total} درس${k.next ? `، باقي ${k.next[0] - k.n} وتصير ${k.next[1]}` : ''}</span></div><div class="map">${SECTIONS.map(s => `<div class="t-${s.id}" aria-hidden="true">${s.lessons.map(l => `<i class="${P.done[l.id] ? 'on' : ''}"></i>`).join('')}</div>`).join('')}</div></div></section>
-<section class="wrap"><h2>اختر قسمك</h2><div class="gates">${SECTIONS.map(s => `<a class="gt t-${s.id}" href="#${s.id}">${SCENE.pic(s.id)}<b>${s.name}</b><span>${s.about}</span><small>${count(s)} من ${s.lessons.length} درس</small></a>`).join('')}</div></section>
+<section class="wrap"><a class="planc" href="#plan"><img src="img/plan.webp" width="720" height="720" alt="" loading="lazy"><span><b>${PLAN ? 'خطتك: ' + todayText() : 'سوّ خطتك في 10 ثواني'}</b><small>${PLAN ? 'افتح الخطة وشف دروس اليوم' : 'قل لنا وقتك وهدفك، ونقسم لك الدروس على أيامك'}</small></span></a><h2>اختر قسمك</h2><div class="gates">${SECTIONS.map(s => `<a class="gt t-${s.id}" href="#${s.id}">${SCENE.pic(s.id)}<b>${s.name}</b><span>${s.about}</span><small>${count(s)} من ${s.lessons.length} درس</small></a>`).join('')}</div></section>
 <section class="wrap try"><div><h2>شف الكود وهو يفكر</h2><p>اضغط التالي، وراقب القيم تتغير سطر بسطر. نفس المحرر موجود داخل كل درس.</p></div><div id="demo"></div></section>
 <section class="wrap"><h2>اللغات الجاية</h2><ul class="soon">${SOON.map(x => `<li><kbd dir="ltr">${SIGN[x]}</kbd><span dir="auto">${x}</span></li>`).join('')}</ul></section>
 <section class="owner"><div class="wrap"><div><p>راعي الموقع</p><h2 dir="ltr">Sir N5Bh</h2><p>حيّاك الله، ابدأ من أول درس وخذ راحتك.</p></div><img src="img/owner.webp" width="1200" height="600" alt="أربع مفاتيح كيبورد معدنية مكتوب عليها N5Bh" loading="lazy"></div></section>
@@ -193,7 +196,7 @@ function lesson(L) {
   bar.onclick = e => { if (e.target.dataset.t) open(e.target.dataset.t, true); };
   const go = (from, t, label) => { const b = node(`<button type="button" class="main big">${label}</button>`); b.onclick = () => open(t, true); pane[from].append(b); };
   L.blocks.forEach((b, k) => {
-    if (b.t === 'py') pane.read.append(editor({ id: L.id + '-' + k, code: b.code, inputs: b.inputs }));
+    if (b.t === 'code') pane.read.append(editor({ id: L.id + '-' + k, lang: b.lang, html: b.html, code: b.code, inputs: b.inputs }));
     else if (b.t === 'plain') pane.read.append(plain(b.code));
     else if (b.t === 'viz') pane.read.append(VISUALS[b.n](b.a));
     else if (b.t === 'h') pane.read.append(node(`<h3>${inline(b.v)}</h3>`));
@@ -203,14 +206,14 @@ function lesson(L) {
   go('read', L.ex ? 'do' : 'quiz', L.ex ? 'فهمت، وريني التمرين' : 'فهمت، اختبرني');
   if (L.ex) {
     const x = L.ex, box = node(`<section class="box"><h2>جرّب بنفسك</h2>${x.text.map(t => `<p>${inline(t)}</p>`).join('')}</section>`);
-    const ed = editor({ id: L.id + '-ex', code: x.start, inputs: x.in?.split('\n'), check: x.check, onpass: () => { earn('ex', L.id, 1); open('do'); } });
+    const ed = editor({ id: L.id + '-ex', lang: L.sec === 'javascript' ? 'js' : 'py', html: x.html, code: x.start, inputs: x.in?.split('\n'), check: x.check, onpass: () => { earn('ex', L.id, 1); open('do'); } });
     const help = node('<div class="acts"><button type="button">أعطني تلميح</button><button type="button">شوف الحل</button></div>'), tips = node('<div></div>');
     const [hint, sol] = help.children;
     let n = 0;
     hint.onclick = () => { tips.append(node(`<p class="note hint">${inline(x.hints[n++])}</p>`)); if (n === x.hints.length) hint.disabled = true; else hint.textContent = 'تلميح ثاني'; };
     sol.onclick = () => {
       if (!sol.dataset.sure) { sol.dataset.sure = 1; sol.textContent = 'متأكد؟ اضغط مرة ثانية'; return; }
-      sol.disabled = true; sol.textContent = 'هذا الحل'; tips.append(plain(x.sol));
+      sol.disabled = true; sol.textContent = 'هذا الحل'; tips.append(plain(x.sol, L.sec === 'javascript' ? 'js' : 'py'));
     };
     box.append(ed, help, tips); pane.do.append(box); go('do', 'quiz', 'روح للاختبار');
   }
@@ -247,27 +250,78 @@ function exam(s) {
   art.append(box);
 }
 
+const FREE = {
+  py: ['بايثون', 'import random\n\nname = input("وش اسمك؟ ")\nprint("هلا", name)\nprint("رقم حظك اليوم", random.randint(1, 100))\n'],
+  js: ['JavaScript', 'const name = prompt("وش اسمك؟");\nconst luck = Math.floor(Math.random() * 100) + 1;\nconsole.log(`هلا ${name}`);\nconsole.log(`رقم حظك اليوم ${luck}`);\n']
+};
 function play() {
-  app.innerHTML = '<div class="wrap"><h1>المحرر الحر</h1><p>اكتب أي كود بايثون وشغّله. ينحفظ لك في هالجهاز.</p></div>';
-  app.firstElementChild.append(editor({ id: 'play', rows: 14, code: 'import random\n\nname = input("وش اسمك؟ ")\nprint("هلا", name)\nprint("رقم حظك اليوم", random.randint(1, 100))\n' }));
+  const now = store.get('play-lang', 'py');
+  app.innerHTML = `<div class="wrap"><h1>المحرر الحر</h1><p>اختر اللغة، اكتب أي كود وشغّله. ينحفظ لك في هالجهاز.</p>${pills('lang', Object.entries(FREE).map(([k, v]) => [k, v[0]]), now)}</div>`;
+  app.querySelector('.pills').onclick = e => { const v = e.target.dataset.v; if (v) { stopAll(); store.set('play-lang', v); play(); } };
+  app.firstElementChild.append(editor({ id: now === 'py' ? 'play' : 'play-js', lang: now, rows: 14, code: FREE[now][1] }));
 }
 
 function errors() {
   app.innerHTML = `<div class="wrap"><h1>الأخطاء المشهورة وحلها</h1><p>لما يطلع لك خطأ، دوّر اسمه هنا.</p></div>`;
-  for (const [n, what, fix, bad, good] of ERRORS) {
-    const b = node(`<section class="box"><h2 dir="ltr" style="text-align:right">${n}</h2><p><strong>${what}.</strong> ${fix}.</p><p>غلط:</p><p>صح:</p></section>`);
-    const code = c => { const e = node('<div class="ed plain"><pre></pre></div>'); e.firstChild.innerHTML = paint(c); return e; };
-    b.children[2].after(code(bad)); b.append(code(good));
-    app.firstElementChild.append(b);
+  for (const [lang, title, list] of [['py', 'بايثون', PY_ERRORS], ['js', 'JavaScript', JS_ERRORS]]) {
+    app.firstElementChild.append(node(`<h2 class="gap">${title}</h2>`));
+    for (const [n, what, fix, bad, good] of list) {
+      const b = node(`<section class="box"><h2 dir="ltr" style="text-align:right">${n}</h2><p><strong>${what}.</strong> ${fix}.</p><p>غلط:</p><p>صح:</p></section>`);
+      const code = c => { const e = node('<div class="ed plain"><pre></pre></div>'); e.firstChild.innerHTML = paint(tidy(c, lang), lang); return e; };
+      b.children[2].after(code(bad)); b.append(code(good));
+      app.firstElementChild.append(b);
+    }
   }
 }
 
+/* ---------- خطة التعليم ---------- */
+const GOALS = {
+  bots: ['بوتات ديسكورد', ['basics', 'python', 'setup', 'javascript', 'algorithms']],
+  web: ['مواقع وألعاب', ['basics', 'javascript', 'setup', 'algorithms', 'python']],
+  all: ['أتعلم كل شي', ['basics', 'algorithms', 'setup', 'python', 'javascript']]
+};
+let PLAN = store.get('plan', null);
+if (PLAN && !GOALS[PLAN.goal]) PLAN = null;
+const pills = (name, list, now) => `<div class="pills" role="group" data-name="${name}">${list.map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${String(v) === String(now)}">${t}</button>`).join('')}</div>`;
+const order = () => (PLAN ? GOALS[PLAN.goal][1] : SECTIONS.map(s => s.id)).map(id => SECTIONS.find(s => s.id === id));
+const nextUp = () => order().flatMap(s => s.lessons).find(l => !P.done[l.id]);
+const dayKey = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].join('-'); };
+// وش خلصت اليوم، عشان خطة اليوم ما تكبر كل ما خلصت درس
+const today = () => { const t = store.get('today', null); return t?.day === dayKey() ? t.ids : []; };
+function mark(id) { const ids = today(); if (!ids.includes(id)) store.set('today', { day: dayKey(), ids: [...ids, id] }); }
+const items = s => [...s.lessons.map(l => ({ s, id: l.id, title: l.title, min: +l.min + (l.ex ? 6 : 2), on: !!P.done[l.id] })), { s, id: s.id, exam: true, title: `الاختبار الشامل: ${s.name}`, min: 10, on: P.exam[s.id] >= PASS }];
+const todayText = () => { const n = Math.min(today().length, PLAN.n); return n >= PLAN.n ? 'خلصت دروس اليوم' : `باقي لك اليوم ${PLAN.n - n}`; };
+
+function plan() {
+  const p = PLAN || { goal: 'bots', n: 2, days: 4 };
+  const save = () => { PLAN = p; store.set('plan', p); };
+  const list = GOALS[p.goal][1].flatMap(id => items(SECTIONS.find(s => s.id === id)));
+  const did = list.filter(x => today().includes(x.id) && x.on), left = list.filter(x => !x.on);
+  const now = [...did, ...left.slice(0, Math.max(0, p.n - did.length))], later = left.slice(Math.max(0, p.n - did.length));
+  const days = []; for (let i = 0; i < later.length; i += p.n) days.push(later.slice(i, i + p.n));
+  const weeks = []; for (let i = 0; i < days.length; i += p.days) weeks.push(days.slice(i, i + p.days));
+  const end = new Date(); end.setDate(end.getDate() + Math.round(days.length / p.days * 7));
+  const link = x => `<li><a href="#${x.id}${x.exam ? '-exam' : ''}"><i class="nd ${x.on ? 'on' : ''}">${x.on ? '✓' : x.exam ? '؟' : '▸'}</i><span><b>${inline(x.title)}</b><small>${x.exam ? '' : x.s.name + '، '}${x.min} دقيقة تقريباً</small></span></a></li>`;
+  const mins = now.reduce((t, x) => t + x.min, 0);
+  app.innerHTML = `<section class="shead t-python"><div class="in"><img class="pic" src="img/plan.webp" width="720" height="720" alt=""><div><h1>خطتك</h1><p>${left.length ? `${left.length} خطوة باقية. على هالمعدل تخلص تقريباً ${end.toLocaleDateString('ar-u-nu-latn-ca-gregory', { day: 'numeric', month: 'long', year: 'numeric' })}.` : 'خلصت الخطة كاملة، ما شاء الله!'}</p><div class="bar"><i style="width:${(list.length - left.length) / list.length * 100}%"></i></div></div></div></section>
+<div class="wrap planp"><section class="part set"><h3>هدفك وش؟</h3>${pills('goal', Object.entries(GOALS).map(([k, g]) => [k, g[0]]), p.goal)}<h3>كم خطوة باليوم؟</h3>${pills('n', [[1, 'وحدة'], [2, 'ثنتين'], [3, 'ثلاث'], [5, 'خمس']], p.n)}<h3>كم يوم بالأسبوع؟</h3>${pills('days', [[2, 'يومين'], [4, '4 أيام'], [5, '5 أيام'], [7, 'كل يوم']], p.days)}</section>
+<section class="part now1"><h2>اليوم<small>${mins} دقيقة تقريباً</small></h2><ol>${now.map(link).join('')}</ol>${did.length >= p.n && later.length ? '<p class="note">خلصت حصة اليوم. ارتح، أو كمّل من اللي تحت إذا لك نفس.</p>' : ''}</section>
+<h2 class="gap">الأسابيع الجاية</h2><p>ما فيها تواريخ ثابتة، فلو فاتك يوم بسبب الدوام ما يضيع عليك شي. الخطة تكمل من مكانك.</p>
+${weeks.map((w, i) => `<details class="week" ${i ? '' : 'open'}><summary><b>الأسبوع ${i + 1}</b><span>${[...new Set(w.flat().map(x => x.s.name))].join('، ')}</span></summary>${w.map((d, k) => `<h4>اليوم ${k + 1}</h4><ol>${d.map(link).join('')}</ol>`).join('')}</details>`).join('')}</div>`;
+  app.querySelector('.set').onclick = e => {
+    const v = e.target.dataset.v, k = e.target.closest('.pills')?.dataset.name;
+    if (!v) return;
+    p[k] = k === 'goal' ? v : +v; save();
+    const y = scrollY; plan(); scrollTo(0, y);
+  };
+}
+
 function route() {
-  if (engine.job) engine.stop({ off: true });
+  stopAll();
   let h = location.hash.slice(1);
-  if (h === 'path') { const n = all().find(l => !P.done[l.id]); h = n ? n.sec : 'python'; }
+  if (h === 'path') { h = nextUp()?.sec || 'python'; }
   const s = SECTIONS.find(x => x.id === h), L = all().find(l => l.id === h), e = SECTIONS.find(x => x.id + '-exam' === h);
-  if (s) section(s); else if (L) lesson(L); else if (e) exam(e); else if (h === 'play') play(); else if (h === 'errors') errors(); else home();
+  if (s) section(s); else if (L) lesson(L); else if (e) exam(e); else if (h === 'play') play(); else if (h === 'errors') errors(); else if (h === 'plan') plan(); else home();
   document.querySelectorAll('[data-nav]').forEach(a => { const n = a.dataset.nav, on = n === h || (n === '' && !h) || (n === 'path' && (s || L || e)); a.toggleAttribute('aria-current', !!on); });
   scrollTo(0, 0);
 }

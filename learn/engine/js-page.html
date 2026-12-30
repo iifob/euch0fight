@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>معاينة</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;padding:16px;font:17px/1.7 system-ui,sans-serif;background:#fff;color:#14171d}
+button{font:600 16px system-ui,sans-serif;min-height:42px;padding:6px 18px;border-radius:12px;border:2px solid #b8c1ce;background:linear-gradient(#fff,#dfe4ec);color:#14171d;cursor:pointer;margin:2px;touch-action:manipulation}
+input{font:16px system-ui,sans-serif;min-height:42px;padding:6px 12px;border-radius:12px;border:2px solid #b8c1ce;max-width:100%}
+canvas{display:block;max-width:100%;border-radius:14px;background:#14171d;touch-action:none}
+h1,h2,p{margin:0 0 10px}ul{padding-inline-start:24px;margin:8px 0}.box{padding:14px 18px;border-radius:14px;background:#e6eaf0;transition:.25s}.on{background:#1f5eff;color:#fff}.done{text-decoration:line-through;opacity:.5}
+</style>
+</head>
+<body>
+<script src="acorn.js"></script>
+<script src="js-core.js"></script>
+<script>
+{
+  // نستقبل من صفحة الموقع بس، والكود يشتغل هنا معزول عنها
+  const say = m => parent.postMessage({ from: 'js-page', ...m }, '*');
+  addEventListener('error', e => { e.preventDefault(); JSCORE.caught(e.error || new Error(e.message)); });
+  let used = false;
+  addEventListener('message', async ({ data, source }) => {
+    if (source !== parent || used || !data?.src) return;
+    used = true;
+    document.body.innerHTML = data.html;
+    if (data.css) document.head.append(Object.assign(document.createElement('style'), { textContent: data.css }));
+    const id = data.id;
+    new ResizeObserver(() => say({ type: 'size', h: document.body.offsetHeight })).observe(document.body);
+    say({ type: 'begin', id });
+    const res = await JSCORE.run({ src: data.src, check: data.check, hold: false, live: (out, error) => say({ type: 'live', id, out, error }) });
+    say({ type: 'done', id, res });
+  });
+  say({ type: 'ready' });
+}
+</script>
+</body>
+</html>

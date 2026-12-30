@@ -1,0 +1,2362 @@
+## start | وش هي JavaScript؟ | 5
+JavaScript هي اللغة اللي تخلي المواقع **تتحرك وترد عليك**. أي زر يفتح قائمة، أي لعبة في المتصفح، غالباً وراها JavaScript. ونفسها تسوي سيرفرات وبوتات ديسكورد عن طريق **Node.js**.
+
+! انتبه: JavaScript غير Java. الاسم متشابه بس، واللغتين مختلفتين.
+
+### أول سطر
+```js
+console.log("هلا والله");
+console.log("عمري", 20, "سنة");
+console.log(5 + 3);
+```
+`console.log` تطبع في **الكونسول**، وهو شاشة المبرمج. مثل `print` في بايثون.
+
+### شكل اللغة
+- كل تعليمة تنتهي بـ `;`. مو إجباري غالباً، بس عادة زينة
+- الأقواس `{ }` تجمع الأسطر مع بعض، بدل المسافات في بايثون
+- التعليق يبدأ بـ `//`
+```js
+// هذا تعليق، ما يتنفذ
+if (true) {
+  console.log("داخل الأقواس");
+}
+```
+
+### وتغيّر الصفحة قدامك
+هذا زر حقيقي. شغّل الكود ثم اضغط الزر في المعاينة:
+```html
+<button id="b">اضغطني</button>
+```
+```js
+const b = document.querySelector("#b");
+let n = 0;
+b.addEventListener("click", () => {
+  n = n + 1;
+  b.textContent = "ضغطت " + n;
+});
+```
+لا تشيل هم التفاصيل الحين، بنفهمها كلها في دروس الصفحة الحية.
+
+=== تمرين
+اطبع سطرين: الأول `أنا أتعلم JavaScript` والثاني ناتج `12 * 12` محسوب بالكود.
+```start
+console.log("أنا أتعلم");
+```
+```check
+const l = T.out.trim().split("\n");
+T.ok(l.length === 2, "المطلوب سطرين، وعندك " + l.length);
+T.ok(l[0].trim() === "أنا أتعلم JavaScript", "السطر الأول لازم يكون: أنا أتعلم JavaScript");
+T.ok(l[1].trim() === "144", "السطر الثاني لازم يكون 144");
+T.ok(/12\s*\*\s*12/.test(T.src), "خل الكود يحسبها: 12 * 12");
+```
+```sol
+console.log("أنا أتعلم JavaScript");
+console.log(12 * 12);
+```
+~ الحساب ينكتب بدون علامتي تنصيص: `console.log(12 * 12)`.
+
+? وش علاقة JavaScript بـ Java؟
++ لغتين مختلفتين، التشابه في الاسم بس
+- JavaScript نسخة مصغرة من Java
+- نفس اللغة، وحدة للجوال ووحدة للكمبيوتر
+= كل وحدة لها قواعدها واستخدامها.
+
+? وش يجمع الأسطر داخل if في JavaScript؟
++ الأقواس `{ }`
+- المسافة البادئة بس
+- الفاصلة المنقوطة
+= المسافات في JavaScript للترتيب والقراءة.
+
+? وين تشتغل JavaScript خارج المتصفح؟
++ في Node.js
+- في Excel
+- ما تشتغل خارجه أبداً
+= بوتات الديسكورد المكتوبة بها تشتغل على Node.js.
+
+## vars | المتغيرات: let و const | 6
+```js
+const name = "ليان";
+let score = 10;
+score = score + 5;
+console.log(name, score);
+```
+- `const` قيمة ما يعاد تعيينها. **ابدأ فيها دايم**
+- `let` إذا القيمة بتتغير
+- `var` طريقة قديمة، بتشوفها في أكواد قديمة بس لا تستخدمها
+
+لو حاولت تعيد تعيين `const`:
+```js err
+const pi = 3.14;
+pi = 3;
+```
+
+### التسمية
+العرف هنا **camelCase**: أول كلمة صغيرة والباقي يبدأ بحرف كبير، مثل `userName` و `totalPrice`.
+
+### الأنواع
+```js
+console.log(typeof "سلام");
+console.log(typeof 42, typeof 3.5);
+console.log(typeof true);
+console.log(typeof undefined);
+```
+- كل الأرقام نوع واحد `number`، صحيحة وعشرية
+- `undefined` متغير ما انعطى قيمة للحين
+- `null` أنت قررت إنه فاضي
+
+### المتغير يعيش داخل أقواسه
+```js
+let x = 1;
+{
+  let x = 99;
+  console.log("داخل", x);
+}
+console.log("برا", x);
+```
+جرّبه **خطوة بخطوة**.
+
+=== تمرين
+سوّ `const` اسمه `player` فيه أي اسم، و `let` اسمه `coins` يبدأ بـ 50، ثم **ضاعف** الـ coins وانقص 20.
+```start
+// اكتب هنا
+
+console.log(player, coins);
+```
+```check
+T.ok(typeof player === "string" && player, "player لازم يكون نص");
+T.eq(coins, 80);
+T.ok(/const\s+player/.test(T.src), "عرّف player بـ const");
+T.ok(/let\s+coins\s*=\s*50/.test(T.src), "عرّف coins بـ let وابدأ بـ 50");
+```
+```sol
+const player = "فهد";
+let coins = 50;
+coins = coins * 2;
+coins = coins - 20;
+console.log(player, coins);
+```
+~ أول شي `let coins = 50;` ثم `coins = coins * 2;`.
+
+? متى تستخدم let بدل const؟
++ لما القيمة بتتغير بعدين
+- لما القيمة نص
+- لما القيمة كبيرة
+= خل const هي الأصل، و let عند الحاجة.
+
+? وش نوع `3.5` في JavaScript؟
++ `number`
+- `float`
+- `decimal`
+= ما فيه تفريق بين الصحيح والعشري.
+
+? أي اسم يمشي مع عرف JavaScript؟
++ `totalPrice`
+- `total_price`
+- `Total-Price`
+= الشرطة `-` أصلاً ممنوعة لأنها طرح.
+
+## strings | النصوص والقوالب | 7
+### القالب: أحلى طريقة
+علامة الـ backtick تخليك تحط متغير وسط النص بـ `${ }`، وتكتب على أكثر من سطر:
+```js
+const name = "ريم";
+const total = 45.5;
+console.log(`هلا ${name}، حسابك ${total * 2} ريال`);
+console.log(`سطر أول
+سطر ثاني`);
+```
+في الآيفون تلقاها إذا ضغطت مطوّل على علامة `'` في لوحة الأرقام، أو من شريط الرموز فوق الكيبورد هنا.
+
+### أشهر الدوال
+```js
+const t = "  Hello World  ";
+console.log(t.trim().toLowerCase());
+console.log("موز,تين,تمر".split(","));
+console.log(["تمر", "قهوة"].join(" و "));
+console.log("main.js".endsWith(".js"), "قطار".includes("طا"));
+console.log("a-b-a".replaceAll("a", "z"));
+console.log("7".padStart(3, "0"));
+```
+
+### الحروف بالرقم
+```js
+const w = "JavaScript";
+console.log(w.length, w[0], w.at(-1));
+console.log(w.slice(0, 4), w.slice(4));
+```
+- يبدأ العد من **0**
+- `at(-1)` آخر حرف
+- `slice(بداية, نهاية)` والنهاية ما تدخل
+
+! النص ما يتغير في مكانه. `t.trim()` ترجع نص جديد لازم تخزنه.
+
+=== تمرين
+اكتب دالة `badge(name, level)` ترجع نص بهالشكل بالضبط: `[LEILA] level 05`. الاسم حروف كبيرة، والمستوى خانتين.
+```start
+function badge(name, level) {
+  return name;
+}
+
+console.log(badge("leila", 5));
+```
+```check
+T.eq(badge("leila", 5), "[LEILA] level 05");
+T.eq(badge("omar", 12), "[OMAR] level 12");
+```
+```sol
+function badge(name, level) {
+  return `[${name.toUpperCase()}] level ${String(level).padStart(2, "0")}`;
+}
+
+console.log(badge("leila", 5));
+```
+~ `padStart` للنصوص بس، فحوّل الرقم أول: `String(level).padStart(2, "0")`.
+
+? كيف تحط متغير داخل نص؟
++ بين backticks وتكتب `${name}`
+- بين علامتي تنصيص وتكتب `{name}`
+- بين أي أقواس وتكتب `%name%`
+= لازم backticks، علامات التنصيص العادية تطبعها حرفياً.
+
+? وش يرجع `"abcdef".slice(1, 3)`؟
++ `"bc"`
+- `"abc"`
+- `"bcd"`
+= من 1 إلى قبل 3.
+
+? وش يرجع `"a,b".split(",")`؟
++ مصفوفة `["a", "b"]`
+- النص `"ab"`
+- الرقم 2
+= split تقسم النص لمصفوفة.
+
+## numbers | الأرقام والتحويل | 7
+```js
+console.log(17 / 5, 17 % 5, 2 ** 10);
+console.log(Math.floor(3.9), Math.round(3.5), Math.max(4, 9, 2));
+console.log((12.3456).toFixed(2));
+```
+- `%` باقي القسمة، و `**` الأس
+- `Math.floor` تنزّل للأصغر. ما فيه `//` مثل بايثون، لأنها هنا تعليق
+- `toFixed(2)` ترجع **نص** بخانتين
+
+### رقم عشوائي
+`Math.random()` تعطي رقم من 0 إلى أقل من 1. وعشان تطلع نرد من 1 إلى 6:
+```js
+const dice = Math.floor(Math.random() * 6) + 1;
+console.log("طلع لك", dice);
+```
+شغّله أكثر من مرة.
+
+### الفخ المشهور: نص مع رقم
+```js
+console.log("5" + 3);
+console.log("5" * 3);
+console.log(Number("5") + 3);
+```
+علامة `+` مع نص **تلصق**، وباقي العمليات تحول لرقم. لا تعتمد على هذا، حوّل بنفسك بـ `Number()`.
+
+### NaN
+معناها "مو رقم"، تطلع لما التحويل يفشل:
+```js
+const n = Number("abc");
+console.log(n, Number.isNaN(n));
+```
+
+### خذ رقم من المستخدم
+`prompt` دايم ترجع نص:
+```js in=7
+const age = Number(prompt("كم عمرك؟"));
+console.log(`بعد 10 سنين يصير ${age + 10}`);
+```
+
+=== تمرين
+اكتب `randomBetween(min, max)` ترجع عدد **صحيح** عشوائي من min إلى max، والاثنين داخلين.
+```start
+function randomBetween(min, max) {
+  return min;
+}
+
+console.log(randomBetween(1, 6));
+```
+```check
+const seen = new Set();
+for (let i = 0; i < 3000; i++) {
+  const r = randomBetween(3, 7);
+  T.ok(Number.isInteger(r), "لازم عدد صحيح، وطلع " + r);
+  T.ok(r >= 3 && r <= 7, `المدى 3 إلى 7، وطلع ${r}`);
+  seen.add(r);
+}
+T.ok(seen.size === 5, "فيه أرقام ما تطلع أبداً. تأكد إن max داخل");
+```
+```sol
+function randomBetween(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+console.log(randomBetween(1, 6));
+```
+~ عدد الاحتمالات هو `max - min + 1`.
+~ اضرب `Math.random()` في عدد الاحتمالات، نزّلها بـ `Math.floor`، ثم زد `min`.
+
+? وش ناتج `"2" + 2`؟
++ `"22"`
+- 4
+- خطأ
+= مع النص علامة + تلصق.
+
+? وش أكبر رقم يطلع من `Math.floor(Math.random() * 10)`؟
++ 9
+- 10
+- 11
+= لأن random ما توصل 1 أبداً.
+
+? وش ترجع `(3.14159).toFixed(2)`؟
++ النص `"3.14"`
+- الرقم 3.14
+- الرقم 3
+= لو تبي تحسب عليها، حوّلها بـ Number.
+
+## conditions | الشروط | 7
+```js
+const temp = 42;
+if (temp > 40) {
+  console.log("حر شديد");
+} else if (temp > 25) {
+  console.log("دافي");
+} else {
+  console.log("بارد");
+}
+```
+
+### === مو ==
+```js
+console.log(5 == "5");
+console.log(5 === "5");
+```
+`==` تحاول تحوّل الأنواع وتخدعك. **استخدم `===` و `!==` دايم.**
+
+### تركيب الشروط
+- `&&` و: لازم الاثنين
+- `||` أو: يكفي واحد
+- `!` عكس
+
+### المختصر
+```js
+const age = 17;
+const type = age >= 18 ? "بالغ" : "قاصر";
+console.log(type);
+
+const nick = null;
+console.log(nick ?? "بدون لقب");
+```
+- `شرط ? إذا صح : إذا خطأ`
+- `a ?? b` خذ a، وإذا كانت `null` أو `undefined` خذ b
+
+### وش يعتبر خطأ؟
+القيم `0` و `""` و `null` و `undefined` و `NaN` و `false`. الباقي صح، **حتى المصفوفة الفاضية** `[]`:
+```js
+if ([]) console.log("المصفوفة الفاضية تعتبر صح!");
+if (![].length) console.log("كذا تتأكد إنها فاضية");
+```
+
+### switch
+```js
+const cmd = "stop";
+switch (cmd) {
+  case "start":
+    console.log("نبدأ");
+    break;
+  case "stop":
+    console.log("نوقف");
+    break;
+  default:
+    console.log("مو معروف");
+}
+```
+! لا تنسَ `break`، وإلا يكمل على الحالة اللي بعدها.
+
+=== تمرين
+اكتب `access(user)` ترجع `"مسموح"` إذا `user.active` صح **و** (`user.role` تساوي `"admin"` **أو** `user.level` أكبر من 5)، وإلا `"ممنوع"`.
+```start
+function access(user) {
+  return "ممنوع";
+}
+
+console.log(access({ active: true, role: "admin", level: 1 }));
+```
+```check
+T.eq(access({ active: true, role: "admin", level: 1 }), "مسموح", "مدير نشط لازم يدخل");
+T.eq(access({ active: true, role: "user", level: 9 }), "مسموح", "نشط ومستواه 9 لازم يدخل");
+T.eq(access({ active: true, role: "user", level: 5 }), "ممنوع", "المستوى 5 مو أكبر من 5");
+T.eq(access({ active: false, role: "admin", level: 9 }), "ممنوع", "غير النشط ممنوع حتى لو مدير");
+```
+```sol
+function access(user) {
+  if (user.active && (user.role === "admin" || user.level > 5)) {
+    return "مسموح";
+  }
+  return "ممنوع";
+}
+
+console.log(access({ active: true, role: "admin", level: 1 }));
+```
+~ حط جزء "أو" بين أقواس، لأن `&&` تنحسب قبل `||`.
+
+? ليش نفضّل `===`؟
++ تقارن القيمة والنوع بدون تحويل
+- أسرع في الكتابة
+- تشتغل مع الأرقام بس
+= `5 == "5"` صح، وهذا يسبب أخطاء مخفية.
+
+? وش ناتج `0 ?? 10`؟
++ 0
+- 10
+- null
+= `??` تبدّل null و undefined بس، والصفر قيمة حقيقية.
+
+? هل `if ([])` يدخل الشرط؟
++ نعم، المصفوفة الفاضية تعتبر صح
+- لا، لأنها فاضية
+- يطلع خطأ
+= استخدم `length` عشان تعرف الفاضية.
+
+## loops | التكرار | 6
+```js
+for (let i = 1; i <= 3; i++) {
+  console.log("لفة", i);
+}
+```
+ثلاث أجزاء: **البداية**؛ **الشرط**؛ **بعد كل لفة**. و `i++` تعني زد واحد.
+
+### for...of للمصفوفات
+أوضح وأسهل لما تبي العناصر نفسها:
+```js
+for (const fruit of ["موز", "تين", "تمر"]) {
+  console.log(fruit);
+}
+for (const [i, f] of ["موز", "تين"].entries()) {
+  console.log(i, f);
+}
+```
+
+### while
+```js
+let money = 100;
+let days = 0;
+while (money > 0) {
+  money -= 30;
+  days++;
+}
+console.log("خلصت بعد", days, "أيام");
+```
+وفيها `break` تطلعك، و `continue` تتجاوز اللفة، نفس بايثون.
+
+### ارسم بالتكرار
+```js
+for (let row = 1; row <= 5; row++) {
+  console.log("★".repeat(row));
+}
+```
+
+! فرّق بينهم: `for...of` تعطيك **القيم**، و `for...in` تعطيك **أسماء المفاتيح**. للمصفوفات استخدم `of`.
+
+=== تمرين
+اكتب `countdown(n)` ترجع نص العد التنازلي بهالشكل: `3 2 1 انطلق!`
+```start
+function countdown(n) {
+  let text = "";
+
+  return text;
+}
+
+console.log(countdown(3));
+```
+```check
+T.eq(countdown(3), "3 2 1 انطلق!");
+T.eq(countdown(1), "1 انطلق!");
+T.eq(countdown(0), "انطلق!");
+```
+```sol
+function countdown(n) {
+  let text = "";
+  for (let i = n; i > 0; i--) {
+    text += i + " ";
+  }
+  return text + "انطلق!";
+}
+
+console.log(countdown(3));
+```
+~ ابدأ الحلقة من n وانقص: `for (let i = n; i > 0; i--)`.
+
+? كم مرة تلف `for (let i = 0; i < 4; i++)`؟
++ 4
+- 3
+- 5
+= القيم 0 و1 و2 و3.
+
+? وش تعطيك `for (const x of ["a", "b"])`؟
++ القيم `a` ثم `b`
+- الأرقام 0 ثم 1
+- المصفوفة كاملة مرتين
+= أما `for...in` فتعطي المفاتيح.
+
+? وش معنى `i--`؟
++ انقص واحد من i
+- احذف i
+- اقسم i على 2
+= عكس `i++`.
+
+## functions | الدوال والأسهم | 7
+```js
+function add(a, b) {
+  return a + b;
+}
+const multiply = (a, b) => a * b;
+
+console.log(add(2, 3), multiply(4, 5));
+```
+الثانية اسمها **دالة سهمية** `=>`. إذا كانت سطر واحد بدون `{ }` ترجع الناتج لحالها.
+
+! إذا حطيت `{ }` لازم تكتب `return` بنفسك.
+
+### قيمة افتراضية وعدد مفتوح
+```js
+const greet = (name, word = "هلا") => `${word} ${name}`;
+console.log(greet("نورة"), "|", greet("سعد", "أهلين"));
+
+const sum = (...nums) => {
+  let t = 0;
+  for (const n of nums) t += n;
+  return t;
+};
+console.log(sum(1, 2, 3, 4));
+```
+
+### الدالة قيمة
+تقدر تعطي دالة لدالة ثانية. هذي اسمها **callback**، وهي قلب JavaScript كله:
+```js
+function repeat(times, action) {
+  for (let i = 1; i <= times; i++) {
+    action(i);
+  }
+}
+repeat(3, (i) => console.log("المرة", i));
+```
+
+=== تمرين
+اكتب `applyAll(value, ...funcs)` تمرر القيمة على كل دالة بالترتيب، وناتج كل وحدة يدخل للي بعدها، وترجع الناتج الأخير.
+```start
+const applyAll = (value, ...funcs) => {
+  return value;
+};
+
+console.log(applyAll(5, (x) => x + 1, (x) => x * 10));
+```
+```check
+T.eq(applyAll(5, (x) => x + 1, (x) => x * 10), 60);
+T.eq(applyAll("a", (s) => s + "b"), "ab");
+T.eq(applyAll(7), 7, "بدون دوال ترجع القيمة مثل ما هي");
+```
+```sol
+const applyAll = (value, ...funcs) => {
+  for (const f of funcs) {
+    value = f(value);
+  }
+  return value;
+};
+
+console.log(applyAll(5, (x) => x + 1, (x) => x * 10));
+```
+~ مرّ على `funcs` بـ `for...of`، وكل مرة `value = f(value)`.
+
+? وش ترجع `const f = (x) => { x * 2 }` إذا ناديتها؟
++ `undefined`
+- ضعف الرقم
+- خطأ كتابة
+= مع الأقواس `{ }` لازم تكتب return.
+
+? وش هو callback؟
++ دالة تعطيها لدالة ثانية عشان تناديها
+- دالة ترجع للسطر الأول
+- رسالة خطأ
+= مثل اللي نعطيها لـ addEventListener.
+
+? وش يصير لو ناديت `greet("هند")` والمعامل الثاني له قيمة افتراضية؟
++ يستخدم القيمة الافتراضية
+- يطلع خطأ
+- يصير المعامل null
+= القيمة الافتراضية تنستخدم لما ما ينعطى شي.
+
+## arrays | المصفوفات | 6
+```js
+const tasks = ["فحص", "تقرير"];
+tasks.push("اجتماع");
+tasks.unshift("قهوة");
+const last = tasks.pop();
+console.log(tasks, "| انشال:", last);
+console.log(tasks.length, tasks.includes("فحص"), tasks.indexOf("تقرير"));
+```
+- `push` تضيف بالآخر، و `pop` تشيل من الآخر
+- `unshift` تضيف بالبداية، و `shift` تشيل منها
+
+### القص
+```js
+const a = [10, 20, 30, 40];
+console.log(a.slice(1, 3), a);
+a.splice(1, 2);
+console.log(a);
+```
+`slice` تنسخ جزء بدون ما تغيّر الأصل. أما `splice` فتحذف من الأصل نفسه.
+
+### الترتيب وفخه
+```js
+console.log([10, 9, 1].sort());
+console.log([10, 9, 1].sort((a, b) => a - b));
+```
+بدون دالة، `sort` ترتب **كنصوص** فتطلع 10 قبل 9. مع الأرقام دايم أعطها `(a, b) => a - b`.
+
+### النسخ
+```js
+const x = [1, 2];
+const y = x;
+y.push(3);
+console.log(x);
+const z = [...x];
+z.push(4);
+console.log(x, z);
+```
+`y = x` ما تنسخ، الاثنين نفس المصفوفة. `[...x]` تسوي نسخة جديدة.
+
+=== تمرين
+اكتب `top3(scores)` ترجع أعلى 3 درجات من الأكبر للأصغر، **بدون** ما تغيّر المصفوفة الأصلية.
+```start
+function top3(scores) {
+  return scores;
+}
+
+console.log(top3([40, 100, 9, 75, 88]));
+```
+```check
+T.eq(top3([40, 100, 9, 75, 88]), [100, 88, 75]);
+const o = [1, 30, 200, 4];
+T.eq(top3(o), [200, 30, 4]);
+T.eq(o, [1, 30, 200, 4], "غيّرت المصفوفة الأصلية. خذ نسخة أول");
+T.eq(top3([5]), [5], "جرّب مصفوفة فيها عنصر واحد");
+```
+```sol
+function top3(scores) {
+  return [...scores].sort((a, b) => b - a).slice(0, 3);
+}
+
+console.log(top3([40, 100, 9, 75, 88]));
+```
+~ خذ نسخة `[...scores]`، رتبها تنازلي `(a, b) => b - a`، ثم قص أول 3.
+
+? وش ناتج `[2, 10, 1].sort()`؟
++ `[1, 10, 2]`
+- `[1, 2, 10]`
+- `[10, 2, 1]`
+= بدون دالة مقارنة يرتب كنصوص.
+
+? وش الفرق بين slice و splice؟
++ الأولى تنسخ، والثانية تعدل الأصل
+- الأولى للنصوص، والثانية للأرقام
+- نفس الشي باسمين
+= حرف p يفرق كثير.
+
+? كيف تاخذ نسخة من مصفوفة؟
++ `[...a]`
+- `b = a`
+- `a.copy`
+= `b = a` تعطيك نفس المصفوفة باسم ثاني.
+
+## methods | map و filter و reduce | 8
+هذي الثلاث بتستخدمها كل يوم. بدل ما تكتب حلقة، تقول **وش تبي**.
+
+### map: حوّل كل عنصر
+```js
+const prices = [10, 20, 30];
+const withTax = prices.map((p) => p * 1.15);
+console.log(withTax);
+```
+
+### filter: خذ اللي يناسب بس
+```js
+const ages = [12, 25, 17, 40];
+console.log(ages.filter((a) => a >= 18));
+```
+
+### reduce: اجمعهم في قيمة وحدة
+```js
+const nums = [5, 10, 15];
+const total = nums.reduce((sum, n) => sum + n, 0);
+console.log(total);
+```
+`sum` اللي تجمّع للحين، و `n` العنصر الحالي، و `0` نقطة البداية.
+
+### وأخواتهم
+```js
+const team = [
+  { name: "ريم", points: 98 },
+  { name: "فهد", points: 75 },
+  { name: "ليان", points: 90 },
+];
+console.log(team.find((p) => p.points < 80));
+console.log(team.some((p) => p.points > 95), team.every((p) => p.points > 80));
+```
+- `find` أول واحد يناسب
+- `some` هل فيه واحد على الأقل؟
+- `every` هل كلهم؟
+
+### سلسلة
+```js
+const team = [
+  { name: "ريم", points: 98 },
+  { name: "فهد", points: 75 },
+  { name: "ليان", points: 90 },
+];
+const stars = team
+  .filter((p) => p.points >= 90)
+  .sort((a, b) => b.points - a.points)
+  .map((p) => `★ ${p.name}`);
+console.log(stars.join("\n"));
+```
+اقرأها كأنها جملة: خذ اللي فوق 90، رتبهم، وطلّع أسماءهم.
+
+=== تمرين
+اكتب `cartTotal(items)` ترجع إجمالي المنتجات **المتوفرة بس** (`inStock`)، والحساب `price * qty`.
+```start
+const cart = [
+  { name: "قهوة", price: 18, qty: 2, inStock: true },
+  { name: "كيك", price: 25, qty: 1, inStock: false },
+  { name: "ماء", price: 2, qty: 5, inStock: true },
+];
+
+const cartTotal = (items) => 0;
+
+console.log(cartTotal(cart));
+```
+```check
+T.eq(cartTotal(cart), 46);
+T.eq(cartTotal([]), 0, "السلة الفاضية إجماليها 0");
+T.eq(cartTotal([{ price: 3, qty: 3, inStock: true }]), 9);
+```
+```sol
+const cart = [
+  { name: "قهوة", price: 18, qty: 2, inStock: true },
+  { name: "كيك", price: 25, qty: 1, inStock: false },
+  { name: "ماء", price: 2, qty: 5, inStock: true },
+];
+
+const cartTotal = (items) =>
+  items
+    .filter((i) => i.inStock)
+    .reduce((sum, i) => sum + i.price * i.qty, 0);
+
+console.log(cartTotal(cart));
+```
+~ أول شي `filter((i) => i.inStock)`.
+~ بعدها `reduce((sum, i) => sum + i.price * i.qty, 0)`. لا تنسَ الصفر.
+
+? مصفوفة فيها 5 عناصر، سويت لها map. كم عنصر في الناتج؟
++ 5
+- على حسب الشرط
+- 1
+= map دايم ترجع نفس العدد.
+
+? تبي أول مستخدم اسمه "سعد". وش تستخدم؟
++ `find`
+- `map`
+- `every`
+= filter ترجع مصفوفة كاملة، و find ترجع العنصر نفسه.
+
+? وش وظيفة الصفر في `reduce((s, n) => s + n, 0)`؟
++ قيمة البداية
+- أول عنصر ينحذف
+- عدد الخانات العشرية
+= وبدونها المصفوفة الفاضية تعطي خطأ.
+
+## objects | الكائنات | 7
+الكائن يجمع معلومات عن شي واحد. مثل القاموس في بايثون:
+```js
+const user = {
+  name: "هند",
+  level: 7,
+  address: { city: "الخبر" },
+  greet() {
+    return `أنا ${this.name}`;
+  },
+};
+console.log(user.name, user["level"], user.address.city);
+console.log(user.greet());
+user.level++;
+user.online = true;
+delete user.address;
+console.log(user);
+```
+- النقطة `user.name` هي المعتاد
+- القوس `user[key]` لما اسم المفتاح داخل متغير
+- `this` هو الكائن نفسه
+
+### المفتاح داخل متغير
+```js
+const votes = {};
+for (const v of ["بيتزا", "برجر", "بيتزا"]) {
+  votes[v] = (votes[v] ?? 0) + 1;
+}
+console.log(votes);
+```
+
+### المرور عليه
+```js
+const stock = { apple: 4, fig: 0, date: 12 };
+console.log(Object.keys(stock));
+for (const [item, n] of Object.entries(stock)) {
+  console.log(item, n);
+}
+console.log("fig" in stock);
+```
+
+### مفتاح مو موجود
+```js
+const user = { name: "سعد" };
+console.log(user.age);
+console.log(user.address?.city ?? "بدون عنوان");
+```
+المفتاح المو موجود يعطي `undefined` بدون خطأ. أما `user.address.city` بدون `?` فتعطي خطأ، لأنك تسأل عن شي داخل `undefined`. علامة `?.` توقف بهدوء.
+
+=== تمرين
+اكتب `countLetters(word)` ترجع كائن فيه كل حرف وكم مرة تكرر.
+```start
+function countLetters(word) {
+  const result = {};
+
+  return result;
+}
+
+console.log(countLetters("banana"));
+```
+```check
+T.eq(countLetters("banana"), { b: 1, a: 3, n: 2 });
+T.eq(countLetters(""), {}, "النص الفاضي يرجع كائن فاضي");
+```
+```sol
+function countLetters(word) {
+  const result = {};
+  for (const ch of word) {
+    result[ch] = (result[ch] ?? 0) + 1;
+  }
+  return result;
+}
+
+console.log(countLetters("banana"));
+```
+~ `for (const ch of word)` تمر على الحروف.
+~ نفس مثال التصويت: `result[ch] = (result[ch] ?? 0) + 1`.
+
+? وش يرجع `user.phone` إذا المفتاح مو موجود؟
++ `undefined`
+- خطأ
+- نص فاضي
+= الخطأ يصير لما تسأل عن شي داخل undefined.
+
+? اسم المفتاح داخل المتغير k. كيف توصل القيمة؟
++ `obj[k]`
+- `obj.k`
+- `obj(k)`
+= `obj.k` تدور مفتاح اسمه الحرفي k.
+
+? وش فايدة `?.`؟
++ توقف وترجع undefined بدل ما يطلع خطأ
+- تسأل المستخدم سؤال
+- تحذف المفتاح لو كان فاضي
+= مفيدة مع البيانات اللي ممكن تكون ناقصة.
+
+## spread | الفك والنشر | 6
+### فك الكائن (destructuring)
+بدل ما تكرر `user.` كل مرة:
+```js
+const user = { name: "ليان", level: 9, city: "أبها" };
+const { name, level, team = "بدون" } = user;
+console.log(name, level, team);
+
+const [first, , third] = ["ذهب", "فضة", "برونز"];
+console.log(first, third);
+```
+
+### في معاملات الدالة
+بتشوفها كثير في الأكواد الحقيقية:
+```js
+function card({ name, level = 1 }) {
+  return `${name} (مستوى ${level})`;
+}
+console.log(card({ name: "بدر" }), card({ name: "هند", level: 5 }));
+```
+
+### النشر (spread)
+```js
+const base = { color: "فضي", size: "وسط" };
+const mine = { ...base, size: "كبير", price: 50 };
+console.log(mine);
+console.log(base);
+console.log([...[1, 2], ...[3, 4]]);
+```
+اللي ينكتب **بعد** يغطي على اللي قبله. كذا تعدل نسخة بدون ما تلمس الأصل.
+
+### الباقي (rest)
+```js
+const { id, ...rest } = { id: 7, name: "ريم", age: 22 };
+console.log(id, rest);
+```
+
+=== تمرين
+اكتب `levelUp(player)` ترجع **نسخة جديدة** من اللاعب مستواها زايد 1 و `coins` زايدة 100. الأصل ما يتغير.
+```start
+function levelUp(player) {
+  player.level++;
+  return player;
+}
+
+const p = { name: "فهد", level: 3, coins: 50 };
+console.log(levelUp(p), p);
+```
+```check
+const a = { name: "x", level: 3, coins: 50, skin: "s" };
+const b = levelUp(a);
+T.eq(b, { name: "x", level: 4, coins: 150, skin: "s" });
+T.eq(a, { name: "x", level: 3, coins: 50, skin: "s" }, "الأصل تغيّر! ارجع نسخة بـ { ...player }");
+```
+```sol
+function levelUp(player) {
+  return { ...player, level: player.level + 1, coins: player.coins + 100 };
+}
+
+const p = { name: "فهد", level: 3, coins: 50 };
+console.log(levelUp(p), p);
+```
+~ `return { ...player, level: player.level + 1, ... }`
+
+? وش ناتج `{ ...{ a: 1 }, a: 2 }`؟
++ `{ a: 2 }`
+- `{ a: 1 }`
+- خطأ لأن المفتاح مكرر
+= الأخير يغطي.
+
+? بعد `const { x = 5 } = {}`، كم x؟
++ 5
+- undefined
+- خطأ
+= القيمة الافتراضية تنستخدم إذا المفتاح ناقص.
+
+? ليش نرجع نسخة بدل ما نعدل الأصل؟
++ عشان ما نفاجئ باقي الكود اللي يستخدم نفس الكائن
+- لأن const تمنع تعديل الكائن
+- لأن النسخة أسرع
+= const تمنع إعادة التعيين بس، مو تعديل الداخل.
+
+## collections | JSON و Map و Set | 6
+### JSON: البيانات كنص
+كل المواقع تتبادل بياناتها بهالشكل:
+```js
+const user = { name: "ريم", tags: ["جديد"] };
+const text = JSON.stringify(user);
+console.log(typeof text, text);
+const back = JSON.parse(text);
+console.log(back.tags[0]);
+```
+- `stringify` من كائن إلى نص، للحفظ أو الإرسال
+- `parse` من نص إلى كائن
+
+### Set: بدون تكرار
+```js
+const names = ["سعد", "هند", "سعد"];
+const unique = [...new Set(names)];
+console.log(unique, new Set(names).size);
+```
+
+### Map: قاموس أقوى
+مفتاحه أي نوع، ويحفظ الترتيب ويعرف عدده:
+```js
+const online = new Map();
+online.set("هند", "10:30");
+online.set("سعد", "11:00");
+console.log(online.get("هند"), online.has("ريم"), online.size);
+for (const [name, time] of online) console.log(name, time);
+```
+في بوتات الديسكورد مكتبة discord.js مبنية على شي شبيه بـ Map، فاللي تتعلمه هنا بتستخدمه هناك.
+
+### التاريخ
+```js
+const d = new Date(2030, 0, 15);
+console.log(d.getFullYear(), d.getMonth() + 1, d.getDate());
+```
+! الشهور تبدأ من **0**! يناير هو 0.
+
+=== تمرين
+اكتب `parseSafe(text)` ترجع الكائن من نص JSON، وإذا النص خربان ترجع `null`. استخدم `try` و `catch`:
+```start
+function parseSafe(text) {
+  try {
+    return text;
+  } catch {
+    return text;
+  }
+}
+
+console.log(parseSafe('{"a": 1}'), parseSafe("{خربان"));
+```
+```check
+T.eq(parseSafe('{"a": 1}'), { a: 1 });
+T.eq(parseSafe("{خربان"), null, "النص الخربان لازم يرجع null");
+T.eq(parseSafe("[1,2]"), [1, 2]);
+```
+```sol
+function parseSafe(text) {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
+}
+
+console.log(parseSafe('{"a": 1}'), parseSafe("{خربان"));
+```
+~ `JSON.parse` ترمي خطأ إذا النص غلط، و `catch` تمسكه.
+
+? وش نوع ناتج `JSON.stringify({ a: 1 })`؟
++ نص
+- كائن
+- مصفوفة
+= عشان كذا تقدر تحفظه في ملف أو ترسله.
+
+? أسهل طريقة تشيل المكرر من مصفوفة؟
++ `[...new Set(arr)]`
+- `arr.unique()`
+- `arr.sort()`
+= Set ما تقبل المكرر.
+
+? وش رقم شهر مارس في `new Date`؟
++ 2
+- 3
+- 1
+= العد يبدأ من صفر.
+
+## dom | تحكّم بالصفحة (DOM) | 8
+الحين يبدأ الحلو. المتصفح يحوّل HTML لشجرة عناصر اسمها **DOM**، و JavaScript تقدر تغيّر أي عنصر فيها.
+```html
+<h1 id="title">عنوان عادي</h1>
+<p class="info">نص قديم</p>
+```
+```js
+const title = document.querySelector("#title");
+const info = document.querySelector(".info");
+
+title.textContent = "صار شي حلو!";
+title.style.color = "#1f5eff";
+info.textContent = `الساعة ${new Date().toLocaleTimeString("ar")}`;
+```
+- `querySelector("#title")` يلقى العنصر بالـ **id**
+- `querySelector(".info")` يلقاه بالـ **class**
+- `querySelectorAll` ترجع كل العناصر المطابقة
+
+### غيّر الشكل بالكلاس
+الأفضل تجهز الشكل في CSS، وتضيفه أو تشيله من الكود:
+```html
+<div class="box">أنا مربع</div>
+<div class="box">وأنا بعد</div>
+<div class="box">وأنا الثالث</div>
+```
+```js
+const boxes = document.querySelectorAll(".box");
+boxes.forEach((box, i) => {
+  setTimeout(() => box.classList.add("on"), i * 500);
+});
+```
+كلاس `on` جاهز في صفحة التجربة ويلوّن العنصر بالأزرق. و `setTimeout` تأجل التنفيذ، بنشرحها بعدين.
+
+! إذا النص جاي من المستخدم، استخدم `textContent` مو `innerHTML`. الثانية تنفذ أي HTML داخله، وهذي ثغرة أمنية مشهورة اسمها XSS.
+
+=== تمرين
+خل العنوان `#name` يصير نصه `Sir N5Bh`، وأضف كلاس `on` للعنصر `#card`.
+```html
+<div id="card" class="box">
+  <h2 id="name">؟؟؟</h2>
+  <p>راعي الموقع</p>
+</div>
+```
+```start
+const name = document.querySelector("#name");
+
+```
+```check
+T.eq(T.$("#name").textContent.trim(), "Sir N5Bh");
+T.ok(T.$("#card").classList.contains("on"), "البطاقة ما فيها كلاس on");
+```
+```sol
+const name = document.querySelector("#name");
+name.textContent = "Sir N5Bh";
+document.querySelector("#card").classList.add("on");
+```
+~ النص يتغير بـ `textContent`، والكلاس يضاف بـ `classList.add("on")`.
+
+? كيف تختار عنصر له `id="menu"`؟
++ `document.querySelector("#menu")`
+- `document.querySelector(".menu")`
+- `document.querySelector("menu")`
+= `#` للـ id و `.` للـ class، وبدونهم اسم الوسم.
+
+? تعرض تعليق كتبه مستخدم. وش الآمن؟
++ `textContent`
+- `innerHTML`
+- الاثنين نفس الشي
+= innerHTML ممكن تنفذ كود داخل التعليق.
+
+? وش ترجع querySelector إذا ما لقت العنصر؟
++ `null`
+- عنصر جديد فاضي
+- خطأ مباشرة
+= والخطأ يطلع بعدها لما تستخدم null.
+
+## events | الأحداث: خلها تتفاعل | 7
+**الحدث** شي يصير في الصفحة: ضغطة، كتابة، تمرير. أنت تقول: إذا صار كذا، شغّل هالدالة.
+```html
+<button id="like">♡ 0</button>
+```
+```js
+const like = document.querySelector("#like");
+let count = 0;
+like.addEventListener("click", () => {
+  count++;
+  like.textContent = `♥ ${count}`;
+  like.classList.toggle("on");
+});
+```
+`toggle` تضيف الكلاس إذا مو موجود، وتشيله إذا موجود.
+
+### خانة كتابة
+```html
+<input id="n" placeholder="اكتب اسمك">
+<h2 id="hi">هلا...</h2>
+```
+```js
+const input = document.querySelector("#n");
+const hi = document.querySelector("#hi");
+input.addEventListener("input", () => {
+  hi.textContent = input.value ? `هلا ${input.value}!` : "هلا...";
+});
+```
+الحدث `input` يشتغل مع كل حرف، و `input.value` هي النص المكتوب.
+
+### وش صار بالضبط؟
+الدالة تستقبل كائن فيه تفاصيل الحدث:
+```html
+<div id="pad" class="box" style="height:140px">المس أي مكان هنا</div>
+```
+```js
+const pad = document.querySelector("#pad");
+pad.addEventListener("pointermove", (event) => {
+  pad.textContent = `x: ${Math.round(event.offsetX)}  y: ${Math.round(event.offsetY)}`;
+});
+```
+
+=== تمرين
+سوّ عدّاد: زر `#plus` يزيد 1، وزر `#minus` ينقص 1، بس **ما ينزل تحت الصفر**. والرقم يطلع في `#num`.
+```html
+<h1 id="num">0</h1>
+<button id="plus">+ زيد</button>
+<button id="minus">− نقّص</button>
+```
+```start
+let n = 0;
+const num = document.querySelector("#num");
+
+document.querySelector("#plus").addEventListener("click", () => {
+
+});
+```
+```check
+const v = () => T.$("#num").textContent.trim();
+const s = Number(v());
+T.click("#plus", 3);
+T.eq(v(), String(s + 3), `ضغطنا زيد 3 مرات وصار الرقم ${v()}`);
+T.click("#minus", 1);
+T.eq(v(), String(s + 2), "زر نقّص ما ينقص 1");
+T.click("#minus", 10);
+T.eq(v(), "0", `الرقم نزل تحت الصفر: ${v()}`);
+```
+```sol
+let n = 0;
+const num = document.querySelector("#num");
+
+document.querySelector("#plus").addEventListener("click", () => {
+  n++;
+  num.textContent = n;
+});
+document.querySelector("#minus").addEventListener("click", () => {
+  if (n > 0) n--;
+  num.textContent = n;
+});
+```
+~ غيّر `n` أول، ثم حدّث `num.textContent = n`.
+~ في النقص: `if (n > 0) n--;`
+
+? وش الغلط في `btn.addEventListener("click", save())`؟
++ الأقواس تشغل الدالة الحين بدل ما تنتظر الضغطة
+- لازم الحدث يكون onclick
+- لازم save تكون سهمية
+= أعطها اسم الدالة بس: `save`.
+
+? أي حدث يشتغل مع كل حرف يكتبه المستخدم؟
++ `input`
+- `click`
+- `load`
+= والقيمة تلقاها في `event.target.value`.
+
+? وش تسوي `classList.toggle("on")`؟
++ تضيف الكلاس إذا مو موجود وتشيله إذا موجود
+- تضيفه دايم
+- تحذف كل الكلاسات
+= مثالية لأزرار التشغيل والإطفاء.
+
+## create | اصنع عناصر جديدة | 8
+مو بس تعدّل، تقدر **تخلق** عناصر من الكود:
+```html
+<ul id="list"></ul>
+```
+```js
+const list = document.querySelector("#list");
+for (const lang of ["Python", "JavaScript", "SQL"]) {
+  const li = document.createElement("li");
+  li.textContent = lang;
+  list.append(li);
+}
+```
+ثلاث خطوات: `createElement` تصنع، تعبّيه، `append` تحطه في الصفحة. و `remove()` تشيله.
+
+### قائمة مهام كاملة
+```html
+<input id="t" placeholder="مهمة جديدة">
+<button id="add">أضف</button>
+<ul id="list"></ul>
+<p id="left"></p>
+```
+```js
+const input = document.querySelector("#t");
+const list = document.querySelector("#list");
+const left = document.querySelector("#left");
+
+function update() {
+  const n = list.querySelectorAll("li:not(.done)").length;
+  left.textContent = `باقي ${n}`;
+}
+
+function addTask(text) {
+  const li = document.createElement("li");
+  li.textContent = text;
+  li.addEventListener("click", () => {
+    li.classList.toggle("done");
+    update();
+  });
+  list.append(li);
+  update();
+}
+
+document.querySelector("#add").addEventListener("click", () => {
+  const text = input.value.trim();
+  if (!text) return;
+  addTask(text);
+  input.value = "";
+});
+
+addTask("اضغطني عشان أخلص");
+```
+جرّب تضيف مهمة وتضغط عليها.
+
+### الحفظ في المتصفح
+على موقعك الخاص تقدر تحفظ البيانات بـ `localStorage`، وتبقى حتى لو قفلت الصفحة:
+```text
+localStorage.setItem("tasks", JSON.stringify(tasks));
+const tasks = JSON.parse(localStorage.getItem("tasks") ?? "[]");
+```
+تحفظ نصوص بس، عشان كذا نحول بـ JSON. المعاينة هنا معزولة فما يشتغل فيها.
+
+=== تمرين
+اكتب دالة `render(names)` تعبّي `#list` بعنصر `li` لكل اسم. وإذا ناديتها مرة ثانية **تمسح القديم** أول.
+```html
+<ul id="list"></ul>
+```
+```start
+const list = document.querySelector("#list");
+
+function render(names) {
+
+}
+
+render(["هند", "سعد"]);
+```
+```check
+const items = () => [...document.querySelectorAll("#list li")].map((x) => x.textContent);
+T.eq(items(), ["هند", "سعد"]);
+render(["ريم"]);
+T.eq(items(), ["ريم"], "لازم تمسح القديم قبل ما تعبّي");
+render(["<b>x</b>"]);
+T.eq(items(), ["<b>x</b>"], "استخدم textContent عشان النص يطلع مثل ما هو");
+```
+```sol
+const list = document.querySelector("#list");
+
+function render(names) {
+  list.innerHTML = "";
+  for (const name of names) {
+    const li = document.createElement("li");
+    li.textContent = name;
+    list.append(li);
+  }
+}
+
+render(["هند", "سعد"]);
+```
+~ المسح بـ `list.innerHTML = ""`.
+~ لكل اسم: `createElement("li")` ثم `textContent` ثم `list.append(li)`.
+
+? سويت `createElement("p")` بس ما طلع في الصفحة. ليش؟
++ لأنك ما أضفته بـ append
+- لأن الوسم p ممنوع
+- لأن الصفحة تحتاج تحديث
+= العنصر يبقى في الذاكرة لين تحطه في مكان.
+
+? وش يقدر localStorage يحفظ؟
++ نصوص
+- أي كائن مباشرة
+- صور وفيديو بس
+= نحول الكائنات بـ JSON.stringify.
+
+? كيف تشيل عنصر من الصفحة؟
++ `el.remove()`
+- `el.delete()`
+- `delete el`
+= remove تشيله من الشجرة.
+
+## canvas | ارسم وحرّك (Canvas) | 9
+`canvas` لوحة ترسم عليها بالكود. عليها تنبني الألعاب.
+```html
+<canvas id="c" width="320" height="200"></canvas>
+```
+```js
+const c = document.querySelector("#c");
+const g = c.getContext("2d");
+
+g.fillStyle = "#3d78ff";
+g.fillRect(20, 20, 100, 60);
+
+g.fillStyle = "#dfe5ee";
+g.beginPath();
+g.arc(220, 100, 45, 0, Math.PI * 2);
+g.fill();
+```
+- النقطة (0، 0) فوق **يسار**، و y تزيد لتحت
+- `fillRect(x, y, عرض, طول)` مستطيل
+- `arc(x, y, نصف القطر, بداية, نهاية)` دائرة
+
+### الحركة
+الحركة خدعة: امسح، حرّك شوي، ارسم. وكررها 60 مرة بالثانية:
+```html
+<canvas id="c" width="320" height="200"></canvas>
+```
+```js
+const c = document.querySelector("#c");
+const g = c.getContext("2d");
+let x = 50, y = 50, vx = 3, vy = 2;
+
+function frame() {
+  g.clearRect(0, 0, c.width, c.height);
+  x += vx;
+  y += vy;
+  if (x < 15 || x > c.width - 15) vx = -vx;
+  if (y < 15 || y > c.height - 15) vy = -vy;
+
+  g.fillStyle = "#3d78ff";
+  g.beginPath();
+  g.arc(x, y, 15, 0, Math.PI * 2);
+  g.fill();
+  requestAnimationFrame(frame);
+}
+frame();
+```
+`requestAnimationFrame` تقول للمتصفح: ناد هالدالة قبل الرسمة الجاية. غيّر `vx` و `vy` وشف.
+
+### شي حلو: نجوم تتبع إصبعك
+```html
+<canvas id="c" width="320" height="260"></canvas>
+```
+```js
+const c = document.querySelector("#c");
+const g = c.getContext("2d");
+const dots = [];
+
+function burst(x, y) {
+  for (let i = 0; i < 6; i++) {
+    dots.push({ x, y, vx: Math.random() * 4 - 2, vy: Math.random() * 4 - 3, life: 1 });
+  }
+}
+c.addEventListener("pointermove", (e) => {
+  const k = c.width / c.clientWidth;
+  burst(e.offsetX * k, e.offsetY * k);
+});
+
+function frame() {
+  g.fillStyle = "rgba(20, 23, 29, 0.25)";
+  g.fillRect(0, 0, c.width, c.height);
+  for (const d of dots) {
+    d.x += d.vx;
+    d.y += d.vy;
+    d.vy += 0.08;
+    d.life -= 0.02;
+    g.fillStyle = `hsl(${200 + d.life * 60}, 90%, 70%)`;
+    g.fillRect(d.x, d.y, 5 * d.life, 5 * d.life);
+  }
+  while (dots.length && dots[0].life <= 0) dots.shift();
+  requestAnimationFrame(frame);
+}
+burst(160, 120);
+frame();
+```
+مرّر إصبعك على اللوحة. كل نقطة كائن له مكان وسرعة وعمر، والباقي تكرار وحساب بسيط.
+
+=== تمرين
+اكتب `bars(values)` ترسم عمود لكل قيمة: عرضه 30، وبين كل عمود وعمود 10، وطوله يساوي القيمة، وقاعدته **على أسفل اللوحة**. الأول يبدأ من x = 0.
+```html
+<canvas id="c" width="200" height="120"></canvas>
+```
+```start
+const c = document.querySelector("#c");
+const g = c.getContext("2d");
+g.fillStyle = "#3d78ff";
+
+function bars(values) {
+  g.clearRect(0, 0, c.width, c.height);
+
+}
+
+bars([40, 90, 60, 110]);
+```
+```check
+const cv = T.$("#c"), k = cv.getContext("2d");
+const on = (x, y) => k.getImageData(x, y, 1, 1).data[3] > 0;
+bars([50, 100]);
+T.ok(on(15, 118), "العمود الأول ما وصل أسفل اللوحة");
+T.ok(on(15, 72) && !on(15, 66), "العمود الأول طوله لازم يكون 50 من تحت");
+T.ok(!on(35, 118), "لازم فراغ 10 بين العمودين");
+T.ok(on(55, 22) && !on(55, 16), "العمود الثاني يبدأ من x = 40 وطوله 100");
+bars([40, 90, 60, 110]);
+```
+```sol
+const c = document.querySelector("#c");
+const g = c.getContext("2d");
+g.fillStyle = "#3d78ff";
+
+function bars(values) {
+  g.clearRect(0, 0, c.width, c.height);
+  values.forEach((v, i) => {
+    g.fillRect(i * 40, c.height - v, 30, v);
+  });
+}
+
+bars([40, 90, 60, 110]);
+```
+~ مكان العمود: `i * 40`، لأن العرض 30 والفراغ 10.
+~ y تبدأ من فوق، فأعلى العمود عند `c.height - v`.
+
+? وين النقطة (0، 0) في canvas؟
++ فوق يسار
+- في الوسط
+- تحت يسار
+= و y تزيد كل ما نزلت.
+
+? ليش نمسح اللوحة قبل كل رسمة؟
++ وإلا بيبقى أثر الرسمات القديمة
+- عشان نوفر البطارية
+- لأن canvas ترسم مرة وحدة بس
+= وأحياناً نترك الأثر عمداً لتأثير حلو.
+
+? ليش requestAnimationFrame أفضل من تكرار while؟
++ يعطي المتصفح فرصة يرسم ويرد عليك بين اللفات
+- يخلي الأرقام أدق
+- يشتغل بدون canvas
+= while لا نهائية تجمّد الصفحة كاملة.
+
+## async | الانتظار: async و await | 8
+بعض الأشياء تاخذ وقت: تحميل صورة، رد من سيرفر. JavaScript **ما توقف** تنتظر، تكمل وترجع لها:
+```js
+console.log("1. طلبت القهوة");
+setTimeout(() => console.log("3. القهوة جاهزة"), 800);
+console.log("2. أتصفح الجوال");
+```
+لاحظ الترتيب! `setTimeout` تأجل الدالة، والكود يكمل. الوقت بالملي ثانية، و 1000 تساوي ثانية.
+
+### Promise: وعد
+كائن يمثل نتيجة **بتجي بعدين**. يا ينجح أو يفشل.
+
+### await: انتظر الوعد
+```js
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+
+async function makeCoffee() {
+  console.log("نطحن البن...");
+  await wait(600);
+  console.log("نصب الماء...");
+  await wait(600);
+  return "قهوة جاهزة";
+}
+
+const result = await makeCoffee();
+console.log(result);
+```
+- `await` تنتظر الوعد وتعطيك ناتجه
+- تشتغل داخل دالة `async`
+- الدالة `async` دايم ترجع وعد
+
+### مع بعض أسرع
+```js
+const wait = (ms, v) => new Promise((done) => setTimeout(() => done(v), ms));
+
+const start = Date.now();
+const all = await Promise.all([wait(500, "شاي"), wait(500, "كيك"), wait(500, "تمر")]);
+console.log(all, `أخذت تقريباً ${Math.round((Date.now() - start) / 100) / 10} ثانية`);
+```
+ثلاث طلبات كل واحد نص ثانية، والمجموع نص ثانية، لأنهم انتظروا مع بعض.
+
+### تكرار بوقت
+```js
+let n = 3;
+const timer = setInterval(() => {
+  console.log(n);
+  n--;
+  if (n === 0) {
+    clearInterval(timer);
+    console.log("انطلق!");
+  }
+}, 400);
+```
+
+=== تمرين
+اكتب `typeSlowly(words)` دالة async تطبع كل كلمة بسطر، وبين كل وحدة والثانية تنتظر 100 ملي ثانية، وبالنهاية ترجع عدد الكلمات. دالة `wait` جاهزة.
+```start
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+
+async function typeSlowly(words) {
+
+}
+
+const n = await typeSlowly(["أنا", "أتعلم", "بسرعة"]);
+console.log(n);
+```
+```check
+const t = Date.now();
+const p = typeSlowly(["س", "ص", "ع"]);
+T.ok(p instanceof Promise, "لازم الدالة تكون async");
+T.eq(await p, 3, "لازم ترجع عدد الكلمات");
+T.ok(Date.now() - t >= 180, "ما فيه انتظار بين الكلمات. استخدم await wait(100)");
+T.ok(T.out.includes("أتعلم"), "الكلمات ما انطبعت");
+```
+```sol
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+
+async function typeSlowly(words) {
+  for (const w of words) {
+    console.log(w);
+    await wait(100);
+  }
+  return words.length;
+}
+
+const n = await typeSlowly(["أنا", "أتعلم", "بسرعة"]);
+console.log(n);
+```
+~ استخدم `for...of`، لأن `await` ما تنتظر صح داخل `forEach`.
+
+? وش أول شي ينطبع: `setTimeout(() => log("أ"), 0); log("ب")`؟
++ ب
+- أ
+- الاثنين مع بعض
+= حتى مع 0، المؤجل ينتظر الكود الحالي يخلص.
+
+? نسيت await قبل دالة async. وش يصير في المتغير؟
++ وعد (Promise) بدل النتيجة
+- النتيجة عادي
+- null
+= من أكثر الأخطاء انتشاراً في البوتات.
+
+? طلبين كل واحد ثانيتين مع Promise.all. كم الوقت؟
++ تقريباً ثانيتين
+- 4 ثواني
+- ثانية
+= يشتغلون في نفس الوقت.
+
+## fetch | جيب بيانات من الإنترنت | 7
+`fetch` تطلب رابط وترجع الرد. نجربها على ملف صغير موجود في موقعنا:
+```js
+const res = await fetch("team.json");
+console.log(res.status, res.ok);
+const team = await res.json();
+for (const p of team) {
+  console.log(`${p.name} | ${p.job} | ${p.points}`);
+}
+```
+خطوتين وكل وحدة تحتاج `await`: يوصل الرد، ثم تقرأ محتواه بـ `json()`.
+
+### الرد له رقم
+- **200** تمام
+- **404** الصفحة مو موجودة
+- **401 و 403** ما عندك صلاحية
+- **500** مشكلة في السيرفر
+
+### تعامل مع الفشل
+! `fetch` ما تعتبر 404 خطأ! لازم تفحص `res.ok` بنفسك.
+```js
+async function load(url) {
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`الرد ${res.status}`);
+    return await res.json();
+  } catch (e) {
+    console.log("ما ضبط:", e.message);
+    return [];
+  }
+}
+console.log((await load("team.json")).length);
+console.log((await load("nothing.json")).length);
+```
+
+### إرسال بيانات
+```text
+await fetch("https://example.com/api/messages", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ text: "هلا" }),
+});
+```
+
+! لا تحط مفتاح API سري في كود صفحة. أي زائر يقدر يشوفه. المفاتيح مكانها السيرفر.
+
+=== تمرين
+اكتب `best(url)` دالة async تجيب الفريق وترجع **اسم** صاحب أعلى نقاط.
+```start
+async function best(url) {
+
+}
+
+console.log(await best("team.json"));
+```
+```check
+T.eq(await best("team.json"), "ريم");
+```
+```sol
+async function best(url) {
+  const res = await fetch(url);
+  const team = await res.json();
+  team.sort((a, b) => b.points - a.points);
+  return team[0].name;
+}
+
+console.log(await best("team.json"));
+```
+~ `await fetch(url)` ثم `await res.json()`.
+~ رتّب تنازلي بالنقاط وخذ `team[0].name`.
+
+? الرابط رجع 404. وش يصير في `await fetch(url)`؟
++ يكمل عادي و `res.ok` تصير false
+- يرمي خطأ مباشرة
+- يعيد المحاولة لحاله
+= يرمي خطأ بس إذا فشل الاتصال نفسه.
+
+? ليش نكتب await قبل `res.json()`؟
++ لأن قراءة المحتوى تاخذ وقت وترجع وعد
+- لأن الملف مشفر
+- عشان نحول النص لأرقام
+= بدونها يكون معك Promise.
+
+? وين تحفظ مفتاح API السري؟
++ في السيرفر
+- في ملف JavaScript الصفحة
+- في تعليق داخل HTML
+= كل شي في الصفحة مكشوف للزائر.
+
+## classes | الكلاسات | 7
+```js
+class Player {
+  constructor(name) {
+    this.name = name;
+    this.hp = 100;
+  }
+
+  hit(damage) {
+    this.hp = Math.max(0, this.hp - damage);
+    return this;
+  }
+
+  get alive() {
+    return this.hp > 0;
+  }
+}
+
+const p = new Player("فهد");
+p.hit(30).hit(50);
+console.log(p, p.alive);
+```
+- `constructor` تشتغل مع `new`
+- `this` هو الكائن نفسه
+- `get` خاصية تنحسب لما تطلبها، بدون أقواس
+- `return this` تخليك تسلسل الأوامر
+
+### الوراثة
+```js
+class Animal {
+  constructor(name) { this.name = name; }
+  speak() { return `${this.name} يصدر صوت`; }
+}
+class Cat extends Animal {
+  speak() { return super.speak() + ": مياو"; }
+}
+console.log(new Cat("سمسم").speak());
+```
+
+### خاص فعلاً
+الاسم اللي يبدأ بـ `#` ما أحد يوصله من برا الكلاس:
+```js
+class Bank {
+  #balance = 0;
+  add(n) {
+    if (n <= 0) throw new Error("المبلغ لازم يكون موجب");
+    this.#balance += n;
+  }
+  get balance() { return this.#balance; }
+}
+const b = new Bank();
+b.add(200);
+console.log(b.balance);
+```
+
+=== تمرين
+اكتب كلاس `Timer`: يبدأ `seconds` من 0، و `tick()` تزيد ثانية، و getter اسمه `text` يرجع الوقت بصيغة `02:05`.
+```start
+class Timer {
+
+}
+
+const t = new Timer();
+```
+```check
+const x = new Timer();
+T.eq(x.text, "00:00");
+for (let i = 0; i < 125; i++) x.tick();
+T.eq(x.seconds, 125);
+T.eq(x.text, "02:05");
+T.eq(new Timer().text, "00:00", "كل مؤقت لازم يكون مستقل");
+```
+```sol
+class Timer {
+  constructor() {
+    this.seconds = 0;
+  }
+
+  tick() {
+    this.seconds++;
+  }
+
+  get text() {
+    const m = String(Math.floor(this.seconds / 60)).padStart(2, "0");
+    const s = String(this.seconds % 60).padStart(2, "0");
+    return `${m}:${s}`;
+  }
+}
+
+const t = new Timer();
+t.tick();
+console.log(t.text);
+```
+~ الدقايق `Math.floor(seconds / 60)` والثواني `seconds % 60`.
+~ `String(n).padStart(2, "0")` تعطيك خانتين.
+
+? نسيت `new` قبل اسم الكلاس. وش يصير؟
++ خطأ TypeError
+- ينشأ الكائن عادي
+- يرجع undefined
+= الكلاس ما ينادى بدون new.
+
+? وش يميز الحقل `#balance`؟
++ ما ينقرأ ولا يتغير من خارج الكلاس
+- يتشفر في الذاكرة
+- يتشارك بين كل الكائنات
+= قفل حقيقي، مو مجرد اتفاق.
+
+? متى تنادي `super(...)`؟
++ في constructor الابن عشان يجهز الأب
+- في كل دالة
+- لما تحذف الكائن
+= ولازم قبل ما تستخدم this.
+
+## errors | الأخطاء وصيدها | 6
+```js
+function setAge(age) {
+  if (!Number.isInteger(age) || age < 0) {
+    throw new Error("العمر لازم يكون رقم موجب");
+  }
+  return age;
+}
+
+try {
+  setAge(-3);
+} catch (e) {
+  console.log("مسكنا الخطأ:", e.message);
+} finally {
+  console.log("خلصنا");
+}
+```
+- `throw` ترمي خطأ
+- `catch` تمسكه
+- `finally` تتنفذ دايم
+
+### أشهر ثلاثة
+**ReferenceError:** اسم مو معرف.
+```js err
+console.log(totl);
+```
+**TypeError:** تستخدم قيمة بطريقة ما تنفع. أشهرها على الإطلاق:
+```js err
+const user = undefined;
+console.log(user.name);
+```
+**SyntaxError:** غلط كتابة، والبرنامج ما يبدأ.
+```js err
+console.log("هلا";
+```
+
+### وفي async
+```js
+async function risky() {
+  throw new Error("السيرفر طايح");
+}
+try {
+  await risky();
+} catch (e) {
+  console.log("تمام، مسكناه:", e.message);
+}
+```
+! بدون `await` داخل try، الخطأ **يهرب** وما ينمسك. وفي Node.js ممكن يطفي البوت كامل.
+
+=== تمرين
+اكتب `retry(fn, times)` دالة async تشغل `fn` لين تنجح، بحد أقصى `times` محاولات. إذا نجحت رجّع ناتجها، وإذا فشلت كلها ارمِ آخر خطأ.
+```start
+async function retry(fn, times) {
+  return await fn();
+}
+
+let n = 0;
+const shaky = async () => {
+  n++;
+  if (n < 3) throw new Error("فشلت " + n);
+  return "نجحت";
+};
+console.log(await retry(shaky, 5));
+```
+```check
+let a = 0;
+T.eq(await retry(async () => { if (++a < 3) throw new Error("x"); return a; }, 5), 3);
+let b = 0, msg = "";
+try { await retry(async () => { b++; throw new Error("e" + b); }, 4); } catch (e) { msg = e.message; }
+T.eq(b, 4, `حاولت ${b} مرات والمطلوب 4`);
+T.eq(msg, "e4", "بعد آخر محاولة لازم يطلع آخر خطأ");
+```
+```sol
+async function retry(fn, times) {
+  for (let i = 1; i <= times; i++) {
+    try {
+      return await fn();
+    } catch (e) {
+      if (i === times) throw e;
+    }
+  }
+}
+
+let n = 0;
+const shaky = async () => {
+  n++;
+  if (n < 3) throw new Error("فشلت " + n);
+  return "نجحت";
+};
+console.log(await retry(shaky, 5));
+```
+~ حلقة من 1 إلى times، وداخلها try فيها `return await fn()`.
+~ في catch: إذا هذي آخر محاولة `throw e`.
+
+? وش معنى "Cannot read properties of undefined"؟
++ تطلب شي من داخل متغير قيمته undefined
+- الملف مو موجود
+- نسيت فاصلة منقوطة
+= اطبع المتغير اللي قبل النقطة وشف ليش فاضي.
+
+? متى تتنفذ finally؟
++ دايم
+- لما يصير خطأ بس
+- لما ما يصير خطأ بس
+= تنفع لإخفاء شاشة التحميل مثلاً.
+
+? ليش لازم `await` داخل try مع دوال async؟
++ بدونها الخطأ يصير بعد ما نطلع من try
+- لأن try ما تقبل غيرها
+- عشان يشتغل أسرع
+= الوعد يفشل لاحقاً وما أحد يمسكه.
+
+## closures | الدالة تتذكر (Closures) | 6
+الدالة تتذكر المتغيرات اللي حولها، حتى بعد ما تخلص الدالة الأم:
+```js
+function makeCounter() {
+  let count = 0;
+  return () => {
+    count++;
+    return count;
+  };
+}
+
+const a = makeCounter();
+const b = makeCounter();
+console.log(a(), a(), a());
+console.log(b());
+```
+كل عداد له `count` خاص فيه، وما أحد يقدر يخربه من برا.
+
+### استخدام حقيقي: تهدئة الأوامر
+في البوتات نمنع الشخص يكرر الأمر بسرعة:
+```js
+function cooldown(ms) {
+  const last = new Map();
+  return (user, now) => {
+    if (now - (last.get(user) ?? -Infinity) < ms) return false;
+    last.set(user, now);
+    return true;
+  };
+}
+
+const allow = cooldown(1000);
+console.log(allow("هند", 0));
+console.log(allow("هند", 400));
+console.log(allow("سعد", 500));
+console.log(allow("هند", 1200));
+```
+
+### استخدام ثاني: انتظر لين يوقف كتابة
+اسمها **debounce**، موجودة في أي خانة بحث محترمة:
+```html
+<input id="q" placeholder="اكتب بسرعة">
+<p id="r">...</p>
+```
+```js
+function debounce(fn, ms) {
+  let timer;
+  return (...args) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn(...args), ms);
+  };
+}
+
+let searches = 0;
+const search = debounce((text) => {
+  searches++;
+  document.querySelector("#r").textContent = `بحثنا عن "${text}"، عدد مرات البحث: ${searches}`;
+}, 500);
+
+document.querySelector("#q").addEventListener("input", (e) => search(e.target.value));
+```
+
+=== تمرين
+اكتب `once(fn)` ترجع دالة تشغل `fn` **أول مرة بس**، وبعدها ترجع نفس الناتج الأول بدون ما تشغلها.
+```start
+function once(fn) {
+  return fn;
+}
+
+const start = once(() => {
+  console.log("اشتغلت");
+  return 42;
+});
+console.log(start(), start());
+```
+```check
+let c = 0;
+const f = once((x) => { c++; return x * 2; });
+T.eq(f(5), 10, "أول مرة ترجع الناتج الصحيح وتمرر المعاملات");
+T.eq(f(9), 10, "ثاني مرة ترجع الناتج الأول");
+T.eq(c, 1, `الدالة اشتغلت ${c} مرات والمطلوب مرة وحدة`);
+let d = 0;
+const u = once(() => { d++; });
+u(); u();
+T.eq(d, 1, "جرّبها مع دالة ما ترجع شي");
+```
+```sol
+function once(fn) {
+  let done = false;
+  let result;
+  return (...args) => {
+    if (!done) {
+      done = true;
+      result = fn(...args);
+    }
+    return result;
+  };
+}
+
+const start = once(() => {
+  console.log("اشتغلت");
+  return 42;
+});
+console.log(start(), start());
+```
+~ خل متغيرين داخل `once`: واحد هل اشتغلت، والثاني الناتج.
+~ لا تعتمد على الناتج عشان تعرف، لأنه ممكن يكون undefined.
+
+? وش هي closure؟
++ دالة تحتفظ بالمتغيرات اللي انشأت حولها
+- دالة تقفل البرنامج
+- دالة بدون معاملات
+= عشان كذا العداد يتذكر رقمه.
+
+? `a = makeCounter()` و `b = makeCounter()`. ناديت a ثلاث مرات. كم ترجع أول نداء لـ b؟
++ 1
+- 4
+- 3
+= كل استدعاء ينشئ متغير مستقل.
+
+? وش تسوي debounce؟
++ تنتظر لين يوقف التكرار ثم تنفذ مرة
+- تنفذ كل مرة بس أبطأ
+- تلغي الدالة نهائياً
+= توفر طلبات كثيرة على السيرفر.
+
+## node | Node.js والمكتبات | 6
+على جهازك، **Node.js** يشغل JavaScript بدون متصفح. حمّل نسخة **LTS** من [nodejs.org](https://nodejs.org)، ثم:
+```text
+node --version
+node main.js
+```
+
+### مشروع جديد
+```text
+mkdir my-app
+cd my-app
+npm init -y
+npm install discord.js
+```
+- `npm` ينزل المكتبات، مثل pip في بايثون
+- `package.json` يسجل اسم مشروعك ومكتباته
+- مجلد `node_modules` فيه المكتبات نفسها. **لا ترفعه لـ GitHub**، يرجع بـ `npm install`
+
+### قسّم كودك لملفات
+ملف `math.js`:
+```text
+export const add = (a, b) => a + b;
+export default function hello() { return "هلا"; }
+```
+وملف `main.js`:
+```text
+import hello, { add } from "./math.js";
+console.log(hello(), add(2, 3));
+```
+عشان تشتغل `import` في Node، أضف هالسطر في `package.json`:
+```text
+"type": "module"
+```
+وبتشوف في أكواد كثيرة الطريقة الأقدم، وتشتغل بدون هالسطر:
+```text
+const { add } = require("./math.js");
+```
+
+### الملفات
+```text
+import { readFile, writeFile } from "node:fs/promises";
+
+await writeFile("data.json", JSON.stringify({ coins: 5 }));
+const data = JSON.parse(await readFile("data.json", "utf8"));
+console.log(data.coins);
+```
+
+### الأسرار
+حط التوكن في ملف `.env`:
+```text
+TOKEN=ضع_التوكن_هنا
+```
+وشغّل البرنامج كذا، وتقرأه بـ `process.env.TOKEN`:
+```text
+node --env-file=.env main.js
+```
+! أضف `.env` و `node_modules` لملف `.gitignore` قبل أول رفع.
+
+? وش وظيفة npm؟
++ تنزيل وإدارة المكتبات
+- تشغيل المتصفح
+- ترجمة الكود لـ Java
+= مثل pip في بايثون.
+
+? نزلت مشروع من GitHub وما فيه node_modules. وش تسوي؟
++ `npm install`
+- تطلب المجلد من صاحبه
+- تكتب المكتبات بنفسك
+= يقرأ package.json وينزل كل شي.
+
+? وين تحط توكن البوت؟
++ في `.env` وتضيفه لـ `.gitignore`
+- في أول سطر من main.js
+- في package.json
+= لو انرفع بالغلط غيّره فوراً.
+
+## game | مشروع: لعبة صيد النجوم | 15
+لعبة كاملة تجمع اللي تعلمته: canvas، أحداث، مصفوفات، وكائنات. **حرّك إصبعك** وامسك النجوم قبل ما تطيح.
+
+### الفكرة مقسمة
+1. **الحالة:** مكان السلة، النجوم، النقاط، المحاولات
+2. **التحديث:** نزّل النجوم، شف من انمسك ومن ضاع
+3. **الرسم:** امسح وارسم كل شي
+4. **التكرار:** 60 مرة بالثانية
+```html
+<canvas id="c" width="320" height="380"></canvas>
+<button id="again">من جديد</button>
+```
+```js
+const c = document.querySelector("#c");
+const g = c.getContext("2d");
+let s;
+
+function reset() {
+  s = { x: 160, stars: [], score: 0, lives: 3, t: 0 };
+}
+
+function update() {
+  s.t++;
+  const every = Math.max(14, 45 - s.score);
+  if (s.t % every === 0) {
+    s.stars.push({ x: 15 + Math.random() * 290, y: -10, v: 2 + s.score * 0.06 });
+  }
+  for (const star of s.stars) {
+    star.y += star.v;
+    if (star.y > 340 && star.y < 362 && Math.abs(star.x - s.x) < 38) {
+      star.gone = true;
+      s.score++;
+    } else if (star.y > 390) {
+      star.gone = true;
+      s.lives--;
+    }
+  }
+  s.stars = s.stars.filter((star) => !star.gone);
+}
+
+function text(t, x, y, size = 18, align = "left") {
+  g.font = `600 ${size}px system-ui`;
+  g.textAlign = align;
+  g.fillStyle = "#f3f5f8";
+  g.fillText(t, x, y);
+}
+
+function draw() {
+  g.fillStyle = "#14171d";
+  g.fillRect(0, 0, c.width, c.height);
+  g.fillStyle = "#ffd98a";
+  g.font = "26px system-ui";
+  g.textAlign = "center";
+  for (const star of s.stars) g.fillText("★", star.x, star.y);
+  g.fillStyle = "#3d78ff";
+  g.beginPath();
+  g.roundRect(s.x - 34, 348, 68, 14, 7);
+  g.fill();
+  text(`${s.score}`, 14, 28, 22);
+  text("♥".repeat(s.lives), 306, 28, 18, "right");
+  if (s.lives <= 0) text("انتهت اللعبة", 160, 190, 28, "center");
+}
+
+function frame() {
+  if (s.lives > 0) update();
+  draw();
+  requestAnimationFrame(frame);
+}
+
+c.addEventListener("pointermove", (e) => {
+  s.x = e.offsetX * (c.width / c.clientWidth);
+});
+document.querySelector("#again").addEventListener("click", reset);
+reset();
+frame();
+```
+
+### خلها لعبتك
+- غيّر `68` عرض السلة، بس عدّل `38` معها
+- خل فيه نجوم زرقاء تعطي 5 نقاط
+- أضف قنابل تنقص محاولة لو مسكتها
+
+=== تمرين
+قلب أي لعبة هو **كشف التصادم**. اكتب `hit(a, b)` ترجع true إذا الدائرتين متلامستين أو متداخلتين. كل دائرة `{ x, y, r }`.
+```start
+function hit(a, b) {
+  return false;
+}
+
+console.log(hit({ x: 0, y: 0, r: 10 }, { x: 15, y: 0, r: 10 }));
+```
+```check
+T.eq(hit({ x: 0, y: 0, r: 10 }, { x: 15, y: 0, r: 10 }), true, "المسافة 15 ومجموع الأنصاف 20، يعني متداخلين");
+T.eq(hit({ x: 0, y: 0, r: 5 }, { x: 30, y: 0, r: 5 }), false, "بعيدين عن بعض");
+T.eq(hit({ x: 0, y: 0, r: 3 }, { x: 3, y: 4, r: 2 }), true, "المسافة 5 ومجموع الأنصاف 5، يعني متلامسين");
+T.eq(hit({ x: 0, y: 0, r: 5 }, { x: 8, y: 8, r: 5 }), false, "انتبه للقطر: المسافة تقريباً 11.3");
+```
+```sol
+function hit(a, b) {
+  const distance = Math.hypot(a.x - b.x, a.y - b.y);
+  return distance <= a.r + b.r;
+}
+
+console.log(hit({ x: 0, y: 0, r: 10 }, { x: 15, y: 0, r: 10 }));
+```
+~ المسافة بين نقطتين: `Math.hypot(a.x - b.x, a.y - b.y)`.
+~ قارنها بمجموع نصفي القطر.
+
+? ليش فصلنا update عن draw؟
++ عشان منطق اللعبة ما يختلط بالرسم ونعدل كل واحد لحاله
+- لأن canvas تطلب دالتين
+- عشان تصير اللعبة أبطأ
+= نفس فكرة تقسيم المشكلة.
+
+? كيف تصير اللعبة أصعب مع الوقت هنا؟
++ السرعة وعدد النجوم مربوطة بالنقاط
+- المتصفح يسرّع لحاله
+- السلة تصغر كل ثانية
+= شف `every` و `v` في الكود.
+
+? ليش نشيل النجوم اللي طلعت من الشاشة؟
++ وإلا المصفوفة تكبر للأبد وتبطئ اللعبة
+- لأن canvas ترفضها
+- عشان نحسب النقاط
+= filter تسويها بسطر واحد.
+
+## bot | مشروع: أول بوت ديسكورد | 12
+كل اللي تعلمته يجتمع هنا: كائنات، أحداث، async، و Map. هذا تسويه على جهازك مع Node.js.
+
+### 1. جهّز البوت
+1. ادخل [discord.com/developers/applications](https://discord.com/developers/applications) وسوّ New Application
+2. من صفحة **Bot** اضغط Reset Token وانسخ التوكن
+3. من **OAuth2** ثم URL Generator اختر `bot` و `applications.commands`، وافتح الرابط وضيفه لسيرفرك
+
+! التوكن مثل كلمة السر. اللي معه التوكن يتحكم بالبوت كامل. لا ترسله لأحد ولا تصوره.
+
+### 2. المشروع
+```text
+mkdir my-bot
+cd my-bot
+npm init -y
+npm install discord.js
+```
+وملف `.env` فيه:
+```text
+TOKEN=التوكن_حقك
+```
+
+### 3. ملف index.js
+```text
+const { Client, Events, GatewayIntentBits, SlashCommandBuilder } = require("discord.js");
+
+const client = new Client({ intents: [GatewayIntentBits.Guilds] });
+
+const commands = {
+  ping: {
+    data: new SlashCommandBuilder().setName("ping").setDescription("هل البوت شغال؟"),
+    run: (i) => i.reply(`شغال! السرعة ${client.ws.ping}ms`),
+  },
+  roll: {
+    data: new SlashCommandBuilder().setName("roll").setDescription("ارمِ النرد"),
+    run: (i) => i.reply(`🎲 طلع لك ${Math.floor(Math.random() * 6) + 1}`),
+  },
+};
+
+client.once(Events.ClientReady, async () => {
+  await client.application.commands.set(Object.values(commands).map((c) => c.data));
+  console.log(`اشتغل ${client.user.tag}`);
+});
+
+client.on(Events.InteractionCreate, async (i) => {
+  if (!i.isChatInputCommand()) return;
+  try {
+    await commands[i.commandName]?.run(i);
+  } catch (e) {
+    console.error(e);
+  }
+});
+
+client.login(process.env.TOKEN);
+```
+
+### 4. شغّله
+```text
+node --env-file=.env index.js
+```
+اكتب `/ping` في سيرفرك. إذا ما طلع الأمر، سكّر الديسكورد وافتحه.
+
+### افهمه بكلامك
+- `commands` كائن: المفتاح اسم الأمر، والقيمة بياناته ودالته
+- `client.on(...)` نفس `addEventListener` بالضبط
+- `commands[i.commandName]?.run(i)` توصل الأمر بالاسم، و `?.` تحميك لو مو موجود
+- تبي أمر جديد؟ أضف مفتاح واحد بس، والباقي يشتغل لحاله
+
+=== تمرين
+نفس فكرة البوت بدون ديسكورد: اكتب `handle(text)` تاخذ نص مثل `"!say هلا والله"`، تلقى الأمر في `commands` وترجع ناتجه مع باقي النص. أمر مو موجود ترجع `"أمر غير معروف"`، ونص ما يبدأ بـ `!` ترجع `null`.
+```start
+const commands = {
+  ping: () => "pong",
+  say: (rest) => rest,
+};
+
+function handle(text) {
+  return null;
+}
+
+console.log(handle("!say هلا والله"));
+```
+```check
+T.eq(handle("!ping"), "pong");
+T.eq(handle("!say هلا والله"), "هلا والله", "باقي النص لازم يوصل كامل بمسافاته");
+T.eq(handle("!fly"), "أمر غير معروف");
+T.eq(handle("سلام"), null, "رسالة عادية لازم ترجع null");
+```
+```sol
+const commands = {
+  ping: () => "pong",
+  say: (rest) => rest,
+};
+
+function handle(text) {
+  if (!text.startsWith("!")) return null;
+  const [name, ...rest] = text.slice(1).split(" ");
+  const run = commands[name];
+  return run ? run(rest.join(" ")) : "أمر غير معروف";
+}
+
+console.log(handle("!say هلا والله"));
+```
+~ شيل العلامة بـ `slice(1)`، ثم `split(" ")`.
+~ `const [name, ...rest] = ...` تفصل الأمر عن الباقي، و `rest.join(" ")` ترجعه نص.
+
+? وش يشبه `client.on("interactionCreate", ...)`؟
++ `addEventListener`
+- `querySelector`
+- `JSON.parse`
+= كلهم: إذا صار كذا، شغّل هالدالة.
+
+? صوّرت الشاشة والتوكن ظاهر وأرسلتها لصاحبك. وش تسوي؟
++ Reset Token فوراً
+- تطلب منه يمسح الصورة وبس
+- تغير اسم البوت
+= أي توكن انكشف اعتبره مسروق.
+
+? وش ميزة حط الأوامر في كائن بدل if طويلة؟
++ تضيف أمر جديد بدون ما تلمس باقي الكود
+- يخلي البوت يرد بدون إنترنت
+- الديسكورد يجبرك عليها
+= وهذا يفيدك لما يصير عندك 50 أمر.
