@@ -26,7 +26,7 @@ export default {
           'x-ua': (req.headers.get('user-agent') || '').slice(0, 400).replace(/[^\x20-\x7e]/g, ''), 'x-cookie': req.headers.get('cookie') || ''
         }
       });
-      const h = new Headers({ 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...SAFE }), ck = r.headers.get('set-cookie');
+      const h = new Headers({ 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...SAFE }), ck = r.headers.getSetCookie().find((c) => c.startsWith('n5_s='));
       if (ck) h.set('set-cookie', ck);
       return new Response(await r.text(), { status: r.status, headers: h });
     } catch { return json(502, 'الخدمة ما ترد الحين، جرب بعد شوي'); }

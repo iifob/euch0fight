@@ -1,13 +1,13 @@
 // الحساب والاشتراك: الاتصال بخدمة الاشتراكات، وصفحات الدخول والحساب ولوحة التحكم
 const ME = { user: null, cyber: { ok: false, ends: null }, price: '', invite: '', on: false };
-async function api(route, body = {}) {
+async function api(route, body = {}, wait = 25000) {
   let r, d;
-  try { r = await fetch('/api/' + route, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }); d = await r.json(); }
+  try { r = await fetch('/api/' + route, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(wait) }); d = await r.json(); }
   catch { throw new Error('ما قدرنا نوصل للخدمة. تأكد من الإنترنت وجرب مرة ثانية'); }
   if (!r.ok) throw Object.assign(new Error(d?.error || 'صار خطأ'), { status: r.status });
   return d;
 }
-const refresh = async () => { try { Object.assign(ME, await api('me'), { on: true }); } catch { ME.on = false; } head(); };
+const refresh = async () => { try { Object.assign(ME, await api('me', {}, 7000), { on: true }); } catch { ME.on = false; } head(); };
 function head() {
   const a = document.getElementById('acc');
   a.href = ME.user ? (ME.user.admin ? '#admin' : '#account') : '#login';

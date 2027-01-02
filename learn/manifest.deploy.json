@@ -1,5 +1,19 @@
 [
 {
+"path": "_worker.js",
+"hash": "a9e349e24a1fcf54c7cfac9e0cbdbee8",
+"sha": "fe8036d3fbd492d844ea40d8dee238c72e78b3d263759fb4719fd7aacf713882",
+"type": "text/javascript; charset=utf-8",
+"size": 2333
+},
+{
+"path": "account.js",
+"hash": "aaa358374a6d0cf870a89fa0d52fbec5",
+"sha": "d9bbe5600d0b206840e27871a68741155303bb92f7ebe18a0d7a4d05d4303dd7",
+"type": "text/javascript; charset=utf-8",
+"size": 17538
+},
+{
 "path": "visuals.js",
 "hash": "ced754a0445eafee9817790cea6d8f20",
 "sha": "633cf8a45fafc03000d734c7e5fe7729c40eb2be412b5097c7fe921a892b8e33",
@@ -26,20 +40,6 @@
 "sha": "0cca577bf2edc84fe11ed4780a83fb7a7cdafa24f1ee91b09c3327da0df45d5e",
 "type": "text/html; charset=utf-8",
 "size": 2619
-},
-{
-"path": "_worker.js",
-"hash": "7b347785667621c87258c306a62db7e7",
-"sha": "ffe3f7d19b0e0799002c83eca75e0a26565f5c07783f3f39ca862237d95d113b",
-"type": "text/javascript; charset=utf-8",
-"size": 2301
-},
-{
-"path": "account.js",
-"hash": "7c52de8a849e4386929d0f23094e778a",
-"sha": "b6b656bf04bd7f87ae438cbf6eb702a46f554f05e15cf3157becae0ef3a3e924",
-"type": "text/javascript; charset=utf-8",
-"size": 17479
 },
 {
 "path": "lessons/cyber-outline.json",
