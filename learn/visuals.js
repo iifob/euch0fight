@@ -104,5 +104,22 @@ ${t(220, 28, 'بداية')}${t(220, 95, 'اقرأ الحرارة')}<g fill="#fff
     el.addEventListener('click', e => { if (e.target.dataset.n) show(+e.target.dataset.n); });
     show(8);
     return el;
+  },
+
+  // رحلة فتح موقع، خطوة خطوة
+  packet() {
+    const S = [['DNS', 'جهازك يسأل: وش عنوان n5bh.pages.dev؟', 0], ['DNS', 'الرد: هذا رقم الـ IP', 1], ['TCP', 'SYN: ودي أتصل على المنفذ 443', 0], ['TCP', 'SYN-ACK: تمام، جاهز', 1], ['TCP', 'ACK: نبدأ', 0], ['TLS', 'السيرفر يرسل شهادته وتتفقون على مفتاح', 1], ['HTTP', 'الطلب، مشفر: أعطني الصفحة الرئيسية', 0], ['HTTP', 'الرد 200، مشفر: تفضل الصفحة', 1]];
+    const el = document.createElement('div'); el.className = 'viz pk'; let i = 0;
+    const show = () => { el.innerHTML = `<div class="ends"><b>جهازك</b><b>السيرفر</b></div><ol>${S.slice(0, i + 1).map(([p, t, back], k) => `<li class="${back ? 'back' : ''} ${k === i ? 'new' : ''}"><b dir="ltr">${p}</b><span>${t}</span></li>`).join('')}</ol><div class="acts"><button type="button" class="main" ${i === S.length - 1 ? 'disabled' : ''}>التالي</button><button type="button">من البداية</button></div>`; const [n, a] = el.querySelectorAll('button'); n.onclick = () => { i++; show(); el.querySelector('button').focus({ preventScroll: true }); }; a.onclick = () => { i = 0; show(); }; };
+    show(); return el;
+  },
+
+  // اصطد العلامات المشبوهة في رسالة تصيد
+  phish() {
+    const P = [['من: ', 0], ['support@bank-sa.help-center.net', 'الدومين الحقيقي help-center.net، مو البنك'], ['\nالموضوع: ', 0], ['عاجل: حسابك بيتوقف خلال ساعة', 'استعجال وتخويف عشان ما تفكر'], ['\n\n', 0], ['عزيزي العميل،', 'تحية عامة. البنك يعرف اسمك'], ['\nلاحظنا دخول جديد على حسابك. ', 0], ['أكد رقمك السري ورمز التحقق', 'ولا بنك يطلب الرقم السري أو الرمز'], [' من الرابط:\n', 0], ['http://bank-sa.help-center.net/verify', 'نفس الدومين المزور، وبدون HTTPS بعد'], ['\n\nمع التحية، خدمة العملاء', 0]];
+    const el = document.createElement('div'); el.className = 'viz ph'; let n = 0; const all = P.filter(x => x[1]).length;
+    el.innerHTML = `<div class="mail">${P.map(([t, w], k) => w ? `<button type="button" data-k="${k}" dir="auto">${esc(t)}</button>` : esc(t)).join('')}</div><p class="say" role="status">لقيت 0 من ${all}</p>`;
+    el.onclick = e => { const b = e.target.closest('[data-k]'); if (!b) { if (e.target.closest('.mail')) el.querySelector('.say').textContent = `هذا الجزء عادي، دوّر غيره. لقيت ${n} من ${all}`; return; } if (!b.classList.contains('hit')) { b.classList.add('hit'); n++; } el.querySelector('.say').textContent = `${P[b.dataset.k][1]}. ${n === all ? 'لقيتها كلها، ممتاز!' : `لقيت ${n} من ${all}`}`; };
+    return el;
   }
 };

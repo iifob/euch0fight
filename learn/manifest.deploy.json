@@ -1,1 +1,331 @@
-[{"path": "app.js", "hash": "c3772d241148b031d32adc9811a7864f", "sha": "60979955ea8acca5184c371c4bb5b5942876c6a53b1a8a2086c01ed7a28938d3", "type": "application/javascript; charset=utf-8", "size": 27680}, {"path": "style.css", "hash": "3f8b25203d52eadf4260ecd05ff57afc", "sha": "a084c9bcd548b30b2fe193dda33b01372d45fcf710af328004328e38839d78ba", "type": "text/css; charset=utf-8", "size": 22427}, {"path": "index.html", "hash": "7ce2ad93b128759154e36f2a9ef43a30", "sha": "f1c3b62797bcc35779fa9fd117f636e71dd88b613b2c79b80f174d16373db10a", "type": "text/html; charset=utf-8", "size": 2152}, {"path": "editor.js", "hash": "6f0f87b7211f67c9efdd1082519d2e7d", "sha": "d7614449a33d03a8a94d9759f527c08cfa9521f71d742f4141d9e8de1103fdba", "type": "application/javascript; charset=utf-8", "size": 13377}, {"path": "lang.js", "hash": "7332189bca005647124e635d2b437d6c", "sha": "a39c239dc62c1521ae5a848661ae3f46c3a7fb2e8cef68d64ec669d12cb05103", "type": "application/javascript; charset=utf-8", "size": 7134}, {"path": "lessons/javascript.txt", "hash": "8dc034359b941ac300ae293f3f05da87", "sha": "d669c2aad1c9cdc74bee2074024b0da7029befed3a3f78905027793fb9cb10a5", "type": "text/plain; charset=utf-8", "size": 71250}, {"path": "engine/js-core.js", "hash": "3d1f606b117f93a041e6fc9eb692afb2", "sha": "9ad94ea5596b00e0ba677741c795f6eec7272d68b6c4cee4f9026199e1bf11d3", "type": "application/javascript; charset=utf-8", "size": 13034}, {"path": "engine/js-worker.js", "hash": "0b1148d8d511e90eac6e906ae59f0dbd", "sha": "6c622c54b6a101d579dbe3149d3a674d100008f1ad4f6db6e64c017f8d210755", "type": "application/javascript; charset=utf-8", "size": 373}, {"path": "engine/js-page.html", "hash": "a650e6c7a89ea655a6b2eb8394e7e11e", "sha": "dd5515be077ce5525daf7f02b1f7075a147c68ccf56dcece6e68377193e77dad", "type": "text/html; charset=utf-8", "size": 2067}, {"path": "engine/acorn.js", "hash": "673dc7b0fc3f3212b63a1a35d3285af5", "sha": "840268a5cb67a29a8a1e69db9fd1ed42bcb21f0ba9946c23e557c108247960dc", "type": "application/javascript; charset=utf-8", "size": 248507}, {"path": "engine/team.json", "hash": "ba65168cc29fff7d11ada8423ffbff6c", "sha": "a82715355255413af9c96cb170d5c26480683365a17bdc4cb3f8d1dc7a0f12e0", "type": "application/json; charset=utf-8", "size": 153}, {"path": "img/plan.webp", "hash": "810c2a6568ee1e2caf3ecf3a2f5a5b80", "sha": "14b06f7cfd7bb94629c844a99173e3408acf10d120b99d076a47a28ca5f1bfc9", "type": "image/webp", "size": 22414}, {"path": "img/javascript.webp", "hash": "f7992886955e4013e6bf192c6b83bdf9", "sha": "4bbeda46af94b309d7cf4d722a0c9e63ada8cf42ec01c32e4d7156c003a68b7d", "type": "image/webp", "size": 16014}, {"path": "scene.js", "hash": "69d352b876290b33016cd9533fb97e33", "sha": "0e0d36529937dd8d80a61114ce50a6e45e57437f80c0cfe43adabbde90f907db", "type": "application/javascript; charset=utf-8", "size": 3506}, {"path": "visuals.js", "hash": "a2ed86aa09ae63e594c3ec6e687fcf94", "sha": "9c5c651c45ac52d265c612f5e053e0e09f6d4120fcc632214bed0903cdb058ac", "type": "application/javascript; charset=utf-8", "size": 8959}, {"path": "lessons/basics.txt", "hash": "0747c815a3b668c4ccf52af0efd64732", "sha": "c24740f196b243483db930ed19690e3b15a7ec4c8184f8f501726e2741f63f19", "type": "text/plain; charset=utf-8", "size": 24197}, {"path": "lessons/setup.txt", "hash": "55efe24847ec762a8a519e2fa2c23133", "sha": "51b9711fb3ff3912b624b00c3fd864cc2c07d2458008364faced7b9ce3b9eaca", "type": "text/plain; charset=utf-8", "size": 13968}, {"path": "lessons/algorithms.txt", "hash": "c21c98596f011a2c1d441eb6939904e4", "sha": "dd565917f2e9bc579372bb64806edea4aa875c4048b7413f3d98e60624d6f97f", "type": "text/plain; charset=utf-8", "size": 28816}, {"path": "lessons/python.txt", "hash": "2da1a9d56d2148c42838a9eb47b0bdd7", "sha": "f541c89b4b0fa26dd39d9c9bde6f7549f2af31f67a7ab1cef025ccec608a0143", "type": "text/plain; charset=utf-8", "size": 63625}, {"path": "engine/runner.txt", "hash": "d6102275c01b0854153745e9ca9738d8", "sha": "f44812482c8cc9dc364700933cfce5709e04a77611a5e33ed5e9caf187649d16", "type": "text/plain; charset=utf-8", "size": 4969}, {"path": "engine/lock.json", "hash": "a758ddc85017cf742bac3e2f1abb0786", "sha": "8a70a11baceb44fe9ff4e6100bb7744dc6535f77bd8a064595b087ee2db30e24", "type": "application/json; charset=utf-8", "size": 133}, {"path": "engine/pyodide.asm.wasm", "hash": "80f6149027610567e5d0912882afa10c", "sha": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329", "type": "application/wasm", "size": 9597892}, {"path": "engine/worker.js", "hash": "d624c4353bc0018a66561553b450bd33", "sha": "8367dec8693f686e2c93685988234334589a96bf903ffd261acba0fdff47f2d6", "type": "application/javascript; charset=utf-8", "size": 3520}, {"path": "engine/stdlib.json", "hash": "d9a8da963f4bf5e2b89298fb9cfe786d", "sha": "0e1128e3a8e1326de505f7fec7b197e0d5d8464363be76eae9a77d6b6edc94c0", "type": "application/json; charset=utf-8", "size": 8389382}, {"path": "engine/pyodide.asm.mjs", "hash": "772e818b4b0e51082daf147ab904e27f", "sha": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972", "type": "application/javascript; charset=utf-8", "size": 1250259}, {"path": "engine/pyodide.mjs", "hash": "691b1decf6654879050385db0f6e5e68", "sha": "1bb8cc14f9405aaa7cd4e00c12edd0a8539de9cc026618d6ee5a9663f367dc70", "type": "application/javascript; charset=utf-8", "size": 17758}, {"path": "img/braces.webp", "hash": "f3215ce055dbd69bef207d46282f1d7c", "sha": "5896a9fd7820acd97f63f446542c4b215b5d286512c82f20d09e4efeb4fbe9af", "type": "image/webp", "size": 35386}, {"path": "img/owner.webp", "hash": "ccb9970711423320807dd7930e821792", "sha": "89521829d8161eb7aa2efc4fc7bd081dcc734edaa8cde225a2e39d0e0eba5be7", "type": "image/webp", "size": 28394}, {"path": "img/algorithms.webp", "hash": "14208df913a17c039ca4e46fc38f4df2", "sha": "569d817abc249aeca3e33b0eab362bf34b8bfd4772be36b19f19bc855449e0de", "type": "image/webp", "size": 26350}, {"path": "img/cup.webp", "hash": "4a1a93fb0c5d8bac196d45b39e84505b", "sha": "450fed08886ab5c7859e2414a8f7ee89f40c9093fe6c4683103d7f675ed838a1", "type": "image/webp", "size": 20064}, {"path": "img/setup.webp", "hash": "5e2ae04fb9d88e1b709174be1f950e21", "sha": "7f25197f0646576497134be53072483d9c80f4829aaf528644560b5189e26e6f", "type": "image/webp", "size": 32014}, {"path": "img/python.webp", "hash": "3f1f94ab0911fcc523c0435a82a8929e", "sha": "340c8ca003fd4b015c3b3b442347cd5add5c1d525dc85450f40d360475718e78", "type": "image/webp", "size": 29650}, {"path": "img/basics.webp", "hash": "19199180ed46a40ec23a9afdada1d60b", "sha": "ca9bfc20379b449a99fd7265a38a2bb7716e255013d1543257c0011d531372bd", "type": "image/webp", "size": 22748}, {"path": "fonts/ibm-plex-sans-arabic-latin-600-normal.woff2", "hash": "760f11c1b8f54415ff41cb4be1a9aab4", "sha": "bc98b88c8e105baaf71a42e0b5ff3b39edc36e49ed5d95f40e6ddce87b06f3f5", "type": "font/woff2", "size": 19828}, {"path": "fonts/baloo-bhaijaan-2-latin-800-normal.woff2", "hash": "44b0cf441f8bf4aecdf889d229c05e8f", "sha": "2ae4cea76dcb6ac28832e9fe248728cd2529560e2779592b235043addfdf2847", "type": "font/woff2", "size": 20972}, {"path": "fonts/ibm-plex-mono-latin-400-normal.woff2", "hash": "402103ce34f76573daf54d0932b6f0a4", "sha": "8e78b2a9c6e08d97f5a6b1a8a3d1fd6859ee314e52eb23e5097e108e41128dbc", "type": "font/woff2", "size": 14672}, {"path": "fonts/ibm-plex-sans-arabic-latin-400-normal.woff2", "hash": "d9789881584e1c025961791b3b962ed6", "sha": "637eacdd0dcd5583a0f75cbc9c248958833405f3a106fdba66df526c35b88872", "type": "font/woff2", "size": 18556}, {"path": "fonts/ibm-plex-mono-latin-600-normal.woff2", "hash": "06600fde335619e300d08455818df951", "sha": "a69cf55c9b6637361becbfb6b8815deb7252b7a06a5f10cb8bb73a509a68f0d2", "type": "font/woff2", "size": 15912}, {"path": "fonts/baloo-bhaijaan-2-latin-600-normal.woff2", "hash": "6b82e424136e2ef42bef35d48e193d22", "sha": "744505e5e438240ef1390a5b9648c8858bae31f6e8e78b59aecdd570acc1f746", "type": "font/woff2", "size": 21828}, {"path": "fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2", "hash": "6363f12302d727497270628d79433620", "sha": "1b4244b65b40e53189c449de3ce11a63a1c775a6edd8d9d7be05c67adb53587b", "type": "font/woff2", "size": 38724}, {"path": "fonts/baloo-bhaijaan-2-arabic-800-normal.woff2", "hash": "7f9d540e9915a422dd904c36b6f84d88", "sha": "4a4b0fd181a3e7d3ed01ad82d78b65204e0af2d8ec4a9e57e1f7bc865362a0de", "type": "font/woff2", "size": 18948}, {"path": "fonts/baloo-bhaijaan-2-arabic-600-normal.woff2", "hash": "350aacc05bfe1bc855cc13b32a8fa68d", "sha": "dfbc8082437415c5282f7b5201ad54c5af8c36f3ececb429d87b7552d0ae4645", "type": "font/woff2", "size": 20148}, {"path": "fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2", "hash": "99a832aa535d46b39b87c22e8e33588b", "sha": "cea6d97a5e9fab27bf5cb6259ee36288eff77f5500991c00a38c19fa5159b6a5", "type": "font/woff2", "size": 41512}]
+[
+{
+"path": "visuals.js",
+"hash": "ced754a0445eafee9817790cea6d8f20",
+"sha": "633cf8a45fafc03000d734c7e5fe7729c40eb2be412b5097c7fe921a892b8e33",
+"type": "application/javascript; charset=utf-8",
+"size": 11886
+},
+{
+"path": "app.js",
+"hash": "a912416891ca697a4202804d74686bd6",
+"sha": "365e3e8c2d308bba98c29708f2e38e8f9da03f2ad9c43f79c5c41b14c0206518",
+"type": "application/javascript; charset=utf-8",
+"size": 31235
+},
+{
+"path": "style.css",
+"hash": "3e8129d2f04ba829041595b54029401b",
+"sha": "53c9f0758ef760f2ba0d656da3e3f38600f3d482413ec6c18ff7a2b049211a7b",
+"type": "text/css; charset=utf-8",
+"size": 27394
+},
+{
+"path": "index.html",
+"hash": "da4bb5875602e36cbfc50b649e9326bc",
+"sha": "0cca577bf2edc84fe11ed4780a83fb7a7cdafa24f1ee91b09c3327da0df45d5e",
+"type": "text/html; charset=utf-8",
+"size": 2619
+},
+{
+"path": "_worker.js",
+"hash": "7b347785667621c87258c306a62db7e7",
+"sha": "ffe3f7d19b0e0799002c83eca75e0a26565f5c07783f3f39ca862237d95d113b",
+"type": "text/javascript; charset=utf-8",
+"size": 2301
+},
+{
+"path": "account.js",
+"hash": "7c52de8a849e4386929d0f23094e778a",
+"sha": "b6b656bf04bd7f87ae438cbf6eb702a46f554f05e15cf3157becae0ef3a3e924",
+"type": "text/javascript; charset=utf-8",
+"size": 17479
+},
+{
+"path": "lessons/cyber-outline.json",
+"hash": "e78fdf4bf6da2cd143da7359ebe2804e",
+"sha": "c1f5eb965ac5b861bd14acd1e8daec6f9bcfd6abcdfc8e60a1b8f4f9e896103e",
+"type": "application/json",
+"size": 3149
+},
+{
+"path": "img/cyber.webp",
+"hash": "45c2bf23601197b2696acc8181ee1a31",
+"sha": "c5f3f0ee424f4e3a9d7126af5bdcf6f97cadc187eea323297e709ec9e93852e4",
+"type": "image/webp",
+"size": 21372
+},
+{
+"path": "scene.js",
+"hash": "69d352b876290b33016cd9533fb97e33",
+"sha": "0e0d36529937dd8d80a61114ce50a6e45e57437f80c0cfe43adabbde90f907db",
+"type": "application/javascript; charset=utf-8",
+"size": 3506
+},
+{
+"path": "editor.js",
+"hash": "6f0f87b7211f67c9efdd1082519d2e7d",
+"sha": "d7614449a33d03a8a94d9759f527c08cfa9521f71d742f4141d9e8de1103fdba",
+"type": "application/javascript; charset=utf-8",
+"size": 13377
+},
+{
+"path": "lang.js",
+"hash": "7332189bca005647124e635d2b437d6c",
+"sha": "a39c239dc62c1521ae5a848661ae3f46c3a7fb2e8cef68d64ec669d12cb05103",
+"type": "application/javascript; charset=utf-8",
+"size": 7134
+},
+{
+"path": "lessons/javascript.txt",
+"hash": "8dc034359b941ac300ae293f3f05da87",
+"sha": "d669c2aad1c9cdc74bee2074024b0da7029befed3a3f78905027793fb9cb10a5",
+"type": "text/plain; charset=utf-8",
+"size": 71250
+},
+{
+"path": "lessons/basics.txt",
+"hash": "0747c815a3b668c4ccf52af0efd64732",
+"sha": "c24740f196b243483db930ed19690e3b15a7ec4c8184f8f501726e2741f63f19",
+"type": "text/plain; charset=utf-8",
+"size": 24197
+},
+{
+"path": "lessons/setup.txt",
+"hash": "55efe24847ec762a8a519e2fa2c23133",
+"sha": "51b9711fb3ff3912b624b00c3fd864cc2c07d2458008364faced7b9ce3b9eaca",
+"type": "text/plain; charset=utf-8",
+"size": 13968
+},
+{
+"path": "lessons/algorithms.txt",
+"hash": "c21c98596f011a2c1d441eb6939904e4",
+"sha": "dd565917f2e9bc579372bb64806edea4aa875c4048b7413f3d98e60624d6f97f",
+"type": "text/plain; charset=utf-8",
+"size": 28816
+},
+{
+"path": "lessons/python.txt",
+"hash": "2da1a9d56d2148c42838a9eb47b0bdd7",
+"sha": "f541c89b4b0fa26dd39d9c9bde6f7549f2af31f67a7ab1cef025ccec608a0143",
+"type": "text/plain; charset=utf-8",
+"size": 63625
+},
+{
+"path": "engine/runner.txt",
+"hash": "d6102275c01b0854153745e9ca9738d8",
+"sha": "f44812482c8cc9dc364700933cfce5709e04a77611a5e33ed5e9caf187649d16",
+"type": "text/plain; charset=utf-8",
+"size": 4969
+},
+{
+"path": "engine/lock.json",
+"hash": "a758ddc85017cf742bac3e2f1abb0786",
+"sha": "8a70a11baceb44fe9ff4e6100bb7744dc6535f77bd8a064595b087ee2db30e24",
+"type": "application/json; charset=utf-8",
+"size": 133
+},
+{
+"path": "engine/js-core.js",
+"hash": "3d1f606b117f93a041e6fc9eb692afb2",
+"sha": "9ad94ea5596b00e0ba677741c795f6eec7272d68b6c4cee4f9026199e1bf11d3",
+"type": "application/javascript; charset=utf-8",
+"size": 13034
+},
+{
+"path": "engine/pyodide.asm.wasm",
+"hash": "80f6149027610567e5d0912882afa10c",
+"sha": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+"type": "application/wasm",
+"size": 9597892
+},
+{
+"path": "engine/js-worker.js",
+"hash": "0b1148d8d511e90eac6e906ae59f0dbd",
+"sha": "6c622c54b6a101d579dbe3149d3a674d100008f1ad4f6db6e64c017f8d210755",
+"type": "application/javascript; charset=utf-8",
+"size": 373
+},
+{
+"path": "engine/worker.js",
+"hash": "d624c4353bc0018a66561553b450bd33",
+"sha": "8367dec8693f686e2c93685988234334589a96bf903ffd261acba0fdff47f2d6",
+"type": "application/javascript; charset=utf-8",
+"size": 3520
+},
+{
+"path": "engine/js-page.html",
+"hash": "a650e6c7a89ea655a6b2eb8394e7e11e",
+"sha": "dd5515be077ce5525daf7f02b1f7075a147c68ccf56dcece6e68377193e77dad",
+"type": "text/html; charset=utf-8",
+"size": 2067
+},
+{
+"path": "engine/acorn.js",
+"hash": "673dc7b0fc3f3212b63a1a35d3285af5",
+"sha": "840268a5cb67a29a8a1e69db9fd1ed42bcb21f0ba9946c23e557c108247960dc",
+"type": "application/javascript; charset=utf-8",
+"size": 248507
+},
+{
+"path": "engine/team.json",
+"hash": "ba65168cc29fff7d11ada8423ffbff6c",
+"sha": "a82715355255413af9c96cb170d5c26480683365a17bdc4cb3f8d1dc7a0f12e0",
+"type": "application/json; charset=utf-8",
+"size": 153
+},
+{
+"path": "engine/stdlib.json",
+"hash": "d9a8da963f4bf5e2b89298fb9cfe786d",
+"sha": "0e1128e3a8e1326de505f7fec7b197e0d5d8464363be76eae9a77d6b6edc94c0",
+"type": "application/json; charset=utf-8",
+"size": 8389382
+},
+{
+"path": "engine/pyodide.asm.mjs",
+"hash": "772e818b4b0e51082daf147ab904e27f",
+"sha": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+"type": "application/javascript; charset=utf-8",
+"size": 1250259
+},
+{
+"path": "engine/pyodide.mjs",
+"hash": "691b1decf6654879050385db0f6e5e68",
+"sha": "1bb8cc14f9405aaa7cd4e00c12edd0a8539de9cc026618d6ee5a9663f367dc70",
+"type": "application/javascript; charset=utf-8",
+"size": 17758
+},
+{
+"path": "img/braces.webp",
+"hash": "f3215ce055dbd69bef207d46282f1d7c",
+"sha": "5896a9fd7820acd97f63f446542c4b215b5d286512c82f20d09e4efeb4fbe9af",
+"type": "image/webp",
+"size": 35386
+},
+{
+"path": "img/owner.webp",
+"hash": "ccb9970711423320807dd7930e821792",
+"sha": "89521829d8161eb7aa2efc4fc7bd081dcc734edaa8cde225a2e39d0e0eba5be7",
+"type": "image/webp",
+"size": 28394
+},
+{
+"path": "img/algorithms.webp",
+"hash": "14208df913a17c039ca4e46fc38f4df2",
+"sha": "569d817abc249aeca3e33b0eab362bf34b8bfd4772be36b19f19bc855449e0de",
+"type": "image/webp",
+"size": 26350
+},
+{
+"path": "img/cup.webp",
+"hash": "4a1a93fb0c5d8bac196d45b39e84505b",
+"sha": "450fed08886ab5c7859e2414a8f7ee89f40c9093fe6c4683103d7f675ed838a1",
+"type": "image/webp",
+"size": 20064
+},
+{
+"path": "img/plan.webp",
+"hash": "810c2a6568ee1e2caf3ecf3a2f5a5b80",
+"sha": "14b06f7cfd7bb94629c844a99173e3408acf10d120b99d076a47a28ca5f1bfc9",
+"type": "image/webp",
+"size": 22414
+},
+{
+"path": "img/javascript.webp",
+"hash": "f7992886955e4013e6bf192c6b83bdf9",
+"sha": "4bbeda46af94b309d7cf4d722a0c9e63ada8cf42ec01c32e4d7156c003a68b7d",
+"type": "image/webp",
+"size": 16014
+},
+{
+"path": "img/setup.webp",
+"hash": "5e2ae04fb9d88e1b709174be1f950e21",
+"sha": "7f25197f0646576497134be53072483d9c80f4829aaf528644560b5189e26e6f",
+"type": "image/webp",
+"size": 32014
+},
+{
+"path": "img/python.webp",
+"hash": "3f1f94ab0911fcc523c0435a82a8929e",
+"sha": "340c8ca003fd4b015c3b3b442347cd5add5c1d525dc85450f40d360475718e78",
+"type": "image/webp",
+"size": 29650
+},
+{
+"path": "img/basics.webp",
+"hash": "19199180ed46a40ec23a9afdada1d60b",
+"sha": "ca9bfc20379b449a99fd7265a38a2bb7716e255013d1543257c0011d531372bd",
+"type": "image/webp",
+"size": 22748
+},
+{
+"path": "fonts/ibm-plex-sans-arabic-latin-600-normal.woff2",
+"hash": "760f11c1b8f54415ff41cb4be1a9aab4",
+"sha": "bc98b88c8e105baaf71a42e0b5ff3b39edc36e49ed5d95f40e6ddce87b06f3f5",
+"type": "font/woff2",
+"size": 19828
+},
+{
+"path": "fonts/baloo-bhaijaan-2-latin-800-normal.woff2",
+"hash": "44b0cf441f8bf4aecdf889d229c05e8f",
+"sha": "2ae4cea76dcb6ac28832e9fe248728cd2529560e2779592b235043addfdf2847",
+"type": "font/woff2",
+"size": 20972
+},
+{
+"path": "fonts/ibm-plex-mono-latin-400-normal.woff2",
+"hash": "402103ce34f76573daf54d0932b6f0a4",
+"sha": "8e78b2a9c6e08d97f5a6b1a8a3d1fd6859ee314e52eb23e5097e108e41128dbc",
+"type": "font/woff2",
+"size": 14672
+},
+{
+"path": "fonts/ibm-plex-sans-arabic-latin-400-normal.woff2",
+"hash": "d9789881584e1c025961791b3b962ed6",
+"sha": "637eacdd0dcd5583a0f75cbc9c248958833405f3a106fdba66df526c35b88872",
+"type": "font/woff2",
+"size": 18556
+},
+{
+"path": "fonts/ibm-plex-mono-latin-600-normal.woff2",
+"hash": "06600fde335619e300d08455818df951",
+"sha": "a69cf55c9b6637361becbfb6b8815deb7252b7a06a5f10cb8bb73a509a68f0d2",
+"type": "font/woff2",
+"size": 15912
+},
+{
+"path": "fonts/baloo-bhaijaan-2-latin-600-normal.woff2",
+"hash": "6b82e424136e2ef42bef35d48e193d22",
+"sha": "744505e5e438240ef1390a5b9648c8858bae31f6e8e78b59aecdd570acc1f746",
+"type": "font/woff2",
+"size": 21828
+},
+{
+"path": "fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2",
+"hash": "6363f12302d727497270628d79433620",
+"sha": "1b4244b65b40e53189c449de3ce11a63a1c775a6edd8d9d7be05c67adb53587b",
+"type": "font/woff2",
+"size": 38724
+},
+{
+"path": "fonts/baloo-bhaijaan-2-arabic-800-normal.woff2",
+"hash": "7f9d540e9915a422dd904c36b6f84d88",
+"sha": "4a4b0fd181a3e7d3ed01ad82d78b65204e0af2d8ec4a9e57e1f7bc865362a0de",
+"type": "font/woff2",
+"size": 18948
+},
+{
+"path": "fonts/baloo-bhaijaan-2-arabic-600-normal.woff2",
+"hash": "350aacc05bfe1bc855cc13b32a8fa68d",
+"sha": "dfbc8082437415c5282f7b5201ad54c5af8c36f3ececb429d87b7552d0ae4645",
+"type": "font/woff2",
+"size": 20148
+},
+{
+"path": "fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2",
+"hash": "99a832aa535d46b39b87c22e8e33588b",
+"sha": "cea6d97a5e9fab27bf5cb6259ee36288eff77f5500991c00a38c19fa5159b6a5",
+"type": "font/woff2",
+"size": 41512
+}
+]

@@ -5,7 +5,8 @@ const SECTIONS = [
   { id: 'algorithms', name: 'الخوارزميات', about: 'البحث والترتيب وسرعة الكود، برسوم متحركة', parts: [['كيف تفكر', 3], ['البحث والترتيب', 3], ['حلول أذكى', 3]] },
   { id: 'setup', name: 'تجهيز الجهاز', about: 'تحميل VS Code وبايثون وJava ومترجم C وGit', parts: [['البداية', 2], ['اللغات', 3], ['أدوات كل يوم', 2]] },
   { id: 'python', name: 'بايثون', about: 'من أول سطر إلى الكائنات والمزخرفات ومشروع كامل', parts: [['أول الطريق', 5], ['القرار والتكرار', 3], ['تخزين البيانات', 3], ['الدوال', 3], ['البرامج الحقيقية', 3], ['الكائنات', 2], ['المستوى المتقدم', 4], ['التحدي الأخير', 1]] },
-  { id: 'javascript', name: 'JavaScript', about: 'لغة المواقع والبوتات، ومعها صفحة حية ولعبة وبوت ديسكورد', parts: [['البداية', 4], ['القرار والتكرار', 2], ['الدوال والبيانات', 6], ['الصفحة الحية', 4], ['الانتظار والإنترنت', 2], ['المستوى المتقدم', 4], ['المشاريع', 2]] }
+  { id: 'javascript', name: 'JavaScript', about: 'لغة المواقع والبوتات، ومعها صفحة حية ولعبة وبوت ديسكورد', parts: [['البداية', 4], ['القرار والتكرار', 2], ['الدوال والبيانات', 6], ['الصفحة الحية', 4], ['الانتظار والإنترنت', 2], ['المستوى المتقدم', 4], ['المشاريع', 2]] },
+  { id: 'cyber', name: 'الأمن السيبراني', paid: true, about: 'شبكات، هجوم ودفاع، واختبار اختراق أخلاقي. للمشتركين', parts: [['الانطلاقة', 3], ['الشبكات', 5], ['الأنظمة', 3], ['التشفير', 3], ['كيف يهاجمون', 4], ['ثغرات المواقع', 4], ['الاختبار الأخلاقي', 3], ['الدفاع', 3], ['التعمق', 3]] }
 ];
 const SOON = ['HTML و CSS', 'C', 'C++', 'Java', 'SQL'];
 const RANKS = [[0, 'مبتدئ'], [3, 'متعلم'], [12, 'كاتب أكواد'], [28, 'مبرمج'], [73, 'محترف']];
@@ -87,7 +88,9 @@ const earn = (k, id, v) => { if ((P[k][id] || 0) >= v) return; P[k][id] = v; sto
 
 /* ---------- عناصر ---------- */
 let ready = false;
-const all = () => SECTIONS.flatMap(s => s.lessons);
+const locked = s => s.paid && !s.open;
+const free = () => SECTIONS.filter(s => !locked(s));
+const all = () => free().flatMap(s => s.lessons);
 const count = s => s.lessons.filter(l => P.done[l.id]).length;
 const node = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
 const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -154,12 +157,11 @@ const rank = () => { const n = all().filter(l => P.done[l.id]).length, i = RANKS
 function home() {
   const total = all().length, k = rank(), next = nextUp();
   app.innerHTML = `<section class="hero"><div class="say1"><h1>تعلّم البرمجة وأنت تلعب بالكود</h1><p>حرّك الأرقام وشف الرسمة تتغير. كذا البرمجة: تغيّر، تجرب، وتفهم.</p><div class="acts">${next ? `<a class="btn main big" href="#${next.id}">${k.n ? 'كمّل: ' + inline(next.title) : 'ابدأ أول درس'}</a>` : '<a class="btn main big" href="#play">خلصت كل الدروس! جرّب المحرر</a>'}</div></div><div class="stage"><img src="img/braces.webp" width="720" height="720" alt=""><div id="turtle"></div></div></section>
-<section class="rank"><div class="in"><div class="who"><small>مستواك</small><b>${k.name}</b><span>${k.n} من ${total} درس${k.next ? `، باقي ${k.next[0] - k.n} وتصير ${k.next[1]}` : ''}</span></div><div class="map">${SECTIONS.map(s => `<div class="t-${s.id}" aria-hidden="true">${s.lessons.map(l => `<i class="${P.done[l.id] ? 'on' : ''}"></i>`).join('')}</div>`).join('')}</div></div></section>
-<section class="wrap"><a class="planc" href="#plan"><img src="img/plan.webp" width="720" height="720" alt="" loading="lazy"><span><b>${PLAN ? 'خطتك: ' + todayText() : 'سوّ خطتك في 10 ثواني'}</b><small>${PLAN ? 'افتح الخطة وشف دروس اليوم' : 'قل لنا وقتك وهدفك، ونقسم لك الدروس على أيامك'}</small></span></a><h2>اختر قسمك</h2><div class="gates">${SECTIONS.map(s => `<a class="gt t-${s.id}" href="#${s.id}">${SCENE.pic(s.id)}<b>${s.name}</b><span>${s.about}</span><small>${count(s)} من ${s.lessons.length} درس</small></a>`).join('')}</div></section>
+<section class="rank"><div class="in"><div class="who"><small>مستواك</small><b>${k.name}</b><span>${k.n} من ${total} درس${k.next ? `، باقي ${k.next[0] - k.n} وتصير ${k.next[1]}` : ''}</span></div><div class="map">${free().map(s => `<div class="t-${s.id}" aria-hidden="true">${s.lessons.map(l => `<i class="${P.done[l.id] ? 'on' : ''}"></i>`).join('')}</div>`).join('')}</div></div></section>
+<section class="wrap"><a class="planc" href="#plan"><img src="img/plan.webp" width="720" height="720" alt="" loading="lazy"><span><b>${PLAN ? 'خطتك: ' + todayText() : 'سوّ خطتك في 10 ثواني'}</b><small>${PLAN ? 'افتح الخطة وشف دروس اليوم' : 'قل لنا وقتك وهدفك، ونقسم لك الدروس على أيامك'}</small></span></a><h2>اختر قسمك</h2><div class="gates">${SECTIONS.map(s => `<a class="gt t-${s.id} ${s.paid ? 'paid' : ''}" href="#${s.id}">${SCENE.pic(s.id)}<b>${s.name}</b><span>${s.about}</span><small>${locked(s) ? `${s.lessons.length} درس للمشتركين` : `${count(s)} من ${s.lessons.length} درس`}</small></a>`).join('')}</div></section>
 <section class="wrap try"><div><h2>شف الكود وهو يفكر</h2><p>اضغط التالي، وراقب القيم تتغير سطر بسطر. نفس المحرر موجود داخل كل درس.</p></div><div id="demo"></div></section>
 <section class="wrap"><h2>اللغات الجاية</h2><ul class="soon">${SOON.map(x => `<li><kbd dir="ltr">${SIGN[x]}</kbd><span dir="auto">${x}</span></li>`).join('')}</ul></section>
-<section class="owner"><div class="wrap"><div><p>راعي الموقع</p><h2 dir="ltr">Sir N5Bh</h2><p>حيّاك الله، ابدأ من أول درس وخذ راحتك.</p></div><img src="img/owner.webp" width="1200" height="600" alt="أربع مفاتيح كيبورد معدنية مكتوب عليها N5Bh" loading="lazy"></div></section>
-<footer class="foot" dir="ltr">© 2026 Sir N5Bh</footer>`;
+<section class="owner"><div class="wrap"><div><p>راعي الموقع</p><h2 dir="ltr">Sir N5Bh</h2><p>حيّاك الله، ابدأ من أول درس وخذ راحتك.</p></div><img src="img/owner.webp" width="1200" height="600" alt="أربع مفاتيح كيبورد معدنية مكتوب عليها N5Bh" loading="lazy"></div></section>`;
   document.getElementById('turtle').append(SCENE.turtle());
   document.getElementById('demo').append(editor({ id: 'demo', code: DEMO.code, steps: DEMO.res.steps, full: DEMO.res.out, first: 5 }));
 }
@@ -174,6 +176,13 @@ function section(s) {
   }).join('');
   app.innerHTML = `<section class="shead t-${s.id}"><div class="in">${SCENE.pic(s.id)}<div><a class="crumb" href="#">كل الأقسام</a><h1>${s.name}</h1><p>${s.about}</p><div class="bar"><i style="width:${count(s) / s.lessons.length * 100}%"></i></div><p class="cnt">${count(s)} من ${s.lessons.length} درس</p>${now ? `<a class="btn main big" href="#${now.id}">${count(s) ? 'كمّل من مكانك' : 'ابدأ القسم'}</a>` : ''}</div></div></section>
 <div class="wrap"><div class="parts">${parts}</div><a class="final" href="#${s.id}-exam"><i class="nd ${P.exam[s.id] >= PASS ? 'on' : ''}">${P.exam[s.id] >= PASS ? '✓' : '؟'}</i><span><b>الاختبار الشامل</b><small>${P.exam[s.id] ? `أفضل نتيجة ${P.exam[s.id]}%` : '15 سؤال من كل الدروس'}</small></span></a></div>`;
+}
+
+// القسم مقفل: نعرض المحتويات وطريقة الاشتراك
+function gate(s) {
+  let at = 0;
+  app.innerHTML = `<section class="shead t-${s.id}"><div class="in">${SCENE.pic(s.id)}<div><a class="crumb" href="#">كل الأقسام</a><h1>${s.name}</h1><p>دورة عميقة: تفهم كيف يفكر المهاجم، وليش تصير الثغرات، وكيف تقفلها وتكشف الهجوم.</p><p class="cnt">${s.lessons.length} درس، وتمارين تتصحح تلقائي، واختبار بعد كل درس</p>${ME.user ? '' : '<a class="btn main big" href="#login">عندي حساب، دخول</a>'}</div></div></section>
+<div class="wrap">${ME.user ? `<p class="note warn">${ME.cyber.ends ? `اشتراكك انتهى ${when(ME.cyber.ends)}. جدده وتكمل من مكانك.` : 'حسابك ما فيه اشتراك في هذي الدورة.'}</p>` : ''}${ACCOUNT.buy()}<h2 class="gap">وش داخل الدورة؟</h2><div class="parts">${s.parts.map(([n, k]) => { const ls = s.lessons.slice(at, at += k); return `<section class="part"><h2>${n}<small>${k} دروس</small></h2><ul class="peek">${ls.map(l => `<li>${inline(l.title)}</li>`).join('')}</ul></section>`; }).join('')}</div></div>`;
 }
 
 function frame(s, now) {
@@ -278,12 +287,14 @@ function errors() {
 const GOALS = {
   bots: ['بوتات ديسكورد', ['basics', 'python', 'setup', 'javascript', 'algorithms']],
   web: ['مواقع وألعاب', ['basics', 'javascript', 'setup', 'algorithms', 'python']],
+  cyber: ['أمن سيبراني', ['basics', 'python', 'cyber', 'setup', 'javascript', 'algorithms']],
   all: ['أتعلم كل شي', ['basics', 'algorithms', 'setup', 'python', 'javascript']]
 };
 let PLAN = store.get('plan', null);
 if (PLAN && !GOALS[PLAN.goal]) PLAN = null;
 const pills = (name, list, now) => `<div class="pills" role="group" data-name="${name}">${list.map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${String(v) === String(now)}">${t}</button>`).join('')}</div>`;
-const order = () => (PLAN ? GOALS[PLAN.goal][1] : SECTIONS.map(s => s.id)).map(id => SECTIONS.find(s => s.id === id));
+const goalsNow = () => Object.entries(GOALS).filter(([k]) => k !== 'cyber' || free().some(s => s.id === 'cyber'));
+const order = () => (PLAN ? GOALS[PLAN.goal][1] : SECTIONS.map(s => s.id)).map(id => SECTIONS.find(s => s.id === id)).filter(s => !locked(s));
 const nextUp = () => order().flatMap(s => s.lessons).find(l => !P.done[l.id]);
 const dayKey = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].join('-'); };
 // وش خلصت اليوم، عشان خطة اليوم ما تكبر كل ما خلصت درس
@@ -295,7 +306,7 @@ const todayText = () => { const n = Math.min(today().length, PLAN.n); return n >
 function plan() {
   const p = PLAN || { goal: 'bots', n: 2, days: 4 };
   const save = () => { PLAN = p; store.set('plan', p); };
-  const list = GOALS[p.goal][1].flatMap(id => items(SECTIONS.find(s => s.id === id)));
+  const list = GOALS[p.goal][1].map(id => SECTIONS.find(s => s.id === id)).filter(s => !locked(s)).flatMap(items);
   const did = list.filter(x => today().includes(x.id) && x.on), left = list.filter(x => !x.on);
   const now = [...did, ...left.slice(0, Math.max(0, p.n - did.length))], later = left.slice(Math.max(0, p.n - did.length));
   const days = []; for (let i = 0; i < later.length; i += p.n) days.push(later.slice(i, i + p.n));
@@ -304,7 +315,7 @@ function plan() {
   const link = x => `<li><a href="#${x.id}${x.exam ? '-exam' : ''}"><i class="nd ${x.on ? 'on' : ''}">${x.on ? '✓' : x.exam ? '؟' : '▸'}</i><span><b>${inline(x.title)}</b><small>${x.exam ? '' : x.s.name + '، '}${x.min} دقيقة تقريباً</small></span></a></li>`;
   const mins = now.reduce((t, x) => t + x.min, 0);
   app.innerHTML = `<section class="shead t-python"><div class="in"><img class="pic" src="img/plan.webp" width="720" height="720" alt=""><div><h1>خطتك</h1><p>${left.length ? `${left.length} خطوة باقية. على هالمعدل تخلص تقريباً ${end.toLocaleDateString('ar-u-nu-latn-ca-gregory', { day: 'numeric', month: 'long', year: 'numeric' })}.` : 'خلصت الخطة كاملة، ما شاء الله!'}</p><div class="bar"><i style="width:${(list.length - left.length) / list.length * 100}%"></i></div></div></div></section>
-<div class="wrap planp"><section class="part set"><h3>هدفك وش؟</h3>${pills('goal', Object.entries(GOALS).map(([k, g]) => [k, g[0]]), p.goal)}<h3>كم خطوة باليوم؟</h3>${pills('n', [[1, 'وحدة'], [2, 'ثنتين'], [3, 'ثلاث'], [5, 'خمس']], p.n)}<h3>كم يوم بالأسبوع؟</h3>${pills('days', [[2, 'يومين'], [4, '4 أيام'], [5, '5 أيام'], [7, 'كل يوم']], p.days)}</section>
+<div class="wrap planp"><section class="part set"><h3>هدفك وش؟</h3>${pills('goal', goalsNow().map(([k, g]) => [k, g[0]]), p.goal)}<h3>كم خطوة باليوم؟</h3>${pills('n', [[1, 'وحدة'], [2, 'ثنتين'], [3, 'ثلاث'], [5, 'خمس']], p.n)}<h3>كم يوم بالأسبوع؟</h3>${pills('days', [[2, 'يومين'], [4, '4 أيام'], [5, '5 أيام'], [7, 'كل يوم']], p.days)}</section>
 <section class="part now1"><h2>اليوم<small>${mins} دقيقة تقريباً</small></h2><ol>${now.map(link).join('')}</ol>${did.length >= p.n && later.length ? '<p class="note">خلصت حصة اليوم. ارتح، أو كمّل من اللي تحت إذا لك نفس.</p>' : ''}</section>
 <h2 class="gap">الأسابيع الجاية</h2><p>ما فيها تواريخ ثابتة، فلو فاتك يوم بسبب الدوام ما يضيع عليك شي. الخطة تكمل من مكانك.</p>
 ${weeks.map((w, i) => `<details class="week" ${i ? '' : 'open'}><summary><b>الأسبوع ${i + 1}</b><span>${[...new Set(w.flat().map(x => x.s.name))].join('، ')}</span></summary>${w.map((d, k) => `<h4>اليوم ${k + 1}</h4><ol>${d.map(link).join('')}</ol>`).join('')}</details>`).join('')}</div>`;
@@ -320,13 +331,37 @@ function route() {
   stopAll();
   let h = location.hash.slice(1);
   if (h === 'path') { h = nextUp()?.sec || 'python'; }
-  const s = SECTIONS.find(x => x.id === h), L = all().find(l => l.id === h), e = SECTIONS.find(x => x.id + '-exam' === h);
-  if (s) section(s); else if (L) lesson(L); else if (e) exam(e); else if (h === 'play') play(); else if (h === 'errors') errors(); else if (h === 'plan') plan(); else home();
+  if (/^setup-[a-f0-9]{48}$/.test(h)) { const t = h.slice(6); history.replaceState(null, '', location.pathname); return ACCOUNT.setup(app, t, enter); }
+  const s = SECTIONS.find(x => x.id === h), L = SECTIONS.flatMap(x => x.lessons).find(l => l.id === h), e = SECTIONS.find(x => x.id + '-exam' === h);
+  const lock = [s, e, L && SECTIONS.find(x => x.id === L.sec)].find(x => x && locked(x));
+  if (lock) gate(lock);
+  else if (h === 'login') ME.user ? go(ME.user.admin ? 'admin' : 'account') : ACCOUNT.login(app, enter);
+  else if (h === 'account' || h === 'admin') !ME.user ? go('login') : h === 'admin' && ME.user.admin ? ACCOUNT.admin(app, enter) : ACCOUNT.account(app, enter);
+  else if (s) section(s); else if (L) lesson(L); else if (e) exam(e); else if (h === 'play') play(); else if (h === 'errors') errors(); else if (h === 'plan') plan(); else home();
   document.querySelectorAll('[data-nav]').forEach(a => { const n = a.dataset.nav, on = n === h || (n === '' && !h) || (n === 'path' && (s || L || e)); a.toggleAttribute('aria-current', !!on); });
   scrollTo(0, 0);
 }
 
-Promise.all(SECTIONS.map(s => fetch(`lessons/${s.id}.txt`).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => { s.lessons = parse(s.id, t); })))
-  .then(() => { ready = true; route(); addEventListener('hashchange', route); })
+const go = h => { location.hash = h; };
+// المحتوى المدفوع ما ينزل إلا من خدمة الاشتراكات وبعد الدخول
+async function unlock() {
+  for (const s of SECTIONS.filter(x => x.paid)) {
+    s.open = false;
+    if (ME.cyber.ok) try { s.lessons = parse(s.id, (await api('course')).text); s.open = s.lessons.length > 0; } catch { /* يبقى مقفل */ }
+    if (!s.open) s.lessons = s.outline;
+  }
+}
+// بعد الدخول أو الخروج
+async function enter(h) { await unlock(); if (location.hash === '#' + h || (!h && !location.hash)) route(); else go(h); }
+
+const get = (f, as) => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r[as](); });
+Promise.all([...SECTIONS.map(s => s.paid
+  ? get(`lessons/${s.id}-outline.json`, 'json').then(o => { s.lessons = s.outline = o.map(l => ({ ...l, sec: s.id, qs: [] })); })
+  : get(`lessons/${s.id}.txt`, 'text').then(t => { s.lessons = parse(s.id, t); })), refresh()])
+  .then(unlock)
+  .then(() => {
+    ready = true; route(); addEventListener('hashchange', route);
+    if (ME.on) api('hit', { path: location.hash.slice(1, 60).replace(/^setup-.*/, 'setup') }).catch(() => {});
+  })
   .catch(err => { console.error(err); app.innerHTML = '<div class="wrap"><h1>ما قدرنا نفتح الدروس</h1><p>تأكد من الإنترنت وحدّث الصفحة.</p></div>'; });
 }
